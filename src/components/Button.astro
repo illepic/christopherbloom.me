@@ -1,0 +1,14 @@
+---
+/** A beveled push button. It is a link: every button on this site goes somewhere. */
+import type { HTMLAttributes } from 'astro/types';
+
+interface Props extends HTMLAttributes<'a'> {
+  href: string;
+  /** Yellow by default. Teal marks the main action in a group. */
+  tone?: 'yellow' | 'teal';
+}
+
+const { tone = 'yellow', class: className, ...attrs } = Astro.props;
+---
+
+<a class:list={['button', tone === 'teal' && 'button--solid', className]} {...attrs}><slot /></a>

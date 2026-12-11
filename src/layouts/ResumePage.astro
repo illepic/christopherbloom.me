@@ -1,5 +1,6 @@
 ---
 import Base from './Base.astro';
+import Button from '../components/Button.astro';
 import Masthead from '../components/Masthead.astro';
 import ResumeDoc from '../components/ResumeDoc.astro';
 import Window from '../components/Window.astro';
@@ -27,9 +28,9 @@ const { resume, pdf, noindex = false } = Astro.props;
     {
       pdf && (
         <p class="sheet-actions screen-only">
-          <a class="button button--solid" href={pdf} download>
+          <Button href={pdf} tone="teal" download>
             Download PDF
-          </a>
+          </Button>
         </p>
       )
     }

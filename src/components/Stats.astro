@@ -1,0 +1,20 @@
+---
+/** A row of coloured tiles, each with one big number. The fills cycle teal, pink, yellow, purple. */
+interface Props {
+  items: { value: string; unit: string; label: string }[];
+}
+
+const { items } = Astro.props;
+---
+
+<ul class="stats">
+  {
+    items.map((stat) => (
+      <li>
+        <span class="stat-value">{stat.value}</span>
+        <span class="stat-unit label">{stat.unit}</span>
+        <span class="stat-label">{stat.label}</span>
+      </li>
+    ))
+  }
+</ul>

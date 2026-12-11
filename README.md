@@ -2,7 +2,7 @@
 
 Personal site and résumé for Christopher Bloom, built with [Astro](https://astro.build).
 
-One set of content and one set of design tokens produce three things: the home page, the HTML résumé at `/resume/`, and every résumé PDF.
+One set of content and one set of design tokens produce three things: the home page, the HTML résumé at `/resume/`, and every résumé PDF. The components the pages are built from are documented in a [Storybook](https://christopherbloom.me/storybook/) that is published with the site.
 
 ## How it fits together
 
@@ -12,6 +12,9 @@ One set of content and one set of design tokens produce three things: the home p
 | Tokens turned into CSS custom properties, with light, dark and print values | `src/tokens/css.ts` |
 | Résumé content | `src/data/resume.ts` |
 | Home page content (hero, disciplines, case studies, about) | `src/data/site.ts` |
+| Components, each with its stories beside it | `src/components/` |
+| Token pages and the welcome page shown in Storybook | `src/stories/` |
+| Storybook configuration | `.storybook/` |
 | Résumé layout, shared by screen and PDF | `src/components/ResumeDoc.astro` |
 | Versions for a specific audience, one file each (not in git) | `src/data/variants/` |
 
@@ -36,10 +39,22 @@ On Windows, work inside WSL and keep the project in the Linux filesystem (for ex
 
 ```sh
 bun run dev          # local site at http://localhost:4321, reloads as you edit
-bun run build        # the deployed site, in dist/
+bun run storybook    # local Storybook at http://localhost:6006
+bun run build        # the deployed site in dist/, with Storybook in dist/storybook/
 bun run pdf          # build and print every résumé PDF
-bun run screens      # build, then save screenshots to .screens/ for design review
+bun run screens      # build the site, then save screenshots to .screens/ for design review
 ```
+
+## Components and Storybook
+
+Anything that repeats on a page is an Astro component in `src/components/`, with a `.stories.ts` file next to it. Storybook renders the `.astro` files themselves, through [`@storybook-astro/framework`](https://storybook-astro.org).
+
+- A story passes props as `args`. Slot content goes in `args.slots`.
+- `.storybook/preview.ts` loads the same fonts, stylesheet and tokens as the site's layout, and adds a light and dark switch to the toolbar.
+- The published Storybook is static: each story is rendered once at build time, so the Controls panel is read-only there. Controls work in `bun run storybook`.
+- The Foundations pages read `src/tokens/tokens.json` directly.
+
+The link from the home page to `/storybook/` only works in a full build (`bun run build`), not in `bun run dev`.
 
 `bun run pdf` writes:
 

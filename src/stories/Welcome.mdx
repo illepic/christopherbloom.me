@@ -1,0 +1,22 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Welcome" />
+
+# The components behind christopherbloom.me
+
+This is the component library for [my site](/). Every repeated piece of the page is an Astro component, and each one has stories here.
+
+## How it's put together
+
+- **Design tokens** live in one JSON file, in the Design Tokens Community Group format. A small script turns them into CSS custom properties, once for light and once for dark. The **Foundations** pages read that same file.
+- **Components** are Astro components. They render to plain HTML and CSS. The only scripts on the site are in the taskbar: the theme switch, the animation switch and the clock.
+- **Patterns** are larger pieces built from the components, such as a case study or a side project card.
+- My PDF résumé is styled from the same tokens.
+
+## Things to try
+
+- Switch between light and dark with the **Theme** button in the toolbar.
+- Open the **Accessibility** tab under any story to see its automated checks.
+- Open a component's **Docs** page to see its props and every variant together.
+
+[Back to the site](/) · [Source on GitHub](https://github.com/illepic/christopherbloom.me)

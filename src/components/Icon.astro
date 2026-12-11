@@ -1,7 +1,9 @@
 ---
 /** Chunky two-colour pictograms. Decorative; the heading beside each one carries the meaning. */
+export type IconName = 'full-stack' | 'tokens' | 'architecture' | 'design-to-code' | 'agents';
+
 interface Props {
-  name: 'full-stack' | 'tokens' | 'architecture' | 'design-to-code' | 'agents';
+  name: IconName;
 }
 
 const { name } = Astro.props;

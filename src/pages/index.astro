@@ -1,13 +1,25 @@
 ---
 import Base from '../layouts/Base.astro';
+import Badges from '../components/Badges.astro';
+import Button from '../components/Button.astro';
+import CaseStudy from '../components/CaseStudy.astro';
+import Chips from '../components/Chips.astro';
+import Counter from '../components/Counter.astro';
 import HeroArt from '../components/HeroArt.astro';
-import Icon from '../components/Icon.astro';
+import IconCards from '../components/IconCards.astro';
 import Masthead from '../components/Masthead.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import Rows from '../components/Rows.astro';
 import Section from '../components/Section.astro';
+import Stats from '../components/Stats.astro';
+import Swatches from '../components/Swatches.astro';
+import Ticker from '../components/Ticker.astro';
+import Timeline from '../components/Timeline.astro';
+import TimelineEntry from '../components/TimelineEntry.astro';
 import Window from '../components/Window.astro';
 import { base as resume } from '../data/resume';
-import { about, badges, cases, coreTech, disciplines, hero, now, sideProjects, tech, ticker } from '../data/site';
-import { swatches, tokenCount } from '../tokens/css';
+import { about, badges, cases, coreTech, disciplines, hero, now, sideProjects, storybook, tech, ticker } from '../data/site';
+import { tokenCount } from '../tokens/css';
 
 // "[words]" in the hero title are set in the brush script.
 const titleParts = hero.title.split(/\[(.+?)\]/);
@@ -23,17 +35,9 @@ const slug = (text: string) =>
     .replace(/^_|_$/g, '')
     .slice(0, 28);
 
-// Starred technologies come first in their group.
-const isCore = (name: string) => coreTech.includes(name);
-const techGroups = tech.map(({ group, items }) => ({
-  group,
-  items: [...items.filter(isCore), ...items.filter((name) => !isCore(name))],
-}));
-
 // The footer counter: days since the start of 2007, as of the day the site was built.
 const built = new Date();
 const days = Math.floor((built.getTime() - Date.UTC(2007, 0, 1)) / 86_400_000);
-const digits = String(days).padStart(6, '0').split('');
 const updated = built.toLocaleDateString('en-US', { day: 'numeric', month: 'long', year: 'numeric' });
 
 const footerLinks = [
@@ -42,6 +46,7 @@ const footerLinks = [
   { label: 'Projects', href: '#projects' },
   { label: 'Career', href: '#career' },
   { label: 'About', href: '#about' },
+  { label: 'Storybook', href: storybook.href },
   { label: 'Résumé', href: '/resume/' },
 ];
 ---
@@ -63,32 +68,17 @@ const footerLinks = [
           </h1>
           <p class="lede">{hero.lede}</p>
           <div class="actions">
-            <a class="button button--solid" href="#work">See the work</a>
-            <a class="button" href="/resume/">Résumé</a>
+            <Button href="#work" tone="teal">See the work</Button>
+            <Button href="/resume/">Résumé</Button>
           </div>
         </div>
         <HeroArt />
       </header>
 
-      <ul class="stats">
-        {
-          hero.stats.map((stat) => (
-            <li>
-              <span class="stat-value">{stat.value}</span>
-              <span class="stat-unit label">{stat.unit}</span>
-              <span class="stat-label">{stat.label}</span>
-            </li>
-          ))
-        }
-      </ul>
+      <Stats items={hero.stats} />
     </div>
 
-    <!-- A marquee. The same words twice, so the loop has no seam. Decorative: the content is in the sections below. -->
-    <div class="ticker" aria-hidden="true">
-      <div class="ticker-track">
-        {[0, 1].map(() => <ul>{ticker.map((word) => <li>{word}</li>)}</ul>)}
-      </div>
-    </div>
+    <Ticker words={ticker} />
 
     <div class="page">
       <Window title={`${now.label.toLowerCase()}.txt`} tone="pink" menu class="now">
@@ -99,15 +89,11 @@ const footerLinks = [
         <Window title="tech_stack.exe" tone="teal">
           <dl class="tech">
             {
-              techGroups.map(({ group, items }) => (
+              tech.map(({ group, items }) => (
                 <div>
                   <dt class="label label--accent">{group}</dt>
                   <dd>
-                    <ul class="chips">
-                      {items.map((name) => (
-                        <li class:list={[isCore(name) && 'chip--core']}>{name}</li>
-                      ))}
-                    </ul>
+                    <Chips items={items} starred={coreTech} />
                   </dd>
                 </div>
               ))
@@ -118,54 +104,27 @@ const footerLinks = [
       </Section>
 
       <Section number="02" title="What I do" id="what">
-        <ul class="disciplines">
-          {
-            disciplines.map((item) => (
-              <li>
-                <Icon name={item.icon} />
-                <div>
-                  <h3>{item.title}</h3>
-                  <p>{item.text}</p>
-                </div>
-              </li>
-            ))
-          }
-        </ul>
+        <IconCards items={disciplines} />
+        <Window title="storybook.exe" tone="yellow" class="callout">
+          <div class="callout-body">
+            <div>
+              <h3>{storybook.title}</h3>
+              <p>{storybook.text}</p>
+            </div>
+            <Button href={storybook.href} tone="teal">{storybook.cta}</Button>
+          </div>
+        </Window>
       </Section>
 
       <Section number="03" title="Selected work" id="work">
         <div class="cases">
           {
             cases.map((study, index) => (
-              <Window title={`case_0${index + 1}_${slug(study.title)}.exe`} tone={tones[index % tones.length]}>
-                <article class="case">
-                  <p class="label">
-                    {study.context}
-                    {study.fresh && <strong class="new">New!</strong>}
-                  </p>
-                  <h3>{study.title}</h3>
-                  <ol class="flow" aria-label="How it flows">
-                    {study.flow.map((step) => (
-                      <li>
-                        <span>{step}</span>
-                      </li>
-                    ))}
-                  </ol>
-                  <dl class="rows">
-                    {study.rows.map((row) => (
-                      <div>
-                        <dt class="label label--accent">{row.label}</dt>
-                        <dd>{row.text}</dd>
-                      </div>
-                    ))}
-                  </dl>
-                  <ul class="tags" aria-label="Technologies">
-                    {study.tags.map((tag) => (
-                      <li>{tag}</li>
-                    ))}
-                  </ul>
-                </article>
-              </Window>
+              <CaseStudy
+                study={study}
+                file={`case_0${index + 1}_${slug(study.title)}.exe`}
+                tone={tones[index % tones.length]}
+              />
             ))
           }
         </div>
@@ -175,100 +134,35 @@ const footerLinks = [
         <div class="projects">
           {
             sideProjects.map((project, index) => (
-              <Window
-                title={`${slug(project.name)}.exe`}
+              <ProjectCard
+                project={project}
+                file={`${slug(project.name)}.exe`}
                 tone={tones[(index + 1) % tones.length]}
-                class={project.featured ? 'project-window project-window--featured' : 'project-window'}
-              >
-                <article class:list={['project', project.featured && 'project--featured']}>
-                  <div>
-                    <p class="label">{project.kind}</p>
-                    <h3>{project.name}</h3>
-                    {project.role && <p class="project-role label label--accent">{project.role}</p>}
-                    {
-                      project.link && (
-                        <p class="address">
-                          <span class="label" aria-hidden="true">
-                            Address
-                          </span>
-                          <a href={project.link.href}>{project.link.label}</a>
-                        </p>
-                      )
-                    }
-                    <div class="project-text">
-                      {project.text.map((paragraph) => (
-                        <p>{paragraph}</p>
-                      ))}
-                    </div>
-                  </div>
-                  <div class="project-stack">
-                    <p class="label label--accent">Built with</p>
-                    <ul class="tags">
-                      {project.stack.map((name) => (
-                        <li>{name}</li>
-                      ))}
-                    </ul>
-                  </div>
-                </article>
-              </Window>
+              />
             ))
           }
         </div>
       </Section>
 
       <Section number="05" title="Where I've worked" id="career">
-        <ol class="jobs">
+        <Timeline>
           {
             resume.experience.map((job) => (
-              <li class="job">
-                <p class="job-period label label--accent">{job.period}</p>
-                <div>
-                  <h3>{job.org}</h3>
-                  <ul class="roles">
-                    {job.roles.map((role) => (
-                      <li>{role.title}</li>
-                    ))}
-                  </ul>
-                  <details>
-                    <summary class="label">details</summary>
-                    <ul class="bullets">
-                      {job.bullets.map((bullet) => (
-                        <li>{bullet}</li>
-                      ))}
-                    </ul>
-                  </details>
-                </div>
-              </li>
+              <TimelineEntry
+                period={job.period}
+                org={job.org}
+                roles={job.roles.map((role) => role.title)}
+                bullets={job.bullets}
+              />
             ))
           }
-          {
-            resume.earlier.map((job) => (
-              <li class="job">
-                <p class="job-period label label--accent">{job.period}</p>
-                <div>
-                  <h3>{job.org}</h3>
-                  <ul class="roles">
-                    <li>{job.title}</li>
-                  </ul>
-                </div>
-              </li>
-            ))
-          }
-        </ol>
+          {resume.earlier.map((job) => <TimelineEntry period={job.period} org={job.org} roles={[job.title]} />)}
+        </Timeline>
       </Section>
 
       <Section number="06" title="Talks, podcasts and mentoring" id="speaking">
         <Window title="talks_and_teaching.txt" tone="yellow">
-          <dl class="community">
-            {
-              resume.community.map((item) => (
-                <div>
-                  <dt class="label label--accent">{item.label}</dt>
-                  <dd>{item.text}</dd>
-                </div>
-              ))
-            }
-          </dl>
+          <Rows items={resume.community} loose />
         </Window>
       </Section>
 
@@ -283,12 +177,12 @@ const footerLinks = [
             resume.links
               .filter((link) => !link.href.includes('christopherbloom.me'))
               .map((link) => (
-                <a class="button" href={link.href} rel="me">
+                <Button href={link.href} rel="me">
                   {link.label}
-                </a>
+                </Button>
               ))
           }
-          <a class="button button--solid" href="/resume/">Résumé</a>
+          <Button href="/resume/" tone="teal">Résumé</Button>
         </div>
       </Section>
     </div>
@@ -300,10 +194,7 @@ const footerLinks = [
       <!-- The web 1.0 corner: centred, in the browser's own serif, with a counter and badges. -->
       <div class="webone">
         <p class="webone-title">Thanks for visiting my home page!</p>
-        <p class="counter">
-          <span class="counter-digits" aria-hidden="true">{digits.map((digit) => <i>{digit}</i>)}</span>
-          <span>{days.toLocaleString('en-US')} days on the web, counting from 2007</span>
-        </p>
+        <Counter value={days} label="days on the web, counting from 2007" />
         <nav class="webone-nav" aria-label="Footer">
           [{' '}
           {
@@ -316,33 +207,17 @@ const footerLinks = [
           }{' '}
           ]
         </nav>
-        <ul class="badges" aria-label="Badges">
-          {
-            badges.map((badge) => (
-              <li class={`badge badge--${badge.tone}`}>
-                <span>{badge.top}</span> <strong>{badge.bottom}</strong>
-              </li>
-            ))
-          }
-        </ul>
+        <Badges items={badges} />
         <p>Last updated {updated}. Best viewed with any browser, at any size.</p>
       </div>
 
       <p class="label">Colophon</p>
-      <ul class="swatches" aria-label="Colour tokens in use">
-        {
-          swatches.map((swatch) => (
-            <li>
-              <i style={`background:var(--${swatch.name.replace('.', '-')})`} />
-              {swatch.name}
-            </li>
-          ))
-        }
-      </ul>
+      <Swatches />
       <p>
         This page and my PDF résumé render from the same {tokenCount} design tokens, kept in one JSON file.
-        Built with Astro. Set in Dela Gothic One, Knewave, Monoton, Silkscreen, Space Grotesk and Space Mono,
-        with Times New Roman where it belongs. © {built.getFullYear()} Christopher Bloom.
+        The components are documented in <a href={storybook.href}>Storybook</a>. Built with Astro. Set in
+        Dela Gothic One, Knewave, Monoton, Silkscreen, Space Grotesk and Space Mono, with Times New Roman
+        where it belongs. © {built.getFullYear()} Christopher Bloom.
       </p>
     </div>
   </footer>

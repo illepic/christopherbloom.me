@@ -1,0 +1,25 @@
+---
+/** A grid of cards, each with a pictogram, a heading and a sentence or two. An odd card out spans the row. */
+import Icon from './Icon.astro';
+import type { IconName } from './Icon.astro';
+
+interface Props {
+  items: { icon: IconName; title: string; text: string }[];
+}
+
+const { items } = Astro.props;
+---
+
+<ul class="disciplines">
+  {
+    items.map((item) => (
+      <li>
+        <Icon name={item.icon} />
+        <div>
+          <h3>{item.title}</h3>
+          <p>{item.text}</p>
+        </div>
+      </li>
+    ))
+  }
+</ul>

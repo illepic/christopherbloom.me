@@ -1,0 +1,41 @@
+---
+/**
+ * A side project in a window: what it is, where to see it, a few paragraphs and
+ * the stack. A featured card spans the grid and moves the stack beside the text.
+ */
+import AddressBar from './AddressBar.astro';
+import Tags from './Tags.astro';
+import Window from './Window.astro';
+import type { SideProject } from '../data/site';
+
+interface Props {
+  project: SideProject;
+  /** The file name in the window's title bar. */
+  file: string;
+  tone?: 'purple' | 'teal' | 'pink' | 'yellow';
+}
+
+const { project, file, tone = 'purple' } = Astro.props;
+---
+
+<Window
+  title={file}
+  tone={tone}
+  class={project.featured ? 'project-window project-window--featured' : 'project-window'}
+>
+  <article class:list={['project', project.featured && 'project--featured']}>
+    <div>
+      <p class="label">{project.kind}</p>
+      <h3>{project.name}</h3>
+      {project.role && <p class="project-role label label--accent">{project.role}</p>}
+      {project.link && <AddressBar href={project.link.href} label={project.link.label} />}
+      <div class="project-text">
+        {project.text.map((paragraph) => <p>{paragraph}</p>)}
+      </div>
+    </div>
+    <div class="project-stack">
+      <p class="label label--accent">Built with</p>
+      <Tags items={project.stack} />
+    </div>
+  </article>
+</Window>

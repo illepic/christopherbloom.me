@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Button from '../components/Button.astro';
 import Masthead from '../components/Masthead.astro';
 import Window from '../components/Window.astro';
 ---
@@ -10,7 +11,7 @@ import Window from '../components/Window.astro';
     <Window title="error.exe" tone="pink">
       <h1>404</h1>
       <p>There is no page at this address. It may have moved, or the link may be wrong.</p>
-      <p class="actions"><a class="button button--solid" href="/">Go to the home page</a></p>
+      <p class="actions"><Button href="/" tone="teal">Go to the home page</Button></p>
     </Window>
   </main>
 </Base>

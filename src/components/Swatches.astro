@@ -1,0 +1,15 @@
+---
+/** The colour tokens in use, as a strip of small squares with their names. */
+import { swatches } from '../tokens/css';
+---
+
+<ul class="swatches" aria-label="Colour tokens in use">
+  {
+    swatches.map((swatch) => (
+      <li>
+        <i style={`background:var(--${swatch.name.replace('.', '-')})`} />
+        {swatch.name}
+      </li>
+    ))
+  }
+</ul>

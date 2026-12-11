@@ -8,13 +8,16 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "bun run build:site && bun run build:storybook",
+    "build:site": "astro build",
+    "build:storybook": "storybook build --output-dir dist/storybook",
+    "storybook": "storybook dev --port 6006",
     "preview": "astro preview",
     "check": "astro check",
     "pdf": "bun run pdf:build && bun run pdf:print",
     "pdf:build": "RESUME_VARIANTS=1 astro build --outDir .pdf-build",
     "pdf:print": "bun scripts/pdf.ts",
-    "screens": "bun run build && bun scripts/screenshot.ts",
+    "screens": "bun run build:site && bun scripts/screenshot.ts",
     "browser": "playwright-core install chromium",
     "astro": "astro"
   },
@@ -28,6 +31,12 @@
     "astro": "^7.5.0"
   },
   "devDependencies": {
-    "playwright-core": "^1.66.0"
+    "@storybook-astro/framework": "^2.0.0",
+    "@storybook/addon-a11y": "^11.0.5",
+    "@storybook/addon-docs": "^11.0.5",
+    "@storybook/builder-vite": "^11.0.5",
+    "playwright-core": "^1.66.0",
+    "storybook": "^11.0.5",
+    "typescript": "^6"
   }
 }

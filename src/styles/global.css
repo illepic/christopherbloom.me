@@ -776,6 +776,32 @@ a:hover {
   }
 }
 
+/* A window with a sentence or two and one button, for pointing somewhere else. */
+.callout {
+  margin-top: var(--space-6);
+}
+
+.callout-body {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4) var(--space-6);
+}
+
+.callout-body > div {
+  flex: 1 1 24rem;
+  max-width: var(--size-measure);
+}
+
+.callout-body h3 {
+  margin-bottom: var(--space-2);
+  font-family: var(--font-family-display);
+  font-size: var(--font-size-h3);
+  font-weight: 400;
+  line-height: var(--font-leading-heading);
+}
+
 /* ---------- Case studies ---------- */
 
 .cases {
@@ -856,6 +882,10 @@ a:hover {
   grid-template-columns: 8rem 1fr;
   gap: var(--space-4);
   align-items: baseline;
+}
+
+.rows--loose {
+  gap: var(--space-4);
 }
 
 @media (max-width: 40rem) {
@@ -1062,28 +1092,6 @@ a:hover {
 
   .job-period {
     padding-top: 0;
-  }
-}
-
-/* ---------- Speaking ---------- */
-
-.community {
-  display: grid;
-  gap: var(--space-4);
-  max-width: calc(var(--size-measure) + 9rem);
-}
-
-.community div {
-  display: grid;
-  grid-template-columns: 8rem 1fr;
-  gap: var(--space-4);
-  align-items: baseline;
-}
-
-@media (max-width: 40rem) {
-  .community div {
-    grid-template-columns: 1fr;
-    gap: 0;
   }
 }
 

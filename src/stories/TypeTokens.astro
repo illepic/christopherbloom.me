@@ -1,0 +1,99 @@
+---
+/** The font families and sizes, each set in itself. Shown in Storybook only. */
+import tokens from '../tokens/tokens.json';
+
+type Leaf = { $value: string; $description?: string };
+const leaves = (group: object) =>
+  Object.entries(group).filter(([key]) => !key.startsWith('$')) as [string, Leaf][];
+
+const families = leaves(tokens.font.family);
+const sizes = leaves(tokens.font.size);
+const sample = 'Design tokens inside 0123456789';
+---
+
+<div class="type">
+  <section>
+    <h2 class="label label--accent">Families</h2>
+    <dl>
+      {
+        families.map(([name, token]) => (
+          <div>
+            <dt>
+              <code>font.family.{name}</code>
+              {token.$description && <small>{token.$description}</small>}
+            </dt>
+            <dd style={`font-family:var(--font-family-${name})`}>{sample}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </section>
+
+  <section>
+    <h2 class="label label--accent">Sizes</h2>
+    <dl>
+      {
+        sizes.map(([name, token]) => (
+          <div>
+            <dt>
+              <code>font.size.{name}</code>
+              <small>{token.$value}</small>
+            </dt>
+            <dd style={`font-size:var(--font-size-${name})`}>Bloom</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </section>
+</div>
+
+<style>
+  .type {
+    display: grid;
+    gap: var(--space-7);
+    max-width: 60rem;
+  }
+
+  dl {
+    margin-top: var(--space-3);
+    background: var(--color-surface);
+    border: var(--border-width) solid var(--color-line);
+  }
+
+  dl div {
+    display: grid;
+    grid-template-columns: 16rem 1fr;
+    gap: var(--space-4);
+    align-items: center;
+    padding: var(--space-3) var(--space-4);
+    border-bottom: 1px solid var(--color-chrome-dark);
+  }
+
+  dl div:last-child {
+    border-bottom: 0;
+  }
+
+  code {
+    font-family: var(--font-family-mono);
+    font-size: var(--font-size-small);
+    font-weight: 700;
+  }
+
+  small {
+    display: block;
+    color: var(--color-muted);
+    font-size: var(--font-size-label);
+  }
+
+  dd {
+    font-size: var(--font-size-h3);
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+  }
+
+  @media (max-width: 40rem) {
+    dl div {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

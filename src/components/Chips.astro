@@ -1,0 +1,15 @@
+---
+/** A wrapping list of chips. Starred chips turn yellow, gain a star and move to the front. */
+interface Props {
+  items: string[];
+  starred?: string[];
+}
+
+const { items, starred = [] } = Astro.props;
+const isStarred = (name: string) => starred.includes(name);
+const ordered = [...items.filter(isStarred), ...items.filter((name) => !isStarred(name))];
+---
+
+<ul class="chips">
+  {ordered.map((name) => <li class:list={[isStarred(name) && 'chip--core']}>{name}</li>)}
+</ul>

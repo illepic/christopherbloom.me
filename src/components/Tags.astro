@@ -1,0 +1,14 @@
+---
+/** Small beveled labels in the monospace face, for the technologies behind a piece of work. */
+interface Props {
+  items: string[];
+  /** Read out before the list. Leave it off when a visible label sits above the tags. */
+  label?: string;
+}
+
+const { items, label } = Astro.props;
+---
+
+<ul class="tags" aria-label={label}>
+  {items.map((item) => <li>{item}</li>)}
+</ul>

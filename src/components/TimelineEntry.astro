@@ -1,0 +1,34 @@
+---
+/** One employer on the timeline: the years, the name, the titles held, and details that open on request. */
+interface Props {
+  period: string;
+  org: string;
+  roles: string[];
+  /** Shown behind a "details" button. Leave it off for a one-line entry. */
+  bullets?: string[];
+}
+
+const { period, org, roles, bullets = [] } = Astro.props;
+---
+
+<li class="job">
+  <p class="job-period label label--accent">{period}</p>
+  <div>
+    <h3>{org}</h3>
+    <ul class="roles">
+      {roles.map((role) => <li>{role}</li>)}
+    </ul>
+    {
+      bullets.length > 0 && (
+        <details>
+          <summary class="label">details</summary>
+          <ul class="bullets">
+            {bullets.map((bullet) => (
+              <li>{bullet}</li>
+            ))}
+          </ul>
+        </details>
+      )
+    }
+  </div>
+</li>

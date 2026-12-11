@@ -148,6 +148,14 @@ export const disciplines: {
   },
 ];
 
+/** The link to the component library, shown under "What I do" and in the footer. */
+export const storybook = {
+  href: '/storybook/',
+  title: 'This site has its own component library',
+  text: "Every window, button and chip on this page is a component. Each one is in Storybook, in light and dark, next to the design tokens it's built from.",
+  cta: 'Open Storybook',
+};
+
 export type CaseStudy = {
   title: string;
   context: string;

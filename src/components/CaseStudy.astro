@@ -1,0 +1,30 @@
+---
+/** One piece of work in a window: where and when, a title, how it flows, four labelled rows and the technologies. */
+import Flow from './Flow.astro';
+import Rows from './Rows.astro';
+import Tags from './Tags.astro';
+import Window from './Window.astro';
+import type { CaseStudy } from '../data/site';
+
+interface Props {
+  study: CaseStudy;
+  /** The file name in the window's title bar. */
+  file: string;
+  tone?: 'purple' | 'teal' | 'pink' | 'yellow';
+}
+
+const { study, file, tone = 'purple' } = Astro.props;
+---
+
+<Window title={file} tone={tone}>
+  <article class="case">
+    <p class="label">
+      {study.context}
+      {study.fresh && <strong class="new">New!</strong>}
+    </p>
+    <h3>{study.title}</h3>
+    <Flow steps={study.flow} />
+    <Rows items={study.rows} />
+    <Tags items={study.tags} label="Technologies" />
+  </article>
+</Window>

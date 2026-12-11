@@ -1,0 +1,21 @@
+---
+/** Label and text pairs in two columns. On a phone each label sits above its text. */
+interface Props {
+  items: { label: string; text: string }[];
+  /** More air between rows, for longer text. */
+  loose?: boolean;
+}
+
+const { items, loose = false } = Astro.props;
+---
+
+<dl class:list={['rows', loose && 'rows--loose']}>
+  {
+    items.map((row) => (
+      <div>
+        <dt class="label label--accent">{row.label}</dt>
+        <dd>{row.text}</dd>
+      </div>
+    ))
+  }
+</dl>

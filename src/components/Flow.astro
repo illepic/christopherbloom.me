@@ -1,0 +1,19 @@
+---
+/** Steps from left to right, joined by arrows. The last step is the result, so it is filled yellow. */
+interface Props {
+  steps: string[];
+  label?: string;
+}
+
+const { steps, label = 'How it flows' } = Astro.props;
+---
+
+<ol class="flow" aria-label={label}>
+  {
+    steps.map((step) => (
+      <li>
+        <span>{step}</span>
+      </li>
+    ))
+  }
+</ol>

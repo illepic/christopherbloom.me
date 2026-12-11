@@ -1,0 +1,16 @@
+---
+/** A hit counter, six digits wide. The digits are decoration; the sentence beside them says the same thing. */
+interface Props {
+  value: number;
+  /** What is being counted, after the number: "days on the web". */
+  label: string;
+}
+
+const { value, label } = Astro.props;
+const digits = String(value).padStart(6, '0').split('');
+---
+
+<p class="counter">
+  <span class="counter-digits" aria-hidden="true">{digits.map((digit) => <i>{digit}</i>)}</span>
+  <span>{value.toLocaleString('en-US')} {label}</span>
+</p>

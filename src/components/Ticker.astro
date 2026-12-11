@@ -1,0 +1,17 @@
+---
+/**
+ * A marquee. The words are printed twice so the loop has no seam. It is
+ * decoration, hidden from assistive technology: never put content only here.
+ */
+interface Props {
+  words: string[];
+}
+
+const { words } = Astro.props;
+---
+
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    {[0, 1].map(() => <ul>{words.map((word) => <li>{word}</li>)}</ul>)}
+  </div>
+</div>
