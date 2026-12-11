@@ -9,7 +9,7 @@ addons.setConfig({
   theme: create({
     base: 'light',
     brandTitle: 'Christopher Bloom · components',
-    brandUrl: '/',
+    brandUrl: 'https://christopherbloom.me/',
     brandTarget: '_self',
     colorPrimary: color.purple.$value,
     colorSecondary: color.purple.$value,

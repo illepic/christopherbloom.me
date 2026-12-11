@@ -1,0 +1,11 @@
+// A second Cloudflare Worker, serving the built Storybook as static assets at
+// its own subdomain. Deploy with: npx wrangler deploy --config wrangler.storybook.jsonc
+{
+  "name": "christopherbloom-storybook",
+  "compatibility_date": "2026-12-10",
+  "assets": {
+    "directory": "./storybook-static"
+  },
+  // Creates the DNS record and certificate for the subdomain on first deploy.
+  "routes": [{ "pattern": "storybook.christopherbloom.me", "custom_domain": true }]
+}

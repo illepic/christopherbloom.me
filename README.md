@@ -2,7 +2,7 @@
 
 Personal site and résumé for Christopher Bloom, built with [Astro](https://astro.build).
 
-One set of content and one set of design tokens produce three things: the home page, the HTML résumé at `/resume/`, and every résumé PDF. The components the pages are built from are documented in a [Storybook](https://christopherbloom.me/storybook/) that is published with the site.
+One set of content and one set of design tokens produce three things: the home page, the HTML résumé at `/resume/`, and every résumé PDF. The components the pages are built from are documented in a [Storybook](https://storybook.christopherbloom.me/) on its own subdomain.
 
 ## How it fits together
 
@@ -40,9 +40,10 @@ On Windows, work inside WSL and keep the project in the Linux filesystem (for ex
 ```sh
 bun run dev          # local site at http://localhost:4321, reloads as you edit
 bun run storybook    # local Storybook at http://localhost:6006
-bun run build        # the deployed site in dist/, with Storybook in dist/storybook/
+bun run build        # the deployed site, in dist/
+bun run build:storybook   # the deployed Storybook, in storybook-static/
 bun run pdf          # build and print every résumé PDF
-bun run screens      # build the site, then save screenshots to .screens/ for design review
+bun run screens      # build, then save screenshots to .screens/ for design review
 ```
 
 ## Components and Storybook
@@ -53,8 +54,6 @@ Anything that repeats on a page is an Astro component in `src/components/`, with
 - `.storybook/preview.ts` loads the same fonts, stylesheet and tokens as the site's layout, and adds a light and dark switch to the toolbar.
 - The published Storybook is static: each story is rendered once at build time, so the Controls panel is read-only there. Controls work in `bun run storybook`.
 - The Foundations pages read `src/tokens/tokens.json` directly.
-
-The link from the home page to `/storybook/` only works in a full build (`bun run build`), not in `bun run dev`.
 
 `bun run pdf` writes:
 
@@ -79,9 +78,14 @@ Screen readers and other software read the text of a PDF in the order it was wri
 
 ## Deploying
 
-The site is static and runs on Cloudflare Workers as static assets; `wrangler.jsonc` holds the configuration. In the Cloudflare dashboard, connect this repository to a Worker and use:
+The site and the Storybook are both static. Each runs on its own Cloudflare Worker as static assets, built from this one repository. In the Cloudflare dashboard, connect the repository to two Workers:
 
-- Build command: `bun install --frozen-lockfile && bun run build`
-- Deploy command: `npx wrangler deploy`
+| | Site | Storybook |
+| --- | --- | --- |
+| Address | `christopherbloom.me` | `storybook.christopherbloom.me` |
+| Worker name | `christopherbloom-me` | `christopherbloom-storybook` |
+| Configuration | `wrangler.jsonc` | `wrangler.storybook.jsonc` |
+| Build command | `bun install --frozen-lockfile && bun run build` | `bun install --frozen-lockfile && bun run build:storybook` |
+| Deploy command | `npx wrangler deploy` | `npx wrangler deploy --config wrangler.storybook.jsonc` |
 
-Every push to `main` then builds and deploys.
+Every push to `main` then builds and deploys both. The Storybook's configuration names its subdomain as a custom domain, so the first deploy creates the DNS record and certificate.
