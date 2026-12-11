@@ -62,7 +62,9 @@ On macOS and Linux with Chrome installed, `bun run pdf` does both steps.
 
 ## Deploying
 
-The site is static. On Cloudflare Pages, connect this repository and use:
+The site is static and runs on Cloudflare Workers as static assets; `wrangler.jsonc` holds the configuration. In the Cloudflare dashboard, connect this repository to a Worker and use:
 
-- Build command: `bun install && bun run build`
-- Output directory: `dist`
+- Build command: `bun install --frozen-lockfile && bun run build`
+- Deploy command: `npx wrangler deploy`
+
+Every push to `main` then builds and deploys.

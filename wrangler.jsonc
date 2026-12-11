@@ -1,0 +1,10 @@
+// Cloudflare Workers, serving the built site as static assets. There is no
+// server code: the Worker is only the contents of `dist`.
+{
+  "name": "christopherbloom-me",
+  "compatibility_date": "2026-12-10",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  }
+}
