@@ -15,13 +15,30 @@ One set of content and one set of design tokens produce three things: the home p
 | Résumé layout, shared by screen and PDF | `src/components/ResumeDoc.astro` |
 | Versions for a specific audience, one file each (not in git) | `src/data/variants/` |
 
-## Commands
+## Setting up
+
+You need [Bun](https://bun.sh) and Node.js 22.23.4 or later (the current LTS is fine).
 
 ```sh
 bun install
-bun run dev          # local site at http://localhost:4321
+bun run browser      # once: downloads the Chromium that prints PDFs and takes screenshots
+```
+
+On a fresh Ubuntu, that Chromium also needs a few system packages:
+
+```sh
+sudo apt-get install libnss3 libnspr4 libasound2t64 fonts-liberation fonts-noto-core
+```
+
+On Windows, work inside WSL and keep the project in the Linux filesystem (for example `~/code`), not under `/mnt/c`. Smart App Control blocks the native modules Astro loads when it runs under Windows itself, and the dev server cannot watch files across `/mnt/c`.
+
+## Commands
+
+```sh
+bun run dev          # local site at http://localhost:4321, reloads as you edit
 bun run build        # the deployed site, in dist/
 bun run pdf          # build and print every résumé PDF
+bun run screens      # build, then save screenshots to .screens/ for design review
 ```
 
 `bun run pdf` writes:
@@ -29,7 +46,7 @@ bun run pdf          # build and print every résumé PDF
 - `public/christopher-bloom-resume.pdf`: the general résumé. It is committed and published with the site.
 - `resumes/christopher-bloom-<slug>.pdf`: one per file in `src/data/variants/`. These are ignored by git.
 
-It prints with a browser that is already installed (Chrome, then Edge). Set `PDF_BROWSER=msedge` to choose one.
+It prints with the Chromium from `bun run browser`. If that is missing it tries an installed Chrome, then Edge; set `PDF_BROWSER=chrome` or `PDF_BROWSER=msedge` to choose one.
 
 ## Making a version for a specific audience
 
@@ -44,21 +61,6 @@ These pages are built only when `RESUME_VARIANTS=1` is set, which only the PDF b
 ## Why the PDF is plain underneath
 
 Screen readers and other software read the text of a PDF in the order it was written. The résumé is a single column of real text with real headings and list markers, and it avoids positioned elements, which a browser writes to the PDF out of order.
-## Building on Windows with Smart App Control
-
-Smart App Control blocks the unsigned native modules that Astro's compiler loads, so `astro build` fails under Windows itself. Build inside WSL instead, and print from Windows, where Edge is available:
-
-```sh
-# in WSL, from the project folder
-bun install
-bun run build
-bun run pdf:build
-
-# in Windows (Git Bash or PowerShell), from the project folder
-bun run pdf:print
-```
-
-On macOS and Linux with Chrome installed, `bun run pdf` does both steps.
 
 ## Deploying
 

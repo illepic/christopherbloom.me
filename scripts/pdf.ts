@@ -1,5 +1,5 @@
 /**
- * Prints the résumé pages in `.pdf-build` to PDF with an installed browser.
+ * Prints the résumé pages in `.pdf-build` to PDF.
  *
  *   public/christopher-bloom-resume.pdf   the general résumé (published with the site)
  *   resumes/christopher-bloom-<slug>.pdf  one per file in src/data/variants (never published)
@@ -8,8 +8,8 @@
  * a build that already exists.
  */
 import { mkdir, readdir, stat } from 'node:fs/promises';
-import { join, normalize, sep } from 'node:path';
-import { chromium, type Browser } from 'playwright-core';
+import { join, sep } from 'node:path';
+import { launch, serveStatic } from './lib';
 
 const root = join(import.meta.dir, '..');
 const buildDir = join(root, '.pdf-build');
@@ -19,31 +19,7 @@ if (!(await stat(join(buildDir, 'resume', 'index.html')).catch(() => null))) {
   process.exit(1);
 }
 
-// A tiny static server, so absolute asset paths resolve the way they do on the site.
-const server = Bun.serve({
-  port: 0,
-  async fetch(request) {
-    let path = decodeURIComponent(new URL(request.url).pathname);
-    if (path.endsWith('/')) path += 'index.html';
-    const target = normalize(join(buildDir, path));
-    if (!target.startsWith(buildDir + sep)) return new Response('Not found', { status: 404 });
-    const file = Bun.file(target);
-    return (await file.exists()) ? new Response(file) : new Response('Not found', { status: 404 });
-  },
-});
-
-/** Use a browser that is already installed; set PDF_BROWSER to pick one. */
-async function launch(): Promise<Browser> {
-  const channels = process.env.PDF_BROWSER ? [process.env.PDF_BROWSER] : ['chrome', 'msedge', 'chromium'];
-  for (const channel of channels) {
-    try {
-      return await chromium.launch({ channel });
-    } catch {
-      // Try the next browser.
-    }
-  }
-  throw new Error(`No browser found. Tried: ${channels.join(', ')}. Install Chrome or Edge.`);
-}
+const server = serveStatic(buildDir);
 
 const entries = await readdir(join(buildDir, 'resume'), { withFileTypes: true });
 const variants = entries.filter((entry) => entry.isDirectory()).map((entry) => entry.name);

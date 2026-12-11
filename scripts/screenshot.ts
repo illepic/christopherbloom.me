@@ -3,27 +3,15 @@
  * Reads `dist` (run `bun run build` first) and writes PNGs to `.screens/`.
  */
 import { mkdir } from 'node:fs/promises';
-import { join, normalize, sep } from 'node:path';
-import { chromium } from 'playwright-core';
+import { join } from 'node:path';
+import { launch, serveStatic } from './lib';
 
 const root = join(import.meta.dir, '..');
 const dist = join(root, 'dist');
 const out = join(root, '.screens');
 
-const server = Bun.serve({
-  port: 0,
-  async fetch(request) {
-    let path = decodeURIComponent(new URL(request.url).pathname);
-    if (path.endsWith('/')) path += 'index.html';
-    const target = normalize(join(dist, path));
-    if (!target.startsWith(dist + sep)) return new Response('Not found', { status: 404 });
-    const file = Bun.file(target);
-    return (await file.exists()) ? new Response(file) : new Response('Not found', { status: 404 });
-  },
-});
-
-const channel = process.env.PDF_BROWSER ?? (process.platform === 'win32' ? 'msedge' : 'chrome');
-const browser = await chromium.launch({ channel });
+const server = serveStatic(dist);
+const browser = await launch();
 await mkdir(out, { recursive: true });
 
 // "parts" are selectors captured on their own, for a closer look than the full page gives.

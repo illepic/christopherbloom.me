@@ -14,6 +14,8 @@
     "pdf": "bun run pdf:build && bun run pdf:print",
     "pdf:build": "RESUME_VARIANTS=1 astro build --outDir .pdf-build",
     "pdf:print": "bun scripts/pdf.ts",
+    "screens": "bun run build && bun scripts/screenshot.ts",
+    "browser": "playwright-core install chromium",
     "astro": "astro"
   },
   "dependencies": {
