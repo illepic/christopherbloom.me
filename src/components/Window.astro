@@ -1,0 +1,24 @@
+---
+/**
+ * A panel dressed as an old desktop window: a title bar with three controls,
+ * then the content. The controls are ornament, not buttons.
+ */
+interface Props {
+  title: string;
+  /** Colour of the title bar. */
+  tone?: 'purple' | 'teal' | 'pink' | 'yellow';
+  class?: string;
+}
+
+const { title, tone = 'purple', class: className } = Astro.props;
+---
+
+<div class:list={['window', `window--${tone}`, className]}>
+  <div class="window-bar" aria-hidden="true">
+    <span class="window-title">{title}</span>
+    <span class="window-controls"><i></i><i></i><i></i></span>
+  </div>
+  <div class="window-body">
+    <slot />
+  </div>
+</div>

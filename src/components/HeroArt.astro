@@ -1,0 +1,80 @@
+---
+/**
+ * The hero illustration: a striped sun over a perspective grid, crossed by a
+ * teal brushstroke and a purple scribble. Decorative, so hidden from assistive
+ * technology. Every colour is a token.
+ */
+
+// Horizon and vanishing point of the grid floor.
+const horizon = 330;
+const centre = 250;
+
+// Floor lines fan out from the vanishing point to evenly spaced points off the bottom edge.
+const fan = Array.from({ length: 15 }, (_, index) => -590 + index * 120);
+
+// Cross lines get further apart as they come toward the viewer.
+const rungs = Array.from({ length: 7 }, (_, index) => horizon + 8 + index * index * 4.6 + index * 9);
+
+// Cut-outs through the lower half of the sun, thicker toward the bottom.
+const cuts = [
+  { y: 222, h: 5 },
+  { y: 244, h: 8 },
+  { y: 268, h: 11 },
+  { y: 295, h: 15 },
+];
+---
+
+<svg class="hero-art" viewBox="0 0 500 540" role="presentation" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="sun-fill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" style="stop-color: var(--color-yellow)"></stop>
+      <stop offset="1" style="stop-color: var(--color-pink)"></stop>
+    </linearGradient>
+    <clipPath id="floor-clip">
+      <rect x="20" y={horizon} width="460" height="190"></rect>
+    </clipPath>
+  </defs>
+
+  <!-- Sun -->
+  <circle cx={centre} cy="200" r="132" fill="url(#sun-fill)" stroke="var(--color-line)" stroke-width="4"></circle>
+  {cuts.map((cut) => <rect x="110" y={cut.y} width="280" height={cut.h} fill="var(--color-paper)"></rect>)}
+
+  <!-- Grid floor -->
+  <rect x="20" y={horizon} width="460" height="190" fill="var(--color-surface)" stroke="var(--color-line)" stroke-width="4"></rect>
+  <g clip-path="url(#floor-clip)" stroke="var(--color-purple)" stroke-width="2.5" fill="none">
+    {fan.map((x) => <line x1={centre} y1={horizon} x2={centre + x} y2="560"></line>)}
+    {rungs.map((y) => <line x1="20" y1={y} x2="480" y2={y}></line>)}
+  </g>
+  <line x1="20" y1={horizon} x2="480" y2={horizon} stroke="var(--color-line)" stroke-width="4"></line>
+
+  <!-- The brushstroke: one fat pass and two dry edges -->
+  <g fill="none" stroke="var(--color-teal)" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M18 392 C 92 318, 150 452, 232 384 S 372 300, 478 372" stroke-width="40"></path>
+    <path d="M30 430 C 100 366, 156 486, 238 424 S 380 344, 470 404" stroke-width="7" opacity="0.75"></path>
+    <path d="M40 356 C 96 300, 150 410, 226 350 S 360 272, 462 332" stroke-width="4" opacity="0.6"></path>
+  </g>
+
+  <!-- The scribble -->
+  <path
+    d="M70 470 l 34 -74 l 20 62 l 36 -84 l 22 70 l 38 -92 l 24 78 l 36 -80 l 22 60 l 40 -86 l 20 64 l 34 -58"
+    fill="none"
+    stroke="var(--color-purple)"
+    stroke-width="9"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  ></path>
+
+  <!-- Sparkles -->
+  <g fill="var(--color-yellow)" stroke="var(--color-line)" stroke-width="3" stroke-linejoin="round">
+    <path d="M66 96 l 9 26 l 26 9 l -26 9 l -9 26 l -9 -26 l -26 -9 l 26 -9 z"></path>
+    <path d="M430 42 l 7 19 l 19 7 l -19 7 l -7 19 l -7 -19 l -19 -7 l 19 -7 z"></path>
+    <path d="M452 250 l 5 13 l 13 5 l -13 5 l -5 13 l -5 -13 l -13 -5 l 13 -5 z"></path>
+  </g>
+
+  <!-- Shapes -->
+  <path d="M388 120 l 44 76 h -88 z" fill="none" stroke="var(--color-pink)" stroke-width="7" stroke-linejoin="round"></path>
+  <circle cx="52" cy="250" r="15" fill="var(--color-pink)" stroke="var(--color-line)" stroke-width="3"></circle>
+  <g fill="var(--color-line)">
+    {[0, 1, 2].flatMap((row) => [0, 1, 2, 3].map((column) => <circle cx={24 + column * 16} cy={24 + row * 16} r="3"></circle>))}
+  </g>
+</svg>

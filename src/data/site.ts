@@ -2,8 +2,8 @@
 
 export const hero = {
   eyebrow: 'Portland, Oregon · Forward-deployed Engineer at Knapsack',
-  // The words inside [brackets] are set in italic accent.
-  title: 'I build design systems and the tools that [put them to work].',
+  // The words inside [brackets] are set in the brush script.
+  title: 'I build design systems and the tools that [put them to work.]',
   lede: "Nearly twenty years where design and front-end engineering meet. Today my engineering is agent-driven: I direct AI coding agents, and two decades of building by hand is how I know when they're right.",
   stats: [
     { value: '~20', unit: 'years', label: 'building for the web' },
@@ -18,20 +18,40 @@ export const now = {
   text: 'At Knapsack I work across engineering, solutions and customer experience: shipping product code, leading technical evaluations with enterprise design-system teams, and working inside customer environments to get their components, tokens and AI tooling into production.',
 };
 
-export const disciplines = [
+/** Words that scroll past in the band under the hero. */
+export const ticker = [
+  'Design systems',
+  'Design tokens',
+  'Figma Variables',
+  'TypeScript',
+  'React',
+  'Front-end architecture',
+  'Agent-driven engineering',
+  'Web components',
+];
+
+export const disciplines: {
+  icon: 'tokens' | 'architecture' | 'design-to-code' | 'agents';
+  title: string;
+  text: string;
+}[] = [
   {
+    icon: 'tokens',
     title: 'Design systems and tokens',
     text: 'Token engines, theming across brands and modes, reusable component libraries, and the documentation that gets a system adopted.',
   },
   {
+    icon: 'architecture',
     title: 'Front-end architecture',
     text: 'TypeScript and React in depth: component architecture, state machines, strict typing, performance and accessibility.',
   },
   {
+    icon: 'design-to-code',
     title: 'Design to code',
     text: 'Figma Variables, plugins and the Figma API, so that what designers define is what engineers ship.',
   },
   {
+    icon: 'agents',
     title: 'Agent-driven engineering',
     text: 'Specifications and plans, parallel agents, independent agent review and machine-enforced guardrails, on hand-built foundations.',
   },

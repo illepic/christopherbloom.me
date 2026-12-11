@@ -26,12 +26,34 @@ const channel = process.env.PDF_BROWSER ?? (process.platform === 'win32' ? 'msed
 const browser = await chromium.launch({ channel });
 await mkdir(out, { recursive: true });
 
-const shots = [
-  { name: 'home-light', path: '/', scheme: 'light', width: 1280, height: 900 },
-  { name: 'home-dark', path: '/', scheme: 'dark', width: 1280, height: 900 },
+// "parts" are selectors captured on their own, for a closer look than the full page gives.
+const shots: {
+  name: string;
+  path: string;
+  scheme: 'light' | 'dark';
+  width: number;
+  height: number;
+  parts?: string[];
+}[] = [
+  {
+    name: 'home-light',
+    path: '/',
+    scheme: 'light',
+    width: 1280,
+    height: 900,
+    parts: ['.stats', '#what', '#work .window', '#career'],
+  },
+  {
+    name: 'home-dark',
+    path: '/',
+    scheme: 'dark',
+    width: 1280,
+    height: 900,
+    parts: ['.stats', '#what', '#work .window', '.colophon'],
+  },
   { name: 'home-phone', path: '/', scheme: 'light', width: 390, height: 844 },
   { name: 'resume-light', path: '/resume/', scheme: 'light', width: 1280, height: 900 },
-] as const;
+];
 
 try {
   for (const shot of shots) {
@@ -45,6 +67,9 @@ try {
     await page.evaluate(() => document.fonts.ready);
     await page.screenshot({ path: join(out, `${shot.name}.png`), fullPage: true });
     await page.screenshot({ path: join(out, `${shot.name}-top.png`) });
+    for (const [index, selector] of (shot.parts ?? []).entries()) {
+      await page.locator(selector).first().screenshot({ path: join(out, `${shot.name}-part-${index + 1}.png`) });
+    }
     await context.close();
     console.log(`${shot.name}.png`);
   }

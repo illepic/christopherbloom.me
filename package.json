@@ -17,9 +17,12 @@
     "astro": "astro"
   },
   "dependencies": {
-    "@fontsource-variable/geist": "^5.3.1",
-    "@fontsource-variable/geist-mono": "^5.3.1",
-    "@fontsource/instrument-serif": "^5.3.1",
+    "@fontsource-variable/space-grotesk": "^5.3.1",
+    "@fontsource/dela-gothic-one": "^5.3.1",
+    "@fontsource/knewave": "^5.3.1",
+    "@fontsource/monoton": "^5.3.1",
+    "@fontsource/silkscreen": "^5.3.1",
+    "@fontsource/space-mono": "^5.3.1",
     "astro": "^7.5.0"
   },
   "devDependencies": {

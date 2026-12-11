@@ -1,60 +1,89 @@
 ---
 import Base from '../layouts/Base.astro';
+import HeroArt from '../components/HeroArt.astro';
+import Icon from '../components/Icon.astro';
 import Masthead from '../components/Masthead.astro';
 import Section from '../components/Section.astro';
+import Window from '../components/Window.astro';
 import { base as resume } from '../data/resume';
-import { about, cases, disciplines, hero, now } from '../data/site';
+import { about, cases, disciplines, hero, now, ticker } from '../data/site';
 import { swatches, tokenCount } from '../tokens/css';
 
-// "[words]" in the hero title become italic accent text.
+// "[words]" in the hero title are set in the brush script.
 const titleParts = hero.title.split(/\[(.+?)\]/);
+
+// Title bars cycle through the four fills.
+const tones = ['purple', 'teal', 'pink', 'yellow'] as const;
+
+const slug = (text: string) =>
+  text
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '_')
+    .replace(/^_|_$/g, '')
+    .slice(0, 28);
 ---
 
 <Base
   title="Christopher Bloom: design systems and front-end engineering"
   description="Christopher Bloom builds design systems and the tools that put them to work. Forward-deployed Engineer at Knapsack in Portland, Oregon."
 >
-  <a class="skip" href="#main">Skip to content</a>
+  <a class="skip label" href="#main">Skip to content</a>
   <div class="page">
     <Masthead />
+  </div>
 
-    <main id="main">
+  <main id="main">
+    <div class="page">
       <header class="hero">
-        <p class="label">{hero.eyebrow}</p>
-        <h1>
-          {titleParts.map((part, index) => (index % 2 === 1 ? <em>{part}</em> : part))}
-        </h1>
-        <p class="lede">{hero.lede}</p>
-        <div class="actions">
-          <a class="button button--solid" href="#work">See the work</a>
-          <a class="button" href="/resume/">Résumé</a>
+        <div>
+          <p class="label label--accent">{hero.eyebrow}</p>
+          <h1>
+            {titleParts.map((part, index) => (index % 2 === 1 ? <em>{part}</em> : part))}
+          </h1>
+          <p class="lede">{hero.lede}</p>
+          <div class="actions">
+            <a class="button button--solid" href="#work">See the work</a>
+            <a class="button" href="/resume/">Résumé</a>
+          </div>
         </div>
-        <ul class="stats">
-          {
-            hero.stats.map((stat) => (
-              <li>
-                <span class="stat-value">{stat.value}</span>
-                <span class="stat-unit label label--accent">{stat.unit}</span>
-                <span class="stat-label">{stat.label}</span>
-              </li>
-            ))
-          }
-        </ul>
+        <HeroArt />
       </header>
 
-      <aside class="now">
-        <p class="label label--accent">{now.label} · 2026</p>
+      <ul class="stats">
+        {
+          hero.stats.map((stat) => (
+            <li>
+              <span class="stat-value">{stat.value}</span>
+              <span class="stat-unit label">{stat.unit}</span>
+              <span class="stat-label">{stat.label}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <!-- The same words twice, so the loop has no seam. Decorative: the content is in the sections below. -->
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        {[0, 1].map(() => <ul>{ticker.map((word) => <li>{word}</li>)}</ul>)}
+      </div>
+    </div>
+
+    <div class="page">
+      <Window title={`${now.label.toLowerCase()}_2026.txt`} tone="pink" class="now">
         <p>{now.text}</p>
-      </aside>
+      </Window>
 
       <Section number="01" label="What I do" title="Four disciplines, one practice." id="what">
         <ul class="disciplines">
           {
-            disciplines.map((item, index) => (
+            disciplines.map((item) => (
               <li>
-                <span class="label label--accent">0{index + 1}</span>
-                <h3>{item.title}</h3>
-                <p>{item.text}</p>
+                <Icon name={item.icon} />
+                <div>
+                  <h3>{item.title}</h3>
+                  <p>{item.text}</p>
+                </div>
               </li>
             ))
           }
@@ -62,42 +91,46 @@ const titleParts = hero.title.split(/\[(.+?)\]/);
       </Section>
 
       <Section number="02" label="Selected work" title="Problems, and what I did about them." id="work">
-        {
-          cases.map((study) => (
-            <article class="case">
-              <p class="label">{study.context}</p>
-              <h3>{study.title}</h3>
-              <ol class="flow" aria-label="How it flows">
-                {study.flow.map((step) => (
-                  <li>
-                    <span>{step}</span>
-                  </li>
-                ))}
-              </ol>
-              <dl class="rows">
-                {study.rows.map((row) => (
-                  <div>
-                    <dt class="label label--accent">{row.label}</dt>
-                    <dd>{row.text}</dd>
-                  </div>
-                ))}
-              </dl>
-              <ul class="tags" aria-label="Technologies">
-                {study.tags.map((tag) => (
-                  <li>{tag}</li>
-                ))}
-              </ul>
-            </article>
-          ))
-        }
+        <div class="cases">
+          {
+            cases.map((study, index) => (
+              <Window title={`case_0${index + 1}_${slug(study.title)}.exe`} tone={tones[index % tones.length]}>
+                <article class="case">
+                  <p class="label">{study.context}</p>
+                  <h3>{study.title}</h3>
+                  <ol class="flow" aria-label="How it flows">
+                    {study.flow.map((step) => (
+                      <li>
+                        <span>{step}</span>
+                      </li>
+                    ))}
+                  </ol>
+                  <dl class="rows">
+                    {study.rows.map((row) => (
+                      <div>
+                        <dt class="label label--accent">{row.label}</dt>
+                        <dd>{row.text}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                  <ul class="tags" aria-label="Technologies">
+                    {study.tags.map((tag) => (
+                      <li>{tag}</li>
+                    ))}
+                  </ul>
+                </article>
+              </Window>
+            ))
+          }
+        </div>
       </Section>
 
       <Section number="03" label="Career" title="One continuous practice since 2007." id="career">
-        <ol>
+        <ol class="jobs">
           {
             resume.experience.map((job) => (
               <li class="job">
-                <p class="job-period label">{job.period}</p>
+                <p class="job-period label label--accent">{job.period}</p>
                 <div>
                   <h3>{job.org}</h3>
                   <ul class="roles">
@@ -106,7 +139,7 @@ const titleParts = hero.title.split(/\[(.+?)\]/);
                     ))}
                   </ul>
                   <details>
-                    <summary class="label label--accent">details</summary>
+                    <summary class="label">details</summary>
                     <ul class="bullets">
                       {job.bullets.map((bullet) => (
                         <li>{bullet}</li>
@@ -120,7 +153,7 @@ const titleParts = hero.title.split(/\[(.+?)\]/);
           {
             resume.earlier.map((job) => (
               <li class="job">
-                <p class="job-period label">{job.period}</p>
+                <p class="job-period label label--accent">{job.period}</p>
                 <div>
                   <h3>{job.org}</h3>
                   <ul class="roles">
@@ -133,12 +166,7 @@ const titleParts = hero.title.split(/\[(.+?)\]/);
         </ol>
       </Section>
 
-      <Section
-        number="04"
-        label="Speaking and teaching"
-        title="From conference rooms to customers."
-        id="speaking"
-      >
+      <Section number="04" label="Speaking and teaching" title="From conference rooms to customers." id="speaking">
         <dl class="community">
           {
             resume.community.map((item) => (
@@ -168,10 +196,12 @@ const titleParts = hero.title.split(/\[(.+?)\]/);
           <a class="button button--solid" href="/resume/">Résumé</a>
         </div>
       </Section>
-    </main>
+    </div>
+  </main>
 
-    <footer class="colophon">
-      <p class="label label--accent">Colophon</p>
+  <footer class="colophon">
+    <div class="page">
+      <p class="label">Colophon</p>
       <ul class="swatches" aria-label="Colour tokens in use">
         {
           swatches.map((swatch) => (
@@ -184,8 +214,9 @@ const titleParts = hero.title.split(/\[(.+?)\]/);
       </ul>
       <p>
         This page and my PDF résumé render from the same {tokenCount} design tokens, kept in one JSON file.
-        Built with Astro. Set in Instrument Serif and Geist. © {new Date().getFullYear()} Christopher Bloom.
+        Built with Astro. Set in Dela Gothic One, Knewave, Monoton, Silkscreen, Space Grotesk and Space Mono.
+        © {new Date().getFullYear()} Christopher Bloom.
       </p>
-    </footer>
-  </div>
+    </div>
+  </footer>
 </Base>

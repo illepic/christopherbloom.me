@@ -1,0 +1,52 @@
+---
+/** Chunky two-colour pictograms. Decorative; the heading beside each one carries the meaning. */
+interface Props {
+  name: 'tokens' | 'architecture' | 'design-to-code' | 'agents';
+}
+
+const { name } = Astro.props;
+---
+
+<svg class="icon" viewBox="0 0 56 56" role="presentation" aria-hidden="true" focusable="false">
+  <g stroke="var(--color-line)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none">
+    {
+      name === 'tokens' && (
+        <>
+          <rect x="6" y="8" width="20" height="20" rx="3" fill="var(--color-teal)" />
+          <rect x="30" y="8" width="20" height="20" rx="10" fill="var(--color-pink)" />
+          <rect x="6" y="32" width="20" height="16" rx="3" fill="var(--color-yellow)" />
+          <path d="M30 34 h 20 M30 41 h 20 M30 48 h 12" />
+        </>
+      )
+    }
+    {
+      name === 'architecture' && (
+        <>
+          <rect x="18" y="6" width="20" height="14" rx="2" fill="var(--color-yellow)" />
+          <rect x="4" y="36" width="20" height="14" rx="2" fill="var(--color-teal)" />
+          <rect x="32" y="36" width="20" height="14" rx="2" fill="var(--color-pink)" />
+          <path d="M28 20 v 8 M14 36 v -8 h 28 v 8" />
+        </>
+      )
+    }
+    {
+      name === 'design-to-code' && (
+        <>
+          <path d="M8 40 l 4 -14 l 16 -16 l 10 10 l -16 16 z" fill="var(--color-pink)" />
+          <path d="M22 16 l 10 10" />
+          <path d="M40 34 l 8 7 l -8 7 M34 50 l 4 -18" />
+          <circle cx="10" cy="46" r="3" fill="var(--color-yellow)" />
+        </>
+      )
+    }
+    {
+      name === 'agents' && (
+        <>
+          <path d="M28 4 l 5 15 l 15 5 l -15 5 l -5 15 l -5 -15 l -15 -5 l 15 -5 z" fill="var(--color-yellow)" />
+          <path d="M44 34 l 3 8 l 8 3 l -8 3 l -3 8 l -3 -8 l -8 -3 l 8 -3 z" fill="var(--color-teal)" transform="translate(-4 -6)" />
+          <circle cx="11" cy="45" r="6" fill="var(--color-pink)" />
+        </>
+      )
+    }
+  </g>
+</svg>

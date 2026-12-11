@@ -13,9 +13,8 @@ const { number, label, title, id } = Astro.props;
   <div class="section-mark">
     <span class="section-number" aria-hidden="true">{number}</span>
     <span class="label">{label}</span>
+    <span class="section-rule" aria-hidden="true"></span>
   </div>
-  <div>
-    <h2 id={`${id}-title`}>{title}</h2>
-    <slot />
-  </div>
+  <h2 id={`${id}-title`}>{title}</h2>
+  <slot />
 </section>

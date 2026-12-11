@@ -17,11 +17,27 @@ const contact = [
 
 <article class="resume">
   <header class="resume-head">
-    <h1>{resume.name}</h1>
-    <p class="resume-headline"><strong>{resume.headline}</strong> · {resume.tagline}</p>
-    <ul class="resume-contact">
-      {contact.map((item) => <li>{item.href ? <a href={item.href}>{item.text}</a> : item.text}</li>)}
-    </ul>
+    <div>
+      <h1>{resume.name}</h1>
+      <p class="resume-headline"><strong>{resume.headline}</strong> · {resume.tagline}</p>
+      <ul class="resume-contact">
+        {contact.map((item) => <li>{item.href ? <a href={item.href}>{item.text}</a> : item.text}</li>)}
+      </ul>
+    </div>
+    <!-- Decoration only. It sits in the normal flow, so it cannot disturb the reading order of the PDF. -->
+    <svg class="resume-mark" viewBox="0 0 128 80" fill="none" aria-hidden="true">
+      <path
+        d="M8 46 C 30 20, 52 22, 70 34 S 104 44, 114 22"
+        stroke="var(--color-teal)"
+        stroke-width="16"
+        stroke-linecap="round"></path>
+      <path
+        d="M14 62 l12 -16 l10 14 l12 -18 l10 16 l12 -20 l10 16 l12 -18 l10 12"
+        stroke="var(--color-purple)"
+        stroke-width="4"
+        stroke-linecap="round"
+        stroke-linejoin="round"></path>
+    </svg>
   </header>
 
   <section>
@@ -137,22 +153,36 @@ const contact = [
     color: var(--color-ink);
   }
 
+  .resume-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5em;
+    padding-bottom: 0.9em;
+    border-bottom: var(--border-width) solid var(--color-ink);
+  }
+
+  .resume-mark {
+    flex: none;
+    width: 7.5em;
+    height: auto;
+  }
+
   .resume h1 {
     font-family: var(--font-family-display);
-    font-size: 3.1em;
+    font-size: 2.5em;
     font-weight: 400;
-    line-height: 1;
-    letter-spacing: -0.01em;
+    line-height: 1.05;
   }
 
   .resume-headline {
-    margin-top: 0.55em;
+    margin-top: 0.5em;
     font-size: 1.08em;
   }
 
   .resume-headline strong {
     color: var(--color-accent-text);
-    font-weight: 600;
+    font-weight: 700;
   }
 
   .resume-contact {
@@ -161,11 +191,16 @@ const contact = [
     gap: 0.1em 0;
     margin-top: 0.45em;
     font-family: var(--font-family-mono);
-    font-size: 0.82em;
+    font-size: 0.8em;
     color: var(--color-muted);
   }
 
-  .resume-contact li + li::before {
+  .resume-contact li {
+    white-space: nowrap;
+  }
+
+  /* The dot trails each item, so a wrapped line never starts with one. */
+  .resume-contact li:not(:last-child)::after {
     content: '·';
     margin-inline: 0.6em;
   }
@@ -184,19 +219,20 @@ const contact = [
     gap: 0.9em;
     margin-bottom: 0.5em;
     font-family: var(--font-family-mono);
-    font-size: 0.78em;
-    font-weight: 500;
+    font-size: 0.8em;
+    font-weight: 700;
     letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--color-accent-text);
     break-after: avoid;
   }
 
+  /* The teal hatching that follows each heading across the page. */
   .resume h2::after {
     content: '';
     flex: 1;
-    height: 1px;
-    background: var(--color-line);
+    height: 0.6em;
+    background: repeating-linear-gradient(135deg, var(--color-teal) 0 3px, transparent 3px 7px);
   }
 
   .resume section > p + p {
@@ -209,7 +245,7 @@ const contact = [
   }
 
   .resume strong {
-    font-weight: 600;
+    font-weight: 700;
   }
 
   .resume-job + .resume-job {
@@ -226,22 +262,23 @@ const contact = [
 
   .resume h3 {
     font-family: var(--font-family-display);
-    font-size: 1.55em;
+    font-size: 1.2em;
     font-weight: 400;
-    line-height: 1.15;
+    line-height: 1.2;
   }
 
   .resume h3 span {
     font-family: var(--font-family-body);
-    font-size: 0.62em;
+    font-size: 0.8em;
     color: var(--color-muted);
   }
 
   .resume-period {
     flex: none;
     font-family: var(--font-family-mono);
-    font-size: 0.82em;
-    color: var(--color-muted);
+    font-size: 0.8em;
+    font-weight: 700;
+    color: var(--color-accent-text);
   }
 
   .resume-roles {
@@ -277,6 +314,7 @@ const contact = [
 
   .resume-bullets li::marker {
     color: var(--color-accent-text);
+    font-weight: 700;
   }
 
   @page {
