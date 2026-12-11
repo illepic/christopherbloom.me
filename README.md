@@ -88,4 +88,4 @@ The site and the Storybook are both static. Each runs on its own Cloudflare Work
 | Build command | `bun install --frozen-lockfile && bun run build` | `bun install --frozen-lockfile && bun run build:storybook` |
 | Deploy command | `npx wrangler deploy` | `npx wrangler deploy --config wrangler.storybook.jsonc` |
 
-Every push to `main` then builds and deploys both. The Storybook's configuration names its subdomain as a custom domain, so the first deploy creates the DNS record and certificate.
+Every push to `main` then builds and deploys both. The Storybook's configuration names its subdomain as a custom domain, so the first deploy creates the DNS record and certificate. It has no preview URLs, so turn off builds for other branches on that Worker.
