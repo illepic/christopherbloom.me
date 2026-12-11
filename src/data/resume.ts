@@ -46,7 +46,7 @@ export const base: Resume = {
   ],
   summary: [
     "Engineer with nearly 20 years of work where design and front-end engineering meet. I built the design-token engine and the Figma Variables importer behind Knapsack's design-system platform, which Fortune 500 design-system teams run in production. Before that I led a front-end group of more than 20 engineers at Phase2 and was front-end architect on large e-commerce sites, including maccosmetics.com and esteelauder.com.",
-    "My engineering today is agent-driven. I direct AI coding agents to accurate, production-quality prototypes and product code, and two decades of building by hand is why the output is right. I influence direction with working software: demos and proofs of concept built on the audience's own components, shown to design and engineering leaders.",
+    "Today I build with AI coding agents such as Claude Code and Cursor. I get accurate, production-quality prototypes and product code out of them because I wrote this kind of code by hand for two decades. I often make the case for a direction by building a demo or proof of concept on a team's own components and showing it to their design and engineering leaders.",
   ],
   skills: [
     {
@@ -60,6 +60,10 @@ export const base: Resume = {
         'design tokens and theming, multi-brand and multi-mode systems, reusable component libraries, documentation, design-to-code workflows',
     },
     { label: 'Figma', items: 'Variables, Plugin API, REST API, Code Connect, Tokens Studio' },
+    {
+      label: 'Back end',
+      items: 'Node.js, GraphQL (Apollo Server), PostgreSQL, Hasura, Auth0, SAML and OIDC single sign-on',
+    },
     {
       label: 'AI-assisted development',
       items:

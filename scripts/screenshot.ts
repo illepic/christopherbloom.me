@@ -41,7 +41,7 @@ const shots: {
     scheme: 'light',
     width: 1280,
     height: 900,
-    parts: ['.now', '#work .window', '#career', '.colophon'],
+    parts: ['#tech', '#what', '#work .window', '.colophon'],
   },
   {
     name: 'home-dark',
@@ -49,7 +49,7 @@ const shots: {
     scheme: 'dark',
     width: 1280,
     height: 900,
-    parts: ['.now', '#work .window', '#career', '.colophon'],
+    parts: ['#tech', '#what', '#work .window', '.colophon'],
   },
   { name: 'home-phone', path: '/', scheme: 'light', width: 390, height: 844 },
   { name: 'resume-light', path: '/resume/', scheme: 'light', width: 1280, height: 900 },

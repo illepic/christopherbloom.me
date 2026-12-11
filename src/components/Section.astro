@@ -1,20 +1,18 @@
 ---
 interface Props {
   number: string;
-  label: string;
   title: string;
   id: string;
 }
 
-const { number, label, title, id } = Astro.props;
+const { number, title, id } = Astro.props;
 ---
 
 <section class="section" id={id} aria-labelledby={`${id}-title`}>
-  <div class="section-mark">
+  <div class="section-head">
     <span class="section-number" aria-hidden="true">{number}</span>
-    <span class="label">{label}</span>
-    <span class="section-rule" aria-hidden="true"></span>
+    <h2 id={`${id}-title`}>{title}</h2>
   </div>
-  <h2 id={`${id}-title`}>{title}</h2>
+  <div class="section-rule" aria-hidden="true"></div>
   <slot />
 </section>

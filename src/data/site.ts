@@ -4,10 +4,10 @@ export const hero = {
   eyebrow: 'Portland, Oregon · Forward-deployed Engineer at Knapsack',
   // The words inside [brackets] are set in the brush script.
   title: 'I build design systems and the tools that [put them to work.]',
-  lede: "Nearly twenty years where design and front-end engineering meet. Today my engineering is agent-driven: I direct AI coding agents, and two decades of building by hand is how I know when they're right.",
+  lede: "I've been building for the web since 2007, mostly where design hands off to engineering. I wrote a big chunk of Knapsack's design-system platform, and now I'm the engineer its enterprise customers work with directly.",
   stats: [
     { value: '~20', unit: 'years', label: 'building for the web' },
-    { value: '145', unit: 'pull requests', label: "in one platform's token engine" },
+    { value: '145', unit: 'pull requests', label: "in Knapsack's token engine" },
     { value: '21', unit: 'talks', label: 'at conferences and meetups' },
     { value: '10+', unit: 'years', label: 'mentoring new developers' },
   ],
@@ -15,7 +15,7 @@ export const hero = {
 
 export const now = {
   label: 'Now',
-  text: 'At Knapsack I work across engineering, solutions and customer experience: shipping product code, leading technical evaluations with enterprise design-system teams, and working inside customer environments to get their components, tokens and AI tooling into production.',
+  text: "At Knapsack I split my time between product engineering, technical sales and customer work. In a given week I ship product code, run technical evaluations with enterprise design-system teams, and work in customers' own repositories to get their components, tokens and AI tooling into production. Most of what I build now, I build with AI coding agents.",
 };
 
 /** Words that scroll past in the band under the hero. */
@@ -26,35 +26,118 @@ export const ticker = [
   'Figma Variables',
   'TypeScript',
   'React',
+  'Full-stack TypeScript',
   'Front-end architecture',
-  'Agent-driven engineering',
+  'Agentic development',
   'Web components',
 ];
 
+/**
+ * The technology list: only things I have shipped with.
+ * Names that also appear in `coreTech` get a star and come first in their group.
+ */
+export const tech: { group: string; items: string[] }[] = [
+  { group: 'Languages', items: ['TypeScript', 'JavaScript', 'HTML', 'CSS', 'Sass', 'SQL'] },
+  {
+    group: 'Front end',
+    items: [
+      'React',
+      'Next.js',
+      'XState',
+      'TanStack Start',
+      'TanStack Query',
+      'Tailwind CSS',
+      'shadcn/ui',
+      'Astro',
+      'Vite',
+      'Web Components',
+      'React Native',
+      'Expo',
+    ],
+  },
+  {
+    group: 'Design systems',
+    items: [
+      'Design tokens',
+      'Figma Variables',
+      'Figma Plugin API',
+      'Figma REST API',
+      'Code Connect',
+      'Tokens Studio',
+      'Style Dictionary',
+      'DTCG token format',
+      'Multi-brand theming',
+    ],
+  },
+  {
+    group: 'AI',
+    items: [
+      'Claude Code',
+      'Cursor',
+      'Model Context Protocol (MCP)',
+      'Anthropic API',
+      'Agent skills and subagents',
+      'Vercel eve',
+      'T3 Code',
+    ],
+  },
+  {
+    group: 'Back end',
+    items: ['Node.js', 'Bun', 'GraphQL', 'Apollo Server', 'PostgreSQL', 'Hasura', 'Drizzle', 'Elysia', 'Effect', 'Zod'],
+  },
+  { group: 'Identity', items: ['Auth0', 'SAML', 'OIDC', 'Single sign-on', 'Better Auth'] },
+  {
+    group: 'Testing',
+    items: ['Vitest', 'Playwright', 'React Testing Library', 'Accessibility testing (axe)', 'Strict TypeScript', 'Biome'],
+  },
+  {
+    group: 'Delivery',
+    items: ['GitHub Actions', 'Docker', 'Cloudflare', 'Render', 'OpenTelemetry', 'Sentry', 'PostHog'],
+  },
+  { group: 'Before 2021', items: ['Drupal', 'PHP', 'Twig', 'Pattern Lab', 'Atomic Design'] },
+];
+
+export const coreTech = [
+  'TypeScript',
+  'React',
+  'Next.js',
+  'XState',
+  'Design tokens',
+  'Figma Variables',
+  'Claude Code',
+  'GraphQL',
+  'Vitest',
+];
+
 export const disciplines: {
-  icon: 'tokens' | 'architecture' | 'design-to-code' | 'agents';
+  icon: 'full-stack' | 'tokens' | 'architecture' | 'design-to-code' | 'agents';
   title: string;
   text: string;
 }[] = [
   {
+    icon: 'full-stack',
+    title: 'Full-stack TypeScript',
+    text: 'I work in TypeScript on both sides: React and Next.js in the browser, and Node.js, GraphQL and PostgreSQL on the server. Strict types throughout.',
+  },
+  {
     icon: 'tokens',
     title: 'Design systems and tokens',
-    text: 'Token engines, theming across brands and modes, reusable component libraries, and the documentation that gets a system adopted.',
+    text: 'I build token engines, multi-brand and light and dark theming, and component libraries, and I write the docs that go with them.',
   },
   {
     icon: 'architecture',
     title: 'Front-end architecture',
-    text: 'TypeScript and React in depth: component architecture, state machines, strict typing, performance and accessibility.',
+    text: 'Mostly React, with XState for anything stateful. I care about component structure, performance and accessibility.',
   },
   {
     icon: 'design-to-code',
     title: 'Design to code',
-    text: 'Figma Variables, plugins and the Figma API, so that what designers define is what engineers ship.',
+    text: 'I use Figma Variables, the plugin API and the REST API to get what designers define into code without anyone retyping it.',
   },
   {
     icon: 'agents',
-    title: 'Agent-driven engineering',
-    text: 'Specifications and plans, parallel agents, independent agent review and machine-enforced guardrails, on hand-built foundations.',
+    title: 'Agentic development',
+    text: 'I write the spec, run several coding agents at once, and have a second agent review the work. Strict types, tests and lint rules catch the rest.',
   },
 ];
 
@@ -71,90 +154,90 @@ export type CaseStudy = {
 
 export const cases: CaseStudy[] = [
   {
-    title: 'A token engine designers and engineers share',
+    title: "Knapsack's design-token engine",
     context: 'Knapsack · 2021 to 2026',
     rows: [
       {
         label: 'Constraint',
-        text: 'Enterprise design systems carry thousands of tokens across brands and modes. Designers define them in Figma, engineers consume them in code, and the two drift apart.',
+        text: 'A big design system has thousands of tokens across brands and light and dark modes. Designers keep them in Figma, engineers use them in code, and the two copies drift apart.',
       },
       {
         label: 'My role',
-        text: "Built most of the platform's token engine over five years, across about 145 pull requests.",
+        text: 'I built most of the token engine over five years, in about 145 pull requests.',
       },
       {
         label: 'Approach',
-        text: 'A collections-and-modes model that mirrors Figma Variables, with validation, a Tokens Studio parser, and output formats for the languages teams already use.',
+        text: 'It uses the same collections and modes as Figma Variables. It validates tokens, reads Tokens Studio files, and writes CSS, SCSS and Less.',
       },
       {
         label: 'Outcome',
-        text: 'Runs in production for Fortune 500 design-system teams. Conversion of one 11,000-token set fell from 2,200 ms to 822 ms.',
+        text: "Fortune 500 design-system teams run it in production. Converting one customer's 11,000 tokens went from 2,200 ms to 822 ms.",
       },
     ],
     flow: ['Figma Variables', 'validate', 'collections + modes', 'CSS · SCSS · Less'],
     tags: ['TypeScript', 'Design tokens', 'Tokens Studio', 'GraphQL'],
   },
   {
-    title: 'Figma Variables, with the errors caught first',
+    title: 'The Figma Variables importer',
     context: 'Knapsack · 2024',
     rows: [
       {
         label: 'Constraint',
-        text: "A designer's export can carry broken references that only show up after it lands in code.",
+        text: "A designer's export can contain broken references, and nobody notices until it is already in code.",
       },
-      { label: 'My role', text: 'Built and owned the importer, in about 20 pull requests.' },
+      { label: 'My role', text: 'I built the importer and owned it, in about 20 pull requests.' },
       {
         label: 'Approach',
-        text: 'Validate before import, first in the browser and then as a Next.js server action. Report missing references inside the Figma plugin, where the designer can fix them.',
+        text: 'It checks the variables before importing them (first in the browser, later in a Next.js server action) and lists any missing references in the Figma plugin, where the designer can fix them.',
       },
       {
         label: 'Outcome',
-        text: 'Shipped and presented in a public platform webinar in 2024. Design teams see problems before export, not after.',
+        text: 'It shipped in 2024 and I demoed it in a public Knapsack webinar. Designers now see the problems before they export.',
       },
     ],
     flow: ['Figma plugin', 'validate', 'report in Figma', 'import'],
     tags: ['Figma Plugin API', 'Figma Variables', 'Next.js', 'TypeScript'],
   },
   {
-    title: 'A 240-second build, down to 5',
+    title: "A customer's build, from 240 seconds to 5",
     context: 'A Fortune Global 500 pharmaceutical company · 2024',
     rows: [
       {
         label: 'Constraint',
-        text: "Every workspace build took four minutes, and the fix had to happen inside the customer's repository, under their access rules.",
+        text: "Every build of the customer's workspace took four minutes. The fix had to be made in their repository, under their access rules.",
       },
       {
         label: 'My role',
-        text: "Embedded engineer, onboarded as a vetted contractor with access to the customer's GitHub Enterprise.",
+        text: 'I was onboarded as a vetted contractor with access to their GitHub Enterprise.',
       },
       {
         label: 'Approach',
-        text: 'Diagnosed the build inside their repository and fixed it in two stages, merging through their own review process.',
+        text: 'I found the cause in their repository and fixed it in two rounds, each merged through their own code review.',
       },
-      { label: 'Outcome', text: 'From 240 seconds to 60, then to 5, by my own measurement.' },
+      { label: 'Outcome', text: 'The build went from 240 seconds to 60, then to 5 (my own measurements).' },
     ],
     flow: ['240 s', '60 s', '5 s'],
     tags: ['Build performance', 'GitHub Enterprise', 'Embedded delivery'],
   },
   {
-    title: 'Agent-driven, and still strict',
-    context: 'Knapsack and independent products · 2026',
+    title: 'How I build with AI coding agents',
+    context: 'Knapsack and my own products · 2026',
     rows: [
       {
         label: 'Constraint',
-        text: 'AI agents write code quickly. Speed is worth nothing unless the output is correct.',
+        text: 'AI coding agents write a lot of code fast, and some of it is wrong. Someone has to catch that before it merges.',
       },
       {
         label: 'My role',
-        text: 'I direct the agents and own the result: I write the specification, review the plan, and decide what merges.',
+        text: "I write the spec, review the agent's plan, and decide what gets merged.",
       },
       {
         label: 'Approach',
-        text: 'Specifications and plans first, agents working in parallel, a second agent reviewing independently, and guardrails that machines enforce: strict types, tests and lint rules.',
+        text: "I start from a written spec and plan, run several agents in parallel, and have a second agent review the first one's work. Strict types, tests and lint rules catch what review misses.",
       },
       {
         label: 'Outcome',
-        text: 'An application UI taken from 2,263 type errors to zero under strict TypeScript. On an independent product, 264 pull requests merged and 387 test files written in 40 days.',
+        text: "At Knapsack, the application UI went from 2,263 type errors to zero under strict TypeScript. On a product of my own, 264 pull requests merged and 387 test files were written in 40 days.",
       },
     ],
     flow: ['spec', 'plan', 'parallel agents', 'agent review', 'merge'],
@@ -164,9 +247,9 @@ export const cases: CaseStudy[] = [
 ];
 
 export const about = [
-  'I started on the web in 2007 and never left the seam between design and engineering. I have been a designer-developer, an agency director, an instructor, a principal engineer and, lately, the engineer customers deal with directly.',
-  'Teaching runs through all of it. I taught web development at the Art Institute of Portland, co-organized two Portland code-mentoring meetups, and have mentored new developers one to one for more than a decade.',
-  'Always happy to nerd out about design systems, design tokens and where AI is taking the way we build software.',
+  "I started building websites in 2007 and I've stayed between design and engineering ever since. I've been a designer-developer, an agency engineering director, a college instructor and a principal engineer. Lately I'm the engineer customers work with directly.",
+  "I've always taught alongside the day job. I taught web development at the Art Institute of Portland, co-organized two code-mentoring meetups in Portland, and have mentored new developers one-on-one for more than ten years.",
+  "I'm always happy to nerd out about design systems, design tokens and how AI is changing the way we build software.",
 ];
 
 /** Footer badges, in the proportions of the 88 by 31 pixel buttons of the early web. */

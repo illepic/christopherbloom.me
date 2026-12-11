@@ -6,7 +6,7 @@ import Masthead from '../components/Masthead.astro';
 import Section from '../components/Section.astro';
 import Window from '../components/Window.astro';
 import { base as resume } from '../data/resume';
-import { about, badges, cases, disciplines, hero, now, ticker } from '../data/site';
+import { about, badges, cases, coreTech, disciplines, hero, now, tech, ticker } from '../data/site';
 import { swatches, tokenCount } from '../tokens/css';
 
 // "[words]" in the hero title are set in the brush script.
@@ -18,9 +18,17 @@ const tones = ['purple', 'teal', 'pink', 'yellow'] as const;
 const slug = (text: string) =>
   text
     .toLowerCase()
+    .replace(/['’]/g, '')
     .replace(/[^a-z0-9]+/g, '_')
     .replace(/^_|_$/g, '')
     .slice(0, 28);
+
+// Starred technologies come first in their group.
+const isCore = (name: string) => coreTech.includes(name);
+const techGroups = tech.map(({ group, items }) => ({
+  group,
+  items: [...items.filter(isCore), ...items.filter((name) => !isCore(name))],
+}));
 
 // The footer counter: days since the start of 2007, as of the day the site was built.
 const built = new Date();
@@ -86,7 +94,29 @@ const footerLinks = [
         <p>{now.text}</p>
       </Window>
 
-      <Section number="01" label="What I do" title="Four disciplines, one practice." id="what">
+      <Section number="01" title="Tech I work in" id="tech">
+        <Window title="tech_stack.exe" tone="teal">
+          <dl class="tech">
+            {
+              techGroups.map(({ group, items }) => (
+                <div>
+                  <dt class="label label--accent">{group}</dt>
+                  <dd>
+                    <ul class="chips">
+                      {items.map((name) => (
+                        <li class:list={[isCore(name) && 'chip--core']}>{name}</li>
+                      ))}
+                    </ul>
+                  </dd>
+                </div>
+              ))
+            }
+          </dl>
+          <p class="tech-key"><span class="chip--core">Starred</span> is what I use most.</p>
+        </Window>
+      </Section>
+
+      <Section number="02" title="What I do" id="what">
         <ul class="disciplines">
           {
             disciplines.map((item) => (
@@ -102,7 +132,7 @@ const footerLinks = [
         </ul>
       </Section>
 
-      <Section number="02" label="Selected work" title="Problems, and what I did about them." id="work">
+      <Section number="03" title="Selected work" id="work">
         <div class="cases">
           {
             cases.map((study, index) => (
@@ -140,7 +170,7 @@ const footerLinks = [
         </div>
       </Section>
 
-      <Section number="03" label="Career" title="One continuous practice since 2007." id="career">
+      <Section number="04" title="Where I've worked" id="career">
         <ol class="jobs">
           {
             resume.experience.map((job) => (
@@ -181,7 +211,7 @@ const footerLinks = [
         </ol>
       </Section>
 
-      <Section number="04" label="Speaking and teaching" title="From conference rooms to customers." id="speaking">
+      <Section number="05" title="Talks, podcasts and mentoring" id="speaking">
         <Window title="talks_and_teaching.txt" tone="yellow">
           <dl class="community">
             {
@@ -196,7 +226,7 @@ const footerLinks = [
         </Window>
       </Section>
 
-      <Section number="05" label="About" title="Designer-developer, then and now." id="about">
+      <Section number="06" title="About me" id="about">
         <Window title="about_me.html" tone="teal" menu>
           <div class="prose">
             {about.map((paragraph) => <p>{paragraph}</p>)}
