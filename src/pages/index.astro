@@ -6,7 +6,7 @@ import Masthead from '../components/Masthead.astro';
 import Section from '../components/Section.astro';
 import Window from '../components/Window.astro';
 import { base as resume } from '../data/resume';
-import { about, cases, disciplines, hero, now, ticker } from '../data/site';
+import { about, badges, cases, disciplines, hero, now, ticker } from '../data/site';
 import { swatches, tokenCount } from '../tokens/css';
 
 // "[words]" in the hero title are set in the brush script.
@@ -21,6 +21,20 @@ const slug = (text: string) =>
     .replace(/[^a-z0-9]+/g, '_')
     .replace(/^_|_$/g, '')
     .slice(0, 28);
+
+// The footer counter: days since the start of 2007, as of the day the site was built.
+const built = new Date();
+const days = Math.floor((built.getTime() - Date.UTC(2007, 0, 1)) / 86_400_000);
+const digits = String(days).padStart(6, '0').split('');
+const updated = built.toLocaleDateString('en-US', { day: 'numeric', month: 'long', year: 'numeric' });
+
+const footerLinks = [
+  { label: 'Top', href: '#main' },
+  { label: 'Work', href: '#work' },
+  { label: 'Career', href: '#career' },
+  { label: 'About', href: '#about' },
+  { label: 'Résumé', href: '/resume/' },
+];
 ---
 
 <Base
@@ -28,9 +42,7 @@ const slug = (text: string) =>
   description="Christopher Bloom builds design systems and the tools that put them to work. Forward-deployed Engineer at Knapsack in Portland, Oregon."
 >
   <a class="skip label" href="#main">Skip to content</a>
-  <div class="page">
-    <Masthead />
-  </div>
+  <Masthead />
 
   <main id="main">
     <div class="page">
@@ -62,7 +74,7 @@ const slug = (text: string) =>
       </ul>
     </div>
 
-    <!-- The same words twice, so the loop has no seam. Decorative: the content is in the sections below. -->
+    <!-- A marquee. The same words twice, so the loop has no seam. Decorative: the content is in the sections below. -->
     <div class="ticker" aria-hidden="true">
       <div class="ticker-track">
         {[0, 1].map(() => <ul>{ticker.map((word) => <li>{word}</li>)}</ul>)}
@@ -70,7 +82,7 @@ const slug = (text: string) =>
     </div>
 
     <div class="page">
-      <Window title={`${now.label.toLowerCase()}_2026.txt`} tone="pink" class="now">
+      <Window title={`${now.label.toLowerCase()}.txt`} tone="pink" menu class="now">
         <p>{now.text}</p>
       </Window>
 
@@ -96,7 +108,10 @@ const slug = (text: string) =>
             cases.map((study, index) => (
               <Window title={`case_0${index + 1}_${slug(study.title)}.exe`} tone={tones[index % tones.length]}>
                 <article class="case">
-                  <p class="label">{study.context}</p>
+                  <p class="label">
+                    {study.context}
+                    {study.fresh && <strong class="new">New!</strong>}
+                  </p>
                   <h3>{study.title}</h3>
                   <ol class="flow" aria-label="How it flows">
                     {study.flow.map((step) => (
@@ -167,22 +182,26 @@ const slug = (text: string) =>
       </Section>
 
       <Section number="04" label="Speaking and teaching" title="From conference rooms to customers." id="speaking">
-        <dl class="community">
-          {
-            resume.community.map((item) => (
-              <div>
-                <dt class="label label--accent">{item.label}</dt>
-                <dd>{item.text}</dd>
-              </div>
-            ))
-          }
-        </dl>
+        <Window title="talks_and_teaching.txt" tone="yellow">
+          <dl class="community">
+            {
+              resume.community.map((item) => (
+                <div>
+                  <dt class="label label--accent">{item.label}</dt>
+                  <dd>{item.text}</dd>
+                </div>
+              ))
+            }
+          </dl>
+        </Window>
       </Section>
 
       <Section number="05" label="About" title="Designer-developer, then and now." id="about">
-        <div class="prose">
-          {about.map((paragraph) => <p>{paragraph}</p>)}
-        </div>
+        <Window title="about_me.html" tone="teal" menu>
+          <div class="prose">
+            {about.map((paragraph) => <p>{paragraph}</p>)}
+          </div>
+        </Window>
         <div class="contact-links">
           {
             resume.links
@@ -200,7 +219,39 @@ const slug = (text: string) =>
   </main>
 
   <footer class="colophon">
+    <p class="construction"><span class="label">Always under construction</span></p>
     <div class="page">
+      <!-- The web 1.0 corner: centred, in the browser's own serif, with a counter and badges. -->
+      <div class="webone">
+        <p class="webone-title">Thanks for visiting my home page!</p>
+        <p class="counter">
+          <span class="counter-digits" aria-hidden="true">{digits.map((digit) => <i>{digit}</i>)}</span>
+          <span>{days.toLocaleString('en-US')} days on the web, counting from 2007</span>
+        </p>
+        <nav class="webone-nav" aria-label="Footer">
+          [{' '}
+          {
+            footerLinks.map((link, index) => (
+              <>
+                {index > 0 && ' | '}
+                <a href={link.href}>{link.label}</a>
+              </>
+            ))
+          }{' '}
+          ]
+        </nav>
+        <ul class="badges" aria-label="Badges">
+          {
+            badges.map((badge) => (
+              <li class={`badge badge--${badge.tone}`}>
+                <span>{badge.top}</span> <strong>{badge.bottom}</strong>
+              </li>
+            ))
+          }
+        </ul>
+        <p>Last updated {updated}. Best viewed with any browser, at any size.</p>
+      </div>
+
       <p class="label">Colophon</p>
       <ul class="swatches" aria-label="Colour tokens in use">
         {
@@ -214,8 +265,8 @@ const slug = (text: string) =>
       </ul>
       <p>
         This page and my PDF résumé render from the same {tokenCount} design tokens, kept in one JSON file.
-        Built with Astro. Set in Dela Gothic One, Knewave, Monoton, Silkscreen, Space Grotesk and Space Mono.
-        © {new Date().getFullYear()} Christopher Bloom.
+        Built with Astro. Set in Dela Gothic One, Knewave, Monoton, Silkscreen, Space Grotesk and Space Mono,
+        with Times New Roman where it belongs. © {built.getFullYear()} Christopher Bloom.
       </p>
     </div>
   </footer>

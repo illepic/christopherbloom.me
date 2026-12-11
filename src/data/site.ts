@@ -20,6 +20,7 @@ export const now = {
 
 /** Words that scroll past in the band under the hero. */
 export const ticker = [
+  'Welcome to my home page',
   'Design systems',
   'Design tokens',
   'Figma Variables',
@@ -64,6 +65,8 @@ export type CaseStudy = {
   /** A left-to-right flow, drawn as chips. */
   flow: string[];
   tags: string[];
+  /** Marks the most recent piece of work with a "New!" sticker. */
+  fresh?: boolean;
 };
 
 export const cases: CaseStudy[] = [
@@ -156,6 +159,7 @@ export const cases: CaseStudy[] = [
     ],
     flow: ['spec', 'plan', 'parallel agents', 'agent review', 'merge'],
     tags: ['Claude Code', 'Cursor', 'MCP', 'Strict TypeScript'],
+    fresh: true,
   },
 ];
 
@@ -163,4 +167,14 @@ export const about = [
   'I started on the web in 2007 and never left the seam between design and engineering. I have been a designer-developer, an agency director, an instructor, a principal engineer and, lately, the engineer customers deal with directly.',
   'Teaching runs through all of it. I taught web development at the Art Institute of Portland, co-organized two Portland code-mentoring meetups, and have mentored new developers one to one for more than a decade.',
   'Always happy to nerd out about design systems, design tokens and where AI is taking the way we build software.',
+];
+
+/** Footer badges, in the proportions of the 88 by 31 pixel buttons of the early web. */
+export const badges: { top: string; bottom: string; tone: 'purple' | 'teal' | 'pink' | 'yellow' }[] = [
+  { top: 'Built with', bottom: 'Astro', tone: 'purple' },
+  { top: 'Design tokens', bottom: 'inside', tone: 'teal' },
+  { top: 'TypeScript', bottom: 'strict mode', tone: 'yellow' },
+  { top: 'Best viewed with', bottom: 'any browser', tone: 'pink' },
+  { top: '100%', bottom: 'frames-free', tone: 'teal' },
+  { top: 'Made in', bottom: 'Portland, OR', tone: 'yellow' },
 ];

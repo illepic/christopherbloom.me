@@ -1,23 +1,51 @@
 ---
 /**
- * A panel dressed as an old desktop window: a title bar with three controls,
- * then the content. The controls are ornament, not buttons.
+ * A panel dressed as a 1990s desktop window: a title bar with three controls,
+ * an optional menu row, then the content. The bar and menu are ornament, not
+ * controls, so they are hidden from assistive technology.
  */
 interface Props {
   title: string;
   /** Colour of the title bar. */
   tone?: 'purple' | 'teal' | 'pink' | 'yellow';
+  /** Show a File / Edit / View / Help row under the title bar. */
+  menu?: boolean;
+  /** Drop the frame when printed, leaving only the content. */
+  printBare?: boolean;
   class?: string;
 }
 
-const { title, tone = 'purple', class: className } = Astro.props;
+const { title, tone = 'purple', menu = false, printBare = false, class: className } = Astro.props;
+const menus = ['File', 'Edit', 'View', 'Help'];
 ---
 
-<div class:list={['window', `window--${tone}`, className]}>
-  <div class="window-bar" aria-hidden="true">
-    <span class="window-title">{title}</span>
-    <span class="window-controls"><i></i><i></i><i></i></span>
+<div class:list={['window', `window--${tone}`, printBare && 'window--print-bare', className]}>
+  <div class:list={['window-bar', printBare && 'screen-only']} aria-hidden="true">
+    <span class="window-title">
+      <svg class="window-icon" viewBox="0 0 16 16" aria-hidden="true">
+        <path d="M2 1h8l4 4v10H2z" fill="var(--color-surface)" stroke="var(--color-on-accent)" stroke-width="1.5"></path>
+        <path d="M10 1v4h4M5 8h6M5 11h6" fill="none" stroke="var(--color-on-accent)" stroke-width="1.5"></path>
+      </svg>
+      {title}
+    </span>
+    <span class="window-controls">
+      <i><svg viewBox="0 0 10 10"><path d="M2 8h6"></path></svg></i>
+      <i><svg viewBox="0 0 10 10"><path d="M1.5 2h7v6.5h-7z"></path></svg></i>
+      <i><svg viewBox="0 0 10 10"><path d="M2 2l6 6M8 2l-6 6"></path></svg></i>
+    </span>
   </div>
+  {
+    menu && (
+      <div class:list={['window-menu', printBare && 'screen-only']} aria-hidden="true">
+        {menus.map((item) => (
+          <span>
+            <u>{item[0]}</u>
+            {item.slice(1)}
+          </span>
+        ))}
+      </div>
+    )
+  }
   <div class="window-body">
     <slot />
   </div>

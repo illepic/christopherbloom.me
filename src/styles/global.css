@@ -1,4 +1,17 @@
-/* Every value below comes from src/tokens/tokens.json. */
+/*
+ * Values come from src/tokens/tokens.json. The only exceptions are white and
+ * black, mixed into a coloured fill to light and shade its bevel.
+ */
+
+:root {
+  /* A raised edge and a sunken one, as on a 1990s desktop. */
+  --bevel-out:
+    inset var(--border-bevel) var(--border-bevel) 0 var(--color-chrome-light),
+    inset calc(var(--border-bevel) * -1) calc(var(--border-bevel) * -1) 0 var(--color-chrome-dark);
+  --bevel-in:
+    inset var(--border-bevel) var(--border-bevel) 0 var(--color-chrome-dark),
+    inset calc(var(--border-bevel) * -1) calc(var(--border-bevel) * -1) 0 var(--color-chrome-light);
+}
 
 *,
 *::before,
@@ -13,9 +26,10 @@ html {
   scroll-padding-top: var(--space-7);
 }
 
+/* The wallpaper is a tile: confetti by day, a starfield by night. */
 body {
   margin: 0;
-  background: var(--color-paper);
+  background: var(--color-paper) var(--pattern-page);
   color: var(--color-ink);
   font-family: var(--font-family-body);
   font-size: var(--font-size-body);
@@ -56,7 +70,6 @@ a:hover {
 :focus-visible {
   outline: var(--border-width) solid var(--color-accent-text);
   outline-offset: 3px;
-  border-radius: var(--radius-small);
 }
 
 ::selection {
@@ -98,89 +111,152 @@ a:hover {
   color: var(--color-accent-text);
 }
 
-/* The house frame: a heavy outline and a hard shadow. */
-.frame {
-  background: var(--color-surface);
-  border: var(--border-width) solid var(--color-line);
-  box-shadow: var(--border-shadow) var(--border-shadow) 0 var(--color-shadow);
+/*
+ * Coloured things with a bevel: buttons, stat tiles and badges. Each sets
+ * --fill; the lit and shaded edges are mixed from it.
+ */
+.button,
+.stats li,
+.badge {
+  background: var(--fill);
+  box-shadow:
+    inset 3px 3px 0 color-mix(in oklab, var(--fill), white 55%),
+    inset -3px -3px 0 color-mix(in oklab, var(--fill), black 28%),
+    var(--drop, 0 0 0 transparent);
 }
 
-/* ---------- Header ---------- */
+/* ---------- Taskbar ---------- */
 
-.masthead {
+.taskbar {
+  background: var(--color-chrome);
+  border-bottom: var(--border-width) solid var(--color-line);
+  box-shadow: inset 0 var(--border-bevel) 0 var(--color-chrome-light);
+}
+
+.taskbar-inner {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: var(--space-5);
-  padding-block: var(--space-5);
+  gap: var(--space-2) var(--space-3);
+  padding-block: var(--space-2);
 }
 
-.wordmark {
+.start,
+.task-links a {
   display: inline-flex;
-  align-items: baseline;
-  gap: 0.35em;
-  font-family: var(--font-family-display);
-  font-size: var(--font-size-h3);
-  line-height: 1;
+  align-items: center;
+  background: var(--color-chrome);
+  color: var(--color-ink);
+  border: 2px solid var(--color-line);
+  box-shadow: var(--bevel-out);
   text-decoration: none;
+  white-space: nowrap;
 }
 
-.wordmark em {
+.start {
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-3) var(--space-1) var(--space-2);
+  font-family: var(--font-family-display);
+  font-size: 1rem;
+  line-height: 1.2;
+}
+
+.start-mark {
+  flex: none;
+  width: 2rem;
+}
+
+.start em {
   font-family: var(--font-family-script);
   font-style: normal;
-  font-size: 1.35em;
+  font-size: 1.3em;
   color: var(--color-accent-text);
-  text-shadow: 2px 2px 0 var(--color-teal);
 }
 
-.masthead nav {
+.task-links {
+  display: flex;
+  flex: 1;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.task-links a {
+  padding: var(--space-2) var(--space-3);
+}
+
+.start:hover,
+.task-links a:hover {
+  color: var(--color-ink);
+  background: var(--color-surface);
+}
+
+.start:active,
+.task-links a:active {
+  box-shadow: var(--bevel-in);
+}
+
+.tray {
   display: flex;
   align-items: center;
-  gap: var(--space-5);
+  gap: var(--space-1);
+  margin-left: auto;
+  padding: var(--space-1) var(--space-2);
+  box-shadow: var(--bevel-in);
 }
 
-.nav-links {
-  display: flex;
-  gap: var(--space-5);
-}
-
-.nav-links a {
-  color: var(--color-ink);
-  text-decoration: none;
-}
-
-.nav-links a:hover {
-  color: var(--color-accent-text);
-  text-decoration: underline;
-  text-decoration-color: var(--color-pink);
-}
-
-@media (max-width: 44rem) {
-  .nav-links {
-    display: none;
-  }
-}
-
-.theme-toggle {
-  display: inline-grid;
+.tray button {
+  display: grid;
   place-items: center;
-  width: 2.5rem;
-  height: 2.5rem;
-  border: var(--border-width) solid var(--color-line);
-  border-radius: var(--radius-pill);
-  background: var(--color-yellow);
-  color: var(--color-on-accent);
-  box-shadow: 3px 3px 0 var(--color-shadow);
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  background: none;
+  color: var(--color-ink);
+  border: 0;
   cursor: pointer;
 }
 
-.theme-toggle:hover {
-  background: var(--color-pink);
+.tray button:hover {
+  background: var(--color-surface);
 }
 
-.theme-toggle svg {
-  width: 1.1rem;
-  height: 1.1rem;
+.tray svg {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+.motion-toggle svg {
+  fill: currentColor;
+}
+
+.motion-toggle .icon-play,
+.motion-toggle[aria-pressed='true'] .icon-pause {
+  display: none;
+}
+
+.motion-toggle[aria-pressed='true'] .icon-play {
+  display: block;
+}
+
+.tray-clock {
+  padding-inline: var(--space-2);
+  color: var(--color-ink);
+  white-space: nowrap;
+}
+
+@media (max-width: 54rem) {
+  .task-links {
+    order: 3;
+    flex-basis: 100%;
+    overflow-x: auto;
+  }
+}
+
+/* On a phone the clock gives way, so the tray stays beside the start button. */
+@media (max-width: 30rem) {
+  .tray-clock {
+    display: none;
+  }
 }
 
 /* ---------- Hero ---------- */
@@ -203,7 +279,7 @@ a:hover {
   text-wrap: balance;
 }
 
-/* The brushed phrase. Purple in light and cyan in dark, with an offset echo. */
+/* The brushed phrase, extruded like word art: three steps of pink, then teal. */
 .hero h1 em {
   display: inline-block;
   font-family: var(--font-family-script);
@@ -211,7 +287,12 @@ a:hover {
   font-size: 1.12em;
   line-height: 1;
   color: var(--color-accent-text);
-  text-shadow: 0.06em 0.06em 0 var(--color-pink);
+  text-shadow:
+    0.025em 0.025em 0 var(--color-pink),
+    0.05em 0.05em 0 var(--color-pink),
+    0.075em 0.075em 0 var(--color-pink),
+    0.1em 0.1em 0 var(--color-teal),
+    0.125em 0.125em 0 var(--color-teal);
   transform: rotate(-3deg);
   transform-origin: left center;
 }
@@ -229,6 +310,38 @@ a:hover {
   max-height: 34rem;
 }
 
+/* Two-frame animations, in the manner of an animated GIF. */
+.sticker {
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: rotate(-10deg);
+  animation: wobble 1.4s steps(1) infinite;
+}
+
+.twinkle path {
+  animation: twinkle 1.8s steps(1) infinite;
+}
+
+.twinkle path:nth-child(2) {
+  animation-delay: 0.6s;
+}
+
+.twinkle path:nth-child(3) {
+  animation-delay: 1.2s;
+}
+
+@keyframes wobble {
+  50% {
+    transform: rotate(6deg);
+  }
+}
+
+@keyframes twinkle {
+  50% {
+    opacity: 0.2;
+  }
+}
+
 .actions {
   display: flex;
   flex-wrap: wrap;
@@ -237,36 +350,35 @@ a:hover {
 }
 
 .button {
+  --fill: var(--color-yellow);
+  --drop: 4px 4px 0 var(--color-shadow);
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
   padding: var(--space-3) var(--space-5);
-  background: var(--color-yellow);
   color: var(--color-on-accent);
   border: var(--border-width) solid var(--color-line);
-  box-shadow: 4px 4px 0 var(--color-shadow);
   font-family: var(--font-family-label);
   font-size: var(--font-size-small);
   text-transform: uppercase;
   text-decoration: none;
-  transition:
-    transform 120ms ease,
-    box-shadow 120ms ease;
 }
 
 .button--solid {
-  background: var(--color-teal);
+  --fill: var(--color-teal);
 }
 
 .button:hover {
+  --fill: var(--color-pink);
   color: var(--color-on-accent);
-  transform: translate(2px, 2px);
-  box-shadow: 2px 2px 0 var(--color-shadow);
 }
 
+/* Pressed: the bevel turns inside out and the button drops onto its shadow. */
 .button:active {
   transform: translate(4px, 4px);
-  box-shadow: none;
+  box-shadow:
+    inset 3px 3px 0 color-mix(in oklab, var(--fill), black 28%),
+    inset -3px -3px 0 color-mix(in oklab, var(--fill), white 55%);
 }
 
 @media (max-width: 56rem) {
@@ -290,26 +402,26 @@ a:hover {
 }
 
 .stats li {
+  --drop: var(--border-shadow) var(--border-shadow) 0 var(--color-shadow);
   padding: var(--space-4);
   border: var(--border-width) solid var(--color-line);
-  box-shadow: var(--border-shadow) var(--border-shadow) 0 var(--color-shadow);
   color: var(--color-on-accent);
 }
 
 .stats li:nth-child(4n + 1) {
-  background: var(--color-teal);
+  --fill: var(--color-teal);
 }
 
 .stats li:nth-child(4n + 2) {
-  background: var(--color-pink);
+  --fill: var(--color-pink);
 }
 
 .stats li:nth-child(4n + 3) {
-  background: var(--color-yellow);
+  --fill: var(--color-yellow);
 }
 
 .stats li:nth-child(4n + 4) {
-  background: var(--color-purple);
+  --fill: var(--color-purple);
   color: var(--color-on-purple);
 }
 
@@ -338,7 +450,7 @@ a:hover {
   }
 }
 
-/* ---------- Ticker ---------- */
+/* ---------- Marquee ---------- */
 
 .ticker {
   overflow: hidden;
@@ -359,7 +471,7 @@ a:hover {
   display: flex;
   width: max-content;
   padding-block: var(--space-3);
-  animation: ticker 40s linear infinite;
+  animation: ticker 45s linear infinite;
 }
 
 .ticker-track ul {
@@ -390,68 +502,118 @@ a:hover {
 /* ---------- Windows ---------- */
 
 .window {
-  background: var(--color-surface);
+  padding: 3px;
+  background: var(--color-chrome);
   border: var(--border-width) solid var(--color-line);
-  box-shadow: var(--border-shadow) var(--border-shadow) 0 var(--color-shadow);
+  box-shadow:
+    var(--bevel-out),
+    var(--border-shadow) var(--border-shadow) 0 var(--color-shadow);
 }
 
+/* Title bars fade from one colour to the next, as they did from 1998. */
 .window-bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-4);
-  padding: var(--space-2) var(--space-3);
-  background: var(--bar);
+  padding: var(--space-1) var(--space-1) var(--space-1) var(--space-2);
+  background: linear-gradient(90deg, var(--bar), var(--bar-end));
   color: var(--bar-ink);
-  border-bottom: var(--border-width) solid var(--color-line);
   font-family: var(--font-family-label);
   font-size: var(--font-size-label);
 }
 
 .window--purple {
   --bar: var(--color-purple);
+  --bar-end: color-mix(in oklab, var(--color-purple), var(--color-ink) 65%);
   --bar-ink: var(--color-on-purple);
 }
 
 .window--teal {
   --bar: var(--color-teal);
+  --bar-end: var(--color-yellow);
   --bar-ink: var(--color-on-accent);
 }
 
 .window--pink {
   --bar: var(--color-pink);
+  --bar-end: var(--color-yellow);
   --bar-ink: var(--color-on-accent);
 }
 
 .window--yellow {
   --bar: var(--color-yellow);
+  --bar-end: var(--color-teal);
   --bar-ink: var(--color-on-accent);
+}
+
+.window-title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.window-icon {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
 }
 
 .window-controls {
   display: flex;
-  gap: var(--space-1);
+  flex: none;
+  gap: 2px;
 }
 
 .window-controls i {
-  width: 0.9rem;
-  height: 0.9rem;
-  background: var(--color-surface);
-  border: 2px solid var(--color-line);
+  display: grid;
+  place-items: center;
+  width: 1.35rem;
+  height: 1.25rem;
+  background: var(--color-chrome);
+  color: var(--color-ink);
+  box-shadow: var(--bevel-out);
+}
+
+.window-controls svg {
+  width: 0.625rem;
+  height: 0.625rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+}
+
+.window-menu {
+  display: flex;
+  gap: var(--space-4);
+  padding: var(--space-1) var(--space-2);
+  font-size: var(--font-size-small);
+  line-height: 1.4;
 }
 
 .window-body {
+  margin-top: 3px;
   padding: var(--space-5);
+  background: var(--color-surface);
+  box-shadow: var(--bevel-in);
+}
+
+.window-menu + .window-body {
+  margin-top: 0;
 }
 
 .now {
   margin-block: var(--space-8) 0;
 }
 
+/* A text file, so it reads like one. */
 .now p {
-  max-width: var(--size-measure);
-  font-size: var(--font-size-lede);
-  line-height: 1.5;
+  max-width: 72ch;
+  font-family: var(--font-family-mono);
 }
 
 /* ---------- Sections ---------- */
@@ -566,6 +728,24 @@ a:hover {
   text-wrap: balance;
 }
 
+/* The sticker on the newest piece of work. It flashes between two colours. */
+.new {
+  display: inline-block;
+  margin-left: var(--space-3);
+  padding: 0 var(--space-2);
+  background: var(--color-yellow);
+  color: var(--color-on-accent);
+  border: 2px solid var(--color-line);
+  transform: rotate(-4deg);
+  animation: flash 1s steps(1) infinite;
+}
+
+@keyframes flash {
+  50% {
+    background: var(--color-pink);
+  }
+}
+
 .flow {
   display: flex;
   flex-wrap: wrap;
@@ -629,8 +809,8 @@ a:hover {
 
 .tags li {
   padding: var(--space-1) var(--space-3);
-  border: 2px solid var(--color-line);
-  border-radius: var(--radius-pill);
+  background: var(--color-chrome);
+  box-shadow: var(--bevel-out);
   font-family: var(--font-family-mono);
   font-size: var(--font-size-label);
 }
@@ -684,9 +864,10 @@ a:hover {
   align-items: center;
   gap: var(--space-2);
   padding: var(--space-1) var(--space-3);
-  background: var(--color-teal);
-  color: var(--color-on-accent);
+  background: var(--color-chrome);
+  color: var(--color-ink);
   border: 2px solid var(--color-line);
+  box-shadow: var(--bevel-out);
   cursor: pointer;
   list-style: none;
 }
@@ -697,6 +878,10 @@ a:hover {
 
 .job summary::before {
   content: '+';
+}
+
+.job details[open] summary {
+  box-shadow: var(--bevel-in);
 }
 
 .job details[open] summary::before {
@@ -773,19 +958,10 @@ a:hover {
 
 .colophon {
   margin-top: var(--space-7);
-  padding-block: var(--space-6) var(--space-8);
+  padding-bottom: var(--space-8);
   background: var(--color-inverse);
   color: var(--color-on-inverse);
   border-top: var(--border-width) solid var(--color-line);
-}
-
-.colophon::before {
-  content: '';
-  display: block;
-  height: 14px;
-  margin-top: calc(var(--space-6) * -1);
-  margin-bottom: var(--space-6);
-  background: repeating-conic-gradient(var(--color-on-inverse) 0% 25%, var(--color-inverse) 0% 50%) 0 0 / 14px 14px;
 }
 
 .colophon .label {
@@ -795,6 +971,130 @@ a:hover {
 .colophon p {
   max-width: var(--size-measure);
   font-size: var(--font-size-small);
+}
+
+/* Hazard tape. No home page was ever finished. */
+.colophon .construction {
+  display: flex;
+  justify-content: center;
+  max-width: none;
+  margin-bottom: var(--space-7);
+  padding: var(--space-3);
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--color-yellow) 0 18px,
+    var(--color-on-accent) 18px 36px
+  );
+  border-bottom: var(--border-width) solid var(--color-line);
+}
+
+.colophon .construction .label {
+  padding: var(--space-1) var(--space-4);
+  background: var(--color-yellow);
+  color: var(--color-on-accent);
+  border: var(--border-width) solid var(--color-on-accent);
+}
+
+/* The web 1.0 corner: centred, in the browser's own serif, closed with a ridged rule. */
+.webone {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-5);
+  margin-bottom: var(--space-7);
+  padding-bottom: var(--space-7);
+  border-bottom: 6px ridge var(--color-on-inverse);
+  font-family: var(--font-family-system);
+  text-align: center;
+}
+
+.colophon .webone p,
+.webone-nav {
+  max-width: none;
+  font-size: 1.125rem;
+}
+
+.colophon .webone .webone-title {
+  font-size: var(--font-size-h2);
+  font-style: italic;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.webone a {
+  color: var(--color-inverse-accent);
+  text-decoration-color: currentColor;
+  text-decoration-thickness: 1px;
+}
+
+.webone a:hover {
+  color: var(--color-on-inverse);
+}
+
+.counter {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-2);
+}
+
+.counter-digits {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  background: var(--color-on-inverse);
+}
+
+.counter-digits i {
+  width: 1.5em;
+  background: var(--color-on-accent);
+  color: var(--color-yellow);
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-h2);
+  font-style: normal;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+/* Twice the size of the 88 by 31 originals, so the pixel type stays readable. */
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3);
+}
+
+.badge {
+  display: grid;
+  align-content: center;
+  width: 11rem;
+  height: 3.875rem;
+  color: var(--color-on-accent);
+  border: 2px solid var(--color-on-accent);
+  font-family: var(--font-family-label);
+  font-size: 0.6875rem;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.badge strong {
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+.badge--teal {
+  --fill: var(--color-teal);
+}
+
+.badge--pink {
+  --fill: var(--color-pink);
+}
+
+.badge--yellow {
+  --fill: var(--color-yellow);
+}
+
+.badge--purple {
+  --fill: var(--color-purple);
+  color: var(--color-on-purple);
 }
 
 .swatches {
@@ -819,16 +1119,20 @@ a:hover {
   border: 2px solid var(--color-on-inverse);
 }
 
+/*
+ * Motion. Everything that moves stops for visitors who ask their system for
+ * less motion, and for anyone who presses the pause button in the taskbar.
+ */
+:root[data-motion='off'] * {
+  animation: none !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
 
-  .ticker-track {
-    animation: none;
-  }
-
-  .button {
-    transition: none;
+  :root:not([data-motion='on']) * {
+    animation: none !important;
   }
 }

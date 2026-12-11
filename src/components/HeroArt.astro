@@ -1,8 +1,9 @@
 ---
 /**
  * The hero illustration: a striped sun over a perspective grid, crossed by a
- * teal brushstroke and a purple scribble. Decorative, so hidden from assistive
- * technology. Every colour is a token.
+ * teal brushstroke and a purple scribble, with a starburst sticker of the kind
+ * that once shouted "NEW!" from every home page. Decorative, so hidden from
+ * assistive technology. Every colour is a token.
  */
 
 // Horizon and vanishing point of the grid floor.
@@ -22,6 +23,14 @@ const cuts = [
   { y: 268, h: 11 },
   { y: 295, h: 15 },
 ];
+
+// The sticker: a 16-point starburst.
+const burst = { x: 418, y: 462, outer: 62, inner: 49 };
+const burstPoints = Array.from({ length: 32 }, (_, index) => {
+  const radius = index % 2 === 0 ? burst.outer : burst.inner;
+  const angle = (index / 32) * Math.PI * 2;
+  return `${(burst.x + Math.cos(angle) * radius).toFixed(1)},${(burst.y + Math.sin(angle) * radius).toFixed(1)}`;
+}).join(' ');
 ---
 
 <svg class="hero-art" viewBox="0 0 500 540" role="presentation" aria-hidden="true" focusable="false">
@@ -65,7 +74,7 @@ const cuts = [
   ></path>
 
   <!-- Sparkles -->
-  <g fill="var(--color-yellow)" stroke="var(--color-line)" stroke-width="3" stroke-linejoin="round">
+  <g class="twinkle" fill="var(--color-yellow)" stroke="var(--color-line)" stroke-width="3" stroke-linejoin="round">
     <path d="M66 96 l 9 26 l 26 9 l -26 9 l -9 26 l -9 -26 l -26 -9 l 26 -9 z"></path>
     <path d="M430 42 l 7 19 l 19 7 l -19 7 l -7 19 l -7 -19 l -19 -7 l 19 -7 z"></path>
     <path d="M452 250 l 5 13 l 13 5 l -13 5 l -5 13 l -5 -13 l -13 -5 l 13 -5 z"></path>
@@ -76,5 +85,13 @@ const cuts = [
   <circle cx="52" cy="250" r="15" fill="var(--color-pink)" stroke="var(--color-line)" stroke-width="3"></circle>
   <g fill="var(--color-line)">
     {[0, 1, 2].flatMap((row) => [0, 1, 2, 3].map((column) => <circle cx={24 + column * 16} cy={24 + row * 16} r="3"></circle>))}
+  </g>
+
+  <!-- The sticker -->
+  <g class="sticker">
+    <polygon points={burstPoints} fill="var(--color-yellow)" stroke="var(--color-line)" stroke-width="4" stroke-linejoin="round"></polygon>
+    <text x={burst.x} y={burst.y - 12} text-anchor="middle" font-size="16" fill="var(--color-on-accent)" style="font-family: var(--font-family-label)">ONLINE</text>
+    <text x={burst.x} y={burst.y + 6} text-anchor="middle" font-size="16" fill="var(--color-on-accent)" style="font-family: var(--font-family-label)">SINCE</text>
+    <text x={burst.x} y={burst.y + 30} text-anchor="middle" font-size="24" fill="var(--color-on-accent)" style="font-family: var(--font-family-display)">2007</text>
   </g>
 </svg>

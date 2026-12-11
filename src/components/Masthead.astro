@@ -1,4 +1,9 @@
 ---
+/**
+ * The site header, drawn as a desktop taskbar: a start button that leads home,
+ * one button per section, and a tray with the animation switch, the theme
+ * switch and a clock.
+ */
 interface Props {
   /** Prefix for in-page links when the masthead is used away from the home page. */
   home?: string;
@@ -15,33 +20,77 @@ const links = [
 ];
 ---
 
-<header class="masthead">
-  <a class="wordmark" href="/" aria-label="Christopher Bloom, home">Christopher <em>Bloom</em></a>
-  <nav aria-label="Main">
-    <div class="nav-links label">
-      {links.map((link) => <a href={link.href}>{link.label}</a>)}
-    </div>
-    <button class="theme-toggle" type="button" aria-label="Switch between light and dark">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
-        <circle cx="12" cy="12" r="4.5"></circle>
-        <path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"></path>
+<header class="taskbar">
+  <div class="page taskbar-inner">
+    <a class="start" href="/" aria-label="Christopher Bloom, home">
+      <svg class="start-mark" viewBox="0 0 32 24" fill="none" aria-hidden="true">
+        <path d="M4 13 C 9 4, 15 5, 18 10 S 25 13, 28 6" stroke="var(--color-teal)" stroke-width="6" stroke-linecap="round"></path>
+        <path d="M5 21 l4 -6 l3 5 l4 -7 l3 6 l4 -7 l3 5" stroke="var(--color-purple)" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"></path>
       </svg>
-    </button>
-  </nav>
+      <span>Christopher <em>Bloom</em></span>
+    </a>
+    <nav class="task-links label" aria-label="Main">
+      {links.map((link) => <a href={link.href}>{link.label}</a>)}
+    </nav>
+    <div class="tray">
+      <button class="motion-toggle" type="button" aria-pressed="false" aria-label="Pause animations" title="Pause animations">
+        <svg class="icon-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 3h3v10H4zM9 3h3v10H9z"></path></svg>
+        <svg class="icon-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"></path></svg>
+      </button>
+      <button class="theme-toggle" type="button" aria-label="Switch between light and dark" title="Light or dark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4.5"></circle>
+          <path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"></path>
+        </svg>
+      </button>
+      <time class="tray-clock label" hidden></time>
+    </div>
+  </div>
 </header>
 
 <script>
   const root = document.documentElement;
   const prefersDark = window.matchMedia('(prefers-color-scheme: dark)');
 
+  const save = (key: string, value: string) => {
+    try {
+      localStorage.setItem(key, value);
+    } catch {
+      // Storage can be blocked; the choice then lasts for this page view only.
+    }
+  };
+
   document.querySelector('.theme-toggle')?.addEventListener('click', () => {
     const current = root.dataset.theme ?? (prefersDark.matches ? 'dark' : 'light');
     const next = current === 'dark' ? 'light' : 'dark';
     root.dataset.theme = next;
-    try {
-      localStorage.setItem('theme', next);
-    } catch {
-      // Storage can be blocked; the choice then lasts for this page view only.
-    }
+    save('theme', next);
   });
+
+  // One switch stops everything that moves: the ticker, the blinking and the twinkling.
+  const motion = document.querySelector<HTMLButtonElement>('.motion-toggle');
+  // Visitors who ask their system for less motion start paused, and can still press play.
+  const prefersLess = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const isPaused = () => root.dataset.motion === 'off' || (root.dataset.motion !== 'on' && prefersLess.matches);
+  const showMotion = () => motion?.setAttribute('aria-pressed', String(isPaused()));
+  showMotion();
+  motion?.addEventListener('click', () => {
+    const next = isPaused() ? 'on' : 'off';
+    root.dataset.motion = next;
+    save('motion', next);
+    showMotion();
+  });
+
+  // The tray clock shows the visitor's own time.
+  const clock = document.querySelector<HTMLTimeElement>('.tray-clock');
+  if (clock) {
+    const tick = () => {
+      const now = new Date();
+      clock.dateTime = now.toISOString();
+      clock.textContent = now.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+    };
+    tick();
+    clock.hidden = false;
+    setInterval(tick, 15_000);
+  }
 </script>

@@ -2,6 +2,7 @@
 import Base from './Base.astro';
 import Masthead from '../components/Masthead.astro';
 import ResumeDoc from '../components/ResumeDoc.astro';
+import Window from '../components/Window.astro';
 import type { Resume } from '../data/resume';
 
 interface Props {
@@ -19,7 +20,7 @@ const { resume, pdf, noindex = false } = Astro.props;
   description={`Résumé of ${resume.name}, ${resume.headline}. ${resume.location}.`}
   noindex={noindex}
 >
-  <div class="page screen-only">
+  <div class="screen-only">
     <Masthead home="/" />
   </div>
   <main class="sheet-wrap">
@@ -33,15 +34,9 @@ const { resume, pdf, noindex = false } = Astro.props;
       )
     }
     <!-- On screen the résumé sits in a window. On paper the frame goes away. -->
-    <div class="sheet window window--teal">
-      <div class="window-bar screen-only" aria-hidden="true">
-        <span class="window-title">resume.pdf</span>
-        <span class="window-controls"><i></i><i></i><i></i></span>
-      </div>
-      <div class="sheet-body">
-        <ResumeDoc resume={resume} />
-      </div>
-    </div>
+    <Window title="resume.pdf" tone="teal" menu printBare class="sheet">
+      <ResumeDoc resume={resume} />
+    </Window>
   </main>
 </Base>
 
@@ -49,7 +44,7 @@ const { resume, pdf, noindex = false } = Astro.props;
   .sheet-wrap {
     max-width: 56rem;
     margin-inline: auto;
-    padding: var(--space-5) clamp(1rem, 4vw, 2rem) var(--space-8);
+    padding: var(--space-6) clamp(1rem, 4vw, 2rem) var(--space-8);
   }
 
   .sheet-actions {
@@ -58,7 +53,7 @@ const { resume, pdf, noindex = false } = Astro.props;
     margin-bottom: var(--space-5);
   }
 
-  .sheet-body {
+  .sheet > .window-body {
     padding: clamp(1.5rem, 5vw, 3.5rem);
   }
 
@@ -68,8 +63,8 @@ const { resume, pdf, noindex = false } = Astro.props;
     }
 
     .sheet-wrap,
-    .sheet,
-    .sheet-body {
+    .window--print-bare,
+    .window--print-bare > .window-body {
       max-width: none;
       margin: 0;
       padding: 0;
