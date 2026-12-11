@@ -29,7 +29,7 @@ const shots: {
     scheme: 'light',
     width: 1280,
     height: 900,
-    parts: ['#tech', '#what', '#work .window', '.colophon'],
+    parts: ['#tech', '#what', '#work .window', '.colophon', '#projects'],
   },
   {
     name: 'home-dark',
@@ -37,9 +37,9 @@ const shots: {
     scheme: 'dark',
     width: 1280,
     height: 900,
-    parts: ['#tech', '#what', '#work .window', '.colophon'],
+    parts: ['#tech', '#what', '#work .window', '.colophon', '#projects'],
   },
-  { name: 'home-phone', path: '/', scheme: 'light', width: 390, height: 844 },
+  { name: 'home-phone', path: '/', scheme: 'light', width: 390, height: 844, parts: ['#projects'] },
   { name: 'resume-light', path: '/resume/', scheme: 'light', width: 1280, height: 900 },
 ];
 

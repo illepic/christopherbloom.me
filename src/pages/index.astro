@@ -6,7 +6,7 @@ import Masthead from '../components/Masthead.astro';
 import Section from '../components/Section.astro';
 import Window from '../components/Window.astro';
 import { base as resume } from '../data/resume';
-import { about, badges, cases, coreTech, disciplines, hero, now, tech, ticker } from '../data/site';
+import { about, badges, cases, coreTech, disciplines, hero, now, sideProjects, tech, ticker } from '../data/site';
 import { swatches, tokenCount } from '../tokens/css';
 
 // "[words]" in the hero title are set in the brush script.
@@ -39,6 +39,7 @@ const updated = built.toLocaleDateString('en-US', { day: 'numeric', month: 'long
 const footerLinks = [
   { label: 'Top', href: '#main' },
   { label: 'Work', href: '#work' },
+  { label: 'Projects', href: '#projects' },
   { label: 'Career', href: '#career' },
   { label: 'About', href: '#about' },
   { label: 'Résumé', href: '/resume/' },
@@ -170,7 +171,52 @@ const footerLinks = [
         </div>
       </Section>
 
-      <Section number="04" title="Where I've worked" id="career">
+      <Section number="04" title="Side projects" id="projects">
+        <div class="projects">
+          {
+            sideProjects.map((project, index) => (
+              <Window
+                title={`${slug(project.name)}.exe`}
+                tone={tones[(index + 1) % tones.length]}
+                class={project.featured ? 'project-window project-window--featured' : 'project-window'}
+              >
+                <article class:list={['project', project.featured && 'project--featured']}>
+                  <div>
+                    <p class="label">{project.kind}</p>
+                    <h3>{project.name}</h3>
+                    {project.role && <p class="project-role label label--accent">{project.role}</p>}
+                    {
+                      project.link && (
+                        <p class="address">
+                          <span class="label" aria-hidden="true">
+                            Address
+                          </span>
+                          <a href={project.link.href}>{project.link.label}</a>
+                        </p>
+                      )
+                    }
+                    <div class="project-text">
+                      {project.text.map((paragraph) => (
+                        <p>{paragraph}</p>
+                      ))}
+                    </div>
+                  </div>
+                  <div class="project-stack">
+                    <p class="label label--accent">Built with</p>
+                    <ul class="tags">
+                      {project.stack.map((name) => (
+                        <li>{name}</li>
+                      ))}
+                    </ul>
+                  </div>
+                </article>
+              </Window>
+            ))
+          }
+        </div>
+      </Section>
+
+      <Section number="05" title="Where I've worked" id="career">
         <ol class="jobs">
           {
             resume.experience.map((job) => (
@@ -211,7 +257,7 @@ const footerLinks = [
         </ol>
       </Section>
 
-      <Section number="05" title="Talks, podcasts and mentoring" id="speaking">
+      <Section number="06" title="Talks, podcasts and mentoring" id="speaking">
         <Window title="talks_and_teaching.txt" tone="yellow">
           <dl class="community">
             {
@@ -226,7 +272,7 @@ const footerLinks = [
         </Window>
       </Section>
 
-      <Section number="06" title="About me" id="about">
+      <Section number="07" title="About me" id="about">
         <Window title="about_me.html" tone="teal" menu>
           <div class="prose">
             {about.map((paragraph) => <p>{paragraph}</p>)}

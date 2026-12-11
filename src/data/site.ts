@@ -37,16 +37,16 @@ export const ticker = [
  * Names that also appear in `coreTech` get a star and come first in their group.
  */
 export const tech: { group: string; items: string[] }[] = [
-  { group: 'Languages', items: ['TypeScript', 'JavaScript', 'HTML', 'CSS', 'Sass', 'SQL'] },
+  { group: 'Languages', items: ['TypeScript', 'JavaScript', 'HTML', 'CSS', 'Sass', 'SQL', 'Lua'] },
   {
     group: 'Front end',
     items: [
       'React',
-      'Next.js',
-      'XState',
       'TanStack Start',
       'TanStack Query',
       'Tailwind CSS',
+      'XState',
+      'Next.js',
       'shadcn/ui',
       'Astro',
       'Vite',
@@ -83,7 +83,7 @@ export const tech: { group: string; items: string[] }[] = [
   },
   {
     group: 'Back end',
-    items: ['Node.js', 'Bun', 'GraphQL', 'Apollo Server', 'PostgreSQL', 'Hasura', 'Drizzle', 'Elysia', 'Effect', 'Zod'],
+    items: ['Effect', 'Elysia', 'Bun', 'Drizzle', 'PostgreSQL', 'Node.js', 'GraphQL', 'Apollo Server', 'Hasura', 'Zod'],
   },
   { group: 'Identity', items: ['Auth0', 'SAML', 'OIDC', 'Single sign-on', 'Better Auth'] },
   {
@@ -92,7 +92,7 @@ export const tech: { group: string; items: string[] }[] = [
   },
   {
     group: 'Delivery',
-    items: ['GitHub Actions', 'Docker', 'Cloudflare', 'Render', 'OpenTelemetry', 'Sentry', 'PostHog'],
+    items: ['GitHub Actions', 'Docker', 'Cloudflare', 'Netlify', 'Render', 'OpenTelemetry', 'Sentry', 'PostHog'],
   },
   { group: 'Before 2021', items: ['Drupal', 'PHP', 'Twig', 'Pattern Lab', 'Atomic Design'] },
 ];
@@ -100,13 +100,20 @@ export const tech: { group: string; items: string[] }[] = [
 export const coreTech = [
   'TypeScript',
   'React',
-  'Next.js',
+  'TanStack Start',
+  'TanStack Query',
+  'Tailwind CSS',
   'XState',
   'Design tokens',
   'Figma Variables',
   'Claude Code',
-  'GraphQL',
-  'Vitest',
+  'Effect',
+  'Elysia',
+  'Bun',
+  'Drizzle',
+  'PostgreSQL',
+  'Better Auth',
+  'Playwright',
 ];
 
 export const disciplines: {
@@ -243,6 +250,104 @@ export const cases: CaseStudy[] = [
     flow: ['spec', 'plan', 'parallel agents', 'agent review', 'merge'],
     tags: ['Claude Code', 'Cursor', 'MCP', 'Strict TypeScript'],
     fresh: true,
+  },
+];
+
+export type SideProject = {
+  name: string;
+  /** One line above the name: what kind of thing it is. */
+  kind: string;
+  /** My title on a project I built with a team. */
+  role?: string;
+  /** Where to see it. Left out when there is nothing public to point at. */
+  link?: { label: string; href: string };
+  text: string[];
+  stack: string[];
+  /** The larger projects get a full-width window. */
+  featured?: boolean;
+};
+
+export const sideProjects: SideProject[] = [
+  {
+    name: 'Lifebloom Guild Hosting',
+    kind: 'A home for World of Warcraft guilds',
+    link: { label: 'bloom.rocks', href: 'https://bloom.rocks/' },
+    text: [
+      "I wanted one place for everything my guild needs, so I built it. A guild connects its Discord server and Battle.net, and gets a roster that stays current, a raid calendar with sign-ups, raid progress from Warcraft Logs, loot and DKP tracking, recruitment with applications and officer votes, and a Discord bot. It hosts many guilds, each with its own permissions and theme. It's live and a lot of people use it.",
+      'The whole thing is one Bun process. TanStack Start renders the React front end, Elysia serves the API with types shared end to end, and all the server logic is written in Effect. The data lives in PostgreSQL through Drizzle. Anything that calls an outside service (Battle.net, Warcraft Logs, Discord) runs in a background job queue.',
+      'I build it with coding agents. Every change starts from a written spec and plan, and a second agent reviews each pull request before I merge it.',
+    ],
+    stack: ['TanStack Start', 'Effect', 'Elysia', 'Bun', 'React', 'Drizzle', 'PostgreSQL', 'Better Auth', 'Discord API', 'Tailwind CSS'],
+    featured: true,
+  },
+  {
+    name: 'Mush',
+    kind: 'Group rides and shuttles for mountain bikers',
+    link: { label: 'mush.bike', href: 'https://mush.bike/' },
+    text: [
+      "Mush is where mountain bikers in Washington and Oregon plan group rides. You add your vehicle, rack and bike once. When you RSVP to a ride, Mush works out the shuttle: who drives, whose bike goes on which rack, and how many seats are left. It's a fully featured web app, with event chat, trail maps and trail work parties.",
+      "It started in 2025 as an app called Shuttle, on Next.js, tRPC and Prisma. In 2026 I rebuilt it on Bun, TanStack Start, Elysia, Drizzle and Effect, with PostGIS for the trail maps. XState machines run the chat, RSVP and planning flows. I'm building a native app in Expo too, and it shares those machines with the web app. One package generates the mobile theme from the web stylesheet, so the two stay in step.",
+      'I wrote most of the first month of the rebuild by hand. By July, coding agents were writing nearly all of it under my direction.',
+    ],
+    stack: ['TanStack Start', 'Elysia', 'Effect', 'Bun', 'Drizzle', 'PostGIS', 'XState', 'Expo', 'React Native', 'MapLibre'],
+    featured: true,
+  },
+  {
+    name: 'Yacolt Burn Experience',
+    kind: 'The site for a mountain-bike shuttle day',
+    link: { label: 'yacoltburn.bike', href: 'https://yacoltburn.bike/' },
+    text: [
+      "The Yacolt Burn Experience is a full-day shuttle event in Yacolt Burn State Forest, organized by the Evergreen MTB Alliance's Southwest chapter. I built its site. It has everything a rider needs on one page: registration with a live count of spots claimed, pricing, the trails, drive times and directions, the history of the forest, sponsors and an FAQ. We registered more riders through it than the event ever had before.",
+      "It's a static Astro site hosted on Netlify. Alpine.js handles the interactive parts, a Leaflet map draws the driving routes to the trailhead, and one Netlify Function keeps the registration count. The background artwork is by a real artist, Kathryn Jasperson.",
+    ],
+    stack: ['Astro', 'Netlify', 'Alpine.js', 'Tailwind CSS', 'Leaflet', 'Netlify Functions'],
+    featured: true,
+  },
+  {
+    name: 'World of Warcraft add-ons',
+    kind: 'Three add-ons, written in Lua',
+    link: { label: 'curseforge.com/members/illepic', href: 'https://www.curseforge.com/members/illepic/projects' },
+    text: [
+      "Lua was my first programming language, and I still write it. EmergencyAnnounce tells your group when you use a protective cooldown. WipeInsurance shows a paladin who can get the group back up after a wipe. CantHealAnnounce tells your party when the healer can't heal, and when they can again.",
+      'All three are on CurseForge, with thousands of downloads between them. GitHub Actions packages and publishes each release. I also had a pull request merged into the DaylightUI add-on suite.',
+    ],
+    stack: ['Lua', 'WoW add-on API', 'Ace3', 'GitHub Actions', 'CurseForge'],
+  },
+  {
+    name: 'TokeNote',
+    kind: 'Cannabis recommendations',
+    role: 'Principal software architect',
+    text: [
+      'TokeNote is a cannabis recommendation app. Its recommendation algorithm is powered by what its users submit. I have been its principal software architect since 2022.',
+    ],
+    stack: ['TypeScript', 'React', 'RedwoodJS', 'GraphQL', 'XState', 'Elysia'],
+  },
+  {
+    name: 'Infinity Keys',
+    kind: 'Puzzles and scavenger hunts in Web3',
+    role: 'Principal software architect',
+    link: { label: 'github.com/infinity-keys/ik-landing', href: 'https://github.com/infinity-keys/ik-landing' },
+    text: [
+      "My side project into Web3, built with a team: solve a puzzle or finish a scavenger hunt and you earn an NFT. I was its principal software architect. I built the first version in 2022, with wallet sign-in and XState running the puzzle logic, and reviewed the team's code after that. The code is open source.",
+    ],
+    stack: ['Next.js', 'Hasura', 'Auth0', 'XState', 'wagmi', 'RedwoodJS'],
+  },
+  {
+    name: 'Sponsor Monkey',
+    kind: 'Creator sponsorships in one place',
+    text: [
+      'Centralize and simplify the sponsorships and promotions of all your favorite creators. It reads the YouTube channels you subscribe to and collects their sponsor links in one list.',
+    ],
+    stack: ['Next.js', 'tRPC', 'Prisma', 'YouTube Data API', 'OpenAI API'],
+  },
+  {
+    name: 'Downfall guild site',
+    kind: 'One guild website, about 17 years',
+    link: { label: 'downfallguild.org', href: 'https://www.downfallguild.org/' },
+    text: [
+      "I've kept my guild's website running for about 17 years. It started on Drupal 5, moved to Drupal 6, became a static page with Alpine.js, and is now a static Astro site. These days it points to the guild's pages on Lifebloom.",
+    ],
+    stack: ['Drupal', 'PHP', 'Alpine.js', 'Astro', 'Netlify'],
   },
 ];
 
