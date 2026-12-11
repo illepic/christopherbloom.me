@@ -1,0 +1,191 @@
+---
+import Base from '../layouts/Base.astro';
+import Masthead from '../components/Masthead.astro';
+import Section from '../components/Section.astro';
+import { base as resume } from '../data/resume';
+import { about, cases, disciplines, hero, now } from '../data/site';
+import { swatches, tokenCount } from '../tokens/css';
+
+// "[words]" in the hero title become italic accent text.
+const titleParts = hero.title.split(/\[(.+?)\]/);
+---
+
+<Base
+  title="Christopher Bloom: design systems and front-end engineering"
+  description="Christopher Bloom builds design systems and the tools that put them to work. Forward-deployed Engineer at Knapsack in Portland, Oregon."
+>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="page">
+    <Masthead />
+
+    <main id="main">
+      <header class="hero">
+        <p class="label">{hero.eyebrow}</p>
+        <h1>
+          {titleParts.map((part, index) => (index % 2 === 1 ? <em>{part}</em> : part))}
+        </h1>
+        <p class="lede">{hero.lede}</p>
+        <div class="actions">
+          <a class="button button--solid" href="#work">See the work</a>
+          <a class="button" href="/resume/">Résumé</a>
+        </div>
+        <ul class="stats">
+          {
+            hero.stats.map((stat) => (
+              <li>
+                <span class="stat-value">{stat.value}</span>
+                <span class="stat-unit label label--accent">{stat.unit}</span>
+                <span class="stat-label">{stat.label}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </header>
+
+      <aside class="now">
+        <p class="label label--accent">{now.label} · 2026</p>
+        <p>{now.text}</p>
+      </aside>
+
+      <Section number="01" label="What I do" title="Four disciplines, one practice." id="what">
+        <ul class="disciplines">
+          {
+            disciplines.map((item, index) => (
+              <li>
+                <span class="label label--accent">0{index + 1}</span>
+                <h3>{item.title}</h3>
+                <p>{item.text}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </Section>
+
+      <Section number="02" label="Selected work" title="Problems, and what I did about them." id="work">
+        {
+          cases.map((study) => (
+            <article class="case">
+              <p class="label">{study.context}</p>
+              <h3>{study.title}</h3>
+              <ol class="flow" aria-label="How it flows">
+                {study.flow.map((step) => (
+                  <li>
+                    <span>{step}</span>
+                  </li>
+                ))}
+              </ol>
+              <dl class="rows">
+                {study.rows.map((row) => (
+                  <div>
+                    <dt class="label label--accent">{row.label}</dt>
+                    <dd>{row.text}</dd>
+                  </div>
+                ))}
+              </dl>
+              <ul class="tags" aria-label="Technologies">
+                {study.tags.map((tag) => (
+                  <li>{tag}</li>
+                ))}
+              </ul>
+            </article>
+          ))
+        }
+      </Section>
+
+      <Section number="03" label="Career" title="One continuous practice since 2007." id="career">
+        <ol>
+          {
+            resume.experience.map((job) => (
+              <li class="job">
+                <p class="job-period label">{job.period}</p>
+                <div>
+                  <h3>{job.org}</h3>
+                  <ul class="roles">
+                    {job.roles.map((role) => (
+                      <li>{role.title}</li>
+                    ))}
+                  </ul>
+                  <details>
+                    <summary class="label label--accent">details</summary>
+                    <ul class="bullets">
+                      {job.bullets.map((bullet) => (
+                        <li>{bullet}</li>
+                      ))}
+                    </ul>
+                  </details>
+                </div>
+              </li>
+            ))
+          }
+          {
+            resume.earlier.map((job) => (
+              <li class="job">
+                <p class="job-period label">{job.period}</p>
+                <div>
+                  <h3>{job.org}</h3>
+                  <ul class="roles">
+                    <li>{job.title}</li>
+                  </ul>
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+      </Section>
+
+      <Section
+        number="04"
+        label="Speaking and teaching"
+        title="From conference rooms to customers."
+        id="speaking"
+      >
+        <dl class="community">
+          {
+            resume.community.map((item) => (
+              <div>
+                <dt class="label label--accent">{item.label}</dt>
+                <dd>{item.text}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </Section>
+
+      <Section number="05" label="About" title="Designer-developer, then and now." id="about">
+        <div class="prose">
+          {about.map((paragraph) => <p>{paragraph}</p>)}
+        </div>
+        <div class="contact-links">
+          {
+            resume.links
+              .filter((link) => !link.href.includes('christopherbloom.me'))
+              .map((link) => (
+                <a class="button" href={link.href} rel="me">
+                  {link.label}
+                </a>
+              ))
+          }
+          <a class="button button--solid" href="/resume/">Résumé</a>
+        </div>
+      </Section>
+    </main>
+
+    <footer class="colophon">
+      <p class="label label--accent">Colophon</p>
+      <ul class="swatches" aria-label="Colour tokens in use">
+        {
+          swatches.map((swatch) => (
+            <li>
+              <i style={`background:var(--${swatch.name.replace('.', '-')})`} />
+              {swatch.name}
+            </li>
+          ))
+        }
+      </ul>
+      <p>
+        This page and my PDF résumé render from the same {tokenCount} design tokens, kept in one JSON file.
+        Built with Astro. Set in Instrument Serif and Geist. © {new Date().getFullYear()} Christopher Bloom.
+      </p>
+    </footer>
+  </div>
+</Base>

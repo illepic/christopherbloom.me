@@ -1,0 +1,47 @@
+---
+interface Props {
+  /** Prefix for in-page links when the masthead is used away from the home page. */
+  home?: string;
+}
+
+const { home = '' } = Astro.props;
+
+const links = [
+  { label: 'work', href: `${home}#work` },
+  { label: 'career', href: `${home}#career` },
+  { label: 'speaking', href: `${home}#speaking` },
+  { label: 'about', href: `${home}#about` },
+  { label: 'résumé', href: '/resume/' },
+];
+---
+
+<header class="masthead">
+  <a class="wordmark" href="/" aria-label="Christopher Bloom, home">Christopher <em>Bloom</em></a>
+  <nav aria-label="Main">
+    <div class="nav-links label">
+      {links.map((link) => <a href={link.href}>{link.label}</a>)}
+    </div>
+    <button class="theme-toggle" type="button" aria-label="Switch between light and dark">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="4.5"></circle>
+        <path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"></path>
+      </svg>
+    </button>
+  </nav>
+</header>
+
+<script>
+  const root = document.documentElement;
+  const prefersDark = window.matchMedia('(prefers-color-scheme: dark)');
+
+  document.querySelector('.theme-toggle')?.addEventListener('click', () => {
+    const current = root.dataset.theme ?? (prefersDark.matches ? 'dark' : 'light');
+    const next = current === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = next;
+    try {
+      localStorage.setItem('theme', next);
+    } catch {
+      // Storage can be blocked; the choice then lasts for this page view only.
+    }
+  });
+</script>

@@ -1,0 +1,33 @@
+# build output
+dist/
+# generated types
+.astro/
+
+# dependencies
+node_modules/
+
+# logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+
+# environment variables
+.env
+.env.production
+
+# macOS-specific files
+.DS_Store
+
+# jetbrains setting folder
+.idea/
+
+# local PDF build and audience-specific versions: never committed, never deployed
+.pdf-build/
+resumes/
+src/data/variants/*
+!src/data/variants/example.ts
+
+# design review screenshots
+.screens/

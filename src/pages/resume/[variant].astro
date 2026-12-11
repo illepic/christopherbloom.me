@@ -1,0 +1,28 @@
+---
+/**
+ * Versions for a specific audience, one per file in src/data/variants.
+ * These pages exist only in the local PDF build (RESUME_VARIANTS=1).
+ * The deployed site never contains them, and the variant files are not in git.
+ */
+import type { GetStaticPaths } from 'astro';
+import ResumePage from '../../layouts/ResumePage.astro';
+import type { Resume } from '../../data/resume';
+
+export const getStaticPaths = (() => {
+  if (process.env.RESUME_VARIANTS !== '1') return [];
+
+  const modules = import.meta.glob<{ default: Resume }>('../../data/variants/*.ts', { eager: true });
+
+  return Object.entries(modules)
+    .map(([path, module]) => ({
+      slug: path.split('/').pop()!.replace(/\.ts$/, ''),
+      resume: module.default,
+    }))
+    .filter(({ slug }) => slug !== 'example')
+    .map(({ slug, resume }) => ({ params: { variant: slug }, props: { resume } }));
+}) satisfies GetStaticPaths;
+
+const { resume } = Astro.props;
+---
+
+<ResumePage resume={resume} noindex />

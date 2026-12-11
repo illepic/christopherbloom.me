@@ -1,0 +1,302 @@
+---
+import type { Resume } from '../data/resume';
+
+interface Props {
+  resume: Resume;
+}
+
+const { resume } = Astro.props;
+
+const contact = [
+  { text: resume.location },
+  resume.email ? { text: resume.email, href: `mailto:${resume.email}` } : null,
+  resume.phone ? { text: resume.phone } : null,
+  ...resume.links.map((link) => ({ text: link.label, href: link.href })),
+].filter((item) => item !== null);
+---
+
+<article class="resume">
+  <header class="resume-head">
+    <h1>{resume.name}</h1>
+    <p class="resume-headline"><strong>{resume.headline}</strong> · {resume.tagline}</p>
+    <ul class="resume-contact">
+      {contact.map((item) => <li>{item.href ? <a href={item.href}>{item.text}</a> : item.text}</li>)}
+    </ul>
+  </header>
+
+  <section>
+    <h2>Summary</h2>
+    {resume.summary.map((paragraph) => <p>{paragraph}</p>)}
+  </section>
+
+  <section>
+    <h2>Skills</h2>
+    <ul class="resume-skills">
+      {
+        resume.skills.map((group) => (
+          <li>
+            <strong>{group.label}:</strong> {group.items}
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section>
+    <h2>Experience</h2>
+    {
+      resume.experience.map((job) => (
+        <div class="resume-job">
+          <div class="resume-job-head">
+            <h3>
+              {job.org}
+              {job.place && <span>, {job.place}</span>}
+            </h3>
+            <p class="resume-period">{job.period}</p>
+          </div>
+          <p class="resume-roles">
+            {job.roles.map((role, index) => (
+              <>
+                {index > 0 && ' · '}
+                <strong>{role.title}</strong>
+                {role.period && ` (${role.period})`}
+              </>
+            ))}
+          </p>
+          {job.about && <p class="resume-about">{job.about}</p>}
+          <ul class="resume-bullets">
+            {job.bullets.map((bullet) => <li>{bullet}</li>)}
+          </ul>
+        </div>
+      ))
+    }
+    {
+      resume.earlier.length > 0 && (
+        <div class="resume-job">
+          <div class="resume-job-head">
+            <h3>Earlier roles</h3>
+          </div>
+          <ul class="resume-bullets">
+            {resume.earlier.map((job) => (
+              <li>
+                <strong>{job.org}</strong>, {job.title} ({job.period}){job.note && `: ${job.note}`}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )
+    }
+  </section>
+
+  {
+    resume.projects.length > 0 && (
+      <section>
+        <h2>Independent products</h2>
+        <ul class="resume-bullets">
+          {resume.projects.map((project) => (
+            <li>
+              <strong>{project.name}:</strong> {project.text}
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
+
+  <section>
+    <h2>Speaking, teaching and community</h2>
+    <ul class="resume-bullets">
+      {
+        resume.community.map((item) => (
+          <li>
+            <strong>{item.label}:</strong> {item.text}
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section>
+    <h2>Education</h2>
+    <ul class="resume-bullets">
+      {resume.education.map((line) => <li>{line}</li>)}
+    </ul>
+  </section>
+</article>
+
+<style is:global>
+  /*
+   * One layout for screen and paper. Sizes are in em, so the only difference
+   * between the two is the base font size and the frame around the sheet.
+   * Single column and real text throughout, so software that reads PDFs can parse it.
+   */
+  .resume {
+    --resume-gap: 1.15em;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    color: var(--color-ink);
+  }
+
+  .resume h1 {
+    font-family: var(--font-family-display);
+    font-size: 3.1em;
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: -0.01em;
+  }
+
+  .resume-headline {
+    margin-top: 0.55em;
+    font-size: 1.08em;
+  }
+
+  .resume-headline strong {
+    color: var(--color-accent);
+    font-weight: 600;
+  }
+
+  .resume-contact {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.1em 0;
+    margin-top: 0.45em;
+    font-family: var(--font-family-mono);
+    font-size: 0.82em;
+    color: var(--color-muted);
+  }
+
+  .resume-contact li + li::before {
+    content: '·';
+    margin-inline: 0.6em;
+  }
+
+  .resume-contact a {
+    text-decoration: none;
+  }
+
+  .resume section {
+    margin-top: var(--resume-gap);
+  }
+
+  .resume h2 {
+    display: flex;
+    align-items: center;
+    gap: 0.9em;
+    margin-bottom: 0.5em;
+    font-family: var(--font-family-mono);
+    font-size: 0.78em;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+    break-after: avoid;
+  }
+
+  .resume h2::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--color-line);
+  }
+
+  .resume section > p + p {
+    margin-top: 0.5em;
+  }
+
+  .resume-skills {
+    display: grid;
+    gap: 0.2em;
+  }
+
+  .resume strong {
+    font-weight: 600;
+  }
+
+  .resume-job + .resume-job {
+    margin-top: 0.9em;
+  }
+
+  .resume-job-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1em;
+    break-after: avoid;
+  }
+
+  .resume h3 {
+    font-family: var(--font-family-display);
+    font-size: 1.55em;
+    font-weight: 400;
+    line-height: 1.15;
+  }
+
+  .resume h3 span {
+    font-family: var(--font-family-body);
+    font-size: 0.62em;
+    color: var(--color-muted);
+  }
+
+  .resume-period {
+    flex: none;
+    font-family: var(--font-family-mono);
+    font-size: 0.82em;
+    color: var(--color-muted);
+  }
+
+  .resume-roles {
+    margin-top: 0.15em;
+    break-after: avoid;
+  }
+
+  .resume-about {
+    margin-top: 0.15em;
+    color: var(--color-muted);
+    font-style: italic;
+    break-after: avoid;
+  }
+
+  /*
+   * Real list markers, and no positioned elements: positioned content is written
+   * to the PDF after everything else on the page, which scrambles the reading
+   * order that screen readers and other PDF-reading software rely on.
+   */
+  .resume-bullets {
+    margin-top: 0.35em;
+    padding-left: 1.1em;
+    list-style: '–  ' outside;
+  }
+
+  .resume-bullets li {
+    break-inside: avoid;
+  }
+
+  .resume-bullets li + li {
+    margin-top: 0.22em;
+  }
+
+  .resume-bullets li::marker {
+    color: var(--color-accent);
+  }
+
+  @page {
+    size: Letter;
+    margin: 0.5in 0.62in;
+  }
+
+  @media print {
+    html,
+    body {
+      background: #fff;
+    }
+
+    .resume {
+      font-size: 9.1pt;
+      line-height: 1.42;
+    }
+
+    .resume a {
+      text-decoration: none;
+    }
+  }
+</style>
