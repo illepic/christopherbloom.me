@@ -50,7 +50,7 @@ a {
 }
 
 a:hover {
-  color: var(--color-accent);
+  color: var(--color-accent-text);
 }
 
 :focus-visible {
@@ -95,7 +95,7 @@ a:hover {
 }
 
 .label--accent {
-  color: var(--color-accent);
+  color: var(--color-accent-text);
 }
 
 /* ---------- Header ---------- */
@@ -130,7 +130,7 @@ a:hover {
 }
 
 .masthead nav a:hover {
-  color: var(--color-accent);
+  color: var(--color-accent-text);
 }
 
 .nav-links {
@@ -158,7 +158,7 @@ a:hover {
 
 .theme-toggle:hover {
   border-color: var(--color-accent);
-  color: var(--color-accent);
+  color: var(--color-accent-text);
 }
 
 .theme-toggle svg {
@@ -215,14 +215,15 @@ a:hover {
 }
 
 .button--solid {
-  background: var(--color-ink);
-  color: var(--color-paper);
-}
-
-.button--solid:hover {
   background: var(--color-accent);
   border-color: var(--color-accent);
   color: var(--color-on-accent);
+}
+
+.button--solid:hover {
+  background: var(--color-ink);
+  border-color: var(--color-ink);
+  color: var(--color-paper);
 }
 
 .button:not(.button--solid):hover {
@@ -272,12 +273,17 @@ a:hover {
   grid-template-columns: 12rem 1fr;
   gap: var(--space-5);
   padding: var(--space-5);
-  background: var(--color-accent-soft);
+  background: var(--color-inverse);
+  color: var(--color-on-inverse);
   border-radius: var(--radius-medium);
 }
 
 .now p {
   max-width: var(--size-measure);
+}
+
+.now .label {
+  color: var(--color-inverse-accent);
 }
 
 /* ---------- Sections ---------- */
@@ -424,7 +430,7 @@ a:hover {
 .flow li:last-child span {
   border-color: var(--color-accent);
   background: var(--color-accent-soft);
-  color: var(--color-accent);
+  color: var(--color-accent-text);
 }
 
 .flow li + li::before {
@@ -521,7 +527,7 @@ a:hover {
   gap: var(--space-2);
   cursor: pointer;
   list-style: none;
-  color: var(--color-accent);
+  color: var(--color-accent-text);
 }
 
 .job summary::-webkit-details-marker {
