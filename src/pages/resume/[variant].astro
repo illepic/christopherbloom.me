@@ -1,11 +1,12 @@
 ---
 /**
- * Versions for a specific audience, one per YAML file in src/data/variants.
+ * Versions for a specific audience, one per YAML file in the private folder (src/data/library/private.ts).
  * These pages exist only locally, when RESUME_VARIANTS=1 (`bun run pdf` and `bun run dev:variants`).
  * The deployed site never contains them, and the variant files are not in git.
  */
 import type { GetStaticPaths } from 'astro';
 import ResumePage from '../../layouts/ResumePage.astro';
+import { pdfName } from '../../data/library/private';
 import { siteVersions } from '../../data/library/versions';
 
 export const getStaticPaths = (() => siteVersions().map(({ slug }) => ({ params: { variant: slug } }))) satisfies GetStaticPaths;
@@ -19,6 +20,6 @@ if (!version) return new Response(null, { status: 404 });
 <ResumePage
   resume={version.resume}
   pdf={`/resume/${variant}.pdf`}
-  filename={`christopher-bloom-${variant}.pdf`}
+  filename={pdfName(version.slug)}
   noindex
 />

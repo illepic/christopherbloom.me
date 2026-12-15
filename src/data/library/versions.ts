@@ -1,9 +1,6 @@
 /**
- * The versions for a specific audience, read from src/data/variants. That folder is not in git.
- *
- *   <name>.yaml     one version, shown at /resume/<name>/
- *   _library.yaml   pieces only those versions use, in the shape of library.yaml
- *   _contact.yaml   email and phone, shown on every one of those versions
+ * The versions for a specific audience, read from the folder that private.ts describes. They are
+ * never in git.
  *
  * These files are read from disk when a page is made. Importing them would let the bundler
  * copy their text into a build that never shows it.
@@ -11,10 +8,10 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import type { Resume } from '../resume';
 import { assemble, buildLibrary, read, type Source } from './assemble';
+import { PRIVATE } from './private';
 import { contactSchema } from './schema';
 
 const PUBLIC = 'src/data/library';
-const PRIVATE = 'src/data/variants';
 
 const open = (file: string): Source => ({ file, text: readFileSync(file, 'utf8') });
 const openIfThere = (file: string) => (existsSync(file) ? open(file) : undefined);

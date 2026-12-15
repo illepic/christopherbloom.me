@@ -1,0 +1,174 @@
+---
+/**
+ * Every piece of work as cards, with a window of filters above them and a status bar that
+ * stays in view. The filters are kept in the address, so a filtered list can be sent to
+ * someone. Without JavaScript there are no filters and every card is shown.
+ */
+import Disclosure from '../controls/Disclosure.astro';
+import FilterButton from '../controls/FilterButton.astro';
+import TaskButton from '../controls/TaskButton.astro';
+import Row from '../display/Row.astro';
+import Rows from '../display/Rows.astro';
+import Cluster from '../layout/Cluster.astro';
+import Grid from '../layout/Grid.astro';
+import Text from '../text/Text.astro';
+import Window from '../window/Window.astro';
+import WorkCard from './WorkCard.astro';
+import type { WorkPiece } from '../../data/resume';
+import { toneAt } from '../../tokens/types';
+
+interface Props {
+  pieces: WorkPiece[];
+}
+
+const { pieces } = Astro.props;
+
+/** A technology as it appears in the address. */
+const slug = (name: string) =>
+  name
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+
+const distinct = (choices: { id: string; label: string }[]) => [...new Map(choices.map((choice) => [choice.id, choice])).values()];
+
+const counts = new Map<string, number>();
+for (const name of pieces.flatMap((piece) => piece.tech)) counts.set(name, (counts.get(name) ?? 0) + 1);
+// Only technologies that more than one piece used: a filter that finds one thing is no use. The most used come first.
+const shared = [...counts]
+  .filter(([, count]) => count > 1)
+  .sort(([, a], [, b]) => b - a)
+  .map(([name]) => ({ id: slug(name), label: name }));
+const filters = Object.fromEntries(shared.map(({ id, label }) => [label, id]));
+
+const groups = [
+  { group: 'area', label: 'Subject', choices: distinct(pieces.flatMap((piece) => piece.areas)) },
+  { group: 'where', label: 'Where', choices: distinct(pieces.map((piece) => piece.where)) },
+];
+---
+
+<work-explorer class="explorer">
+  <div class="filters">
+    <Window title="find_work.exe" tone="teal">
+      <Rows loose>
+        {
+          groups.map(({ group, label, choices }) => (
+            <Row label={label}>
+              <Cluster gap="2" role="group" aria-label={label}>
+                {choices.map((choice) => <FilterButton group={group} value={choice.id} label={choice.label} />)}
+              </Cluster>
+            </Row>
+          ))
+        }
+        <Row label="Technology">
+          <Disclosure label="Pick a technology" openOnDesktop>
+            <Cluster gap="2" role="group" aria-label="Technology">
+              {shared.map((choice) => <FilterButton group="tech" value={choice.id} label={choice.label} />)}
+            </Cluster>
+          </Disclosure>
+        </Row>
+      </Rows>
+    </Window>
+  </div>
+
+  <Grid as="ul" gap="5" gapWide="6" data-results>
+    {
+      pieces.map((piece, index) => (
+        <WorkCard
+          piece={piece}
+          tone={toneAt(index + 3)}
+          filters={filters}
+        />
+      ))
+    }
+  </Grid>
+
+  <div class="empty" data-empty hidden><Text>Nothing matches all of that.</Text></div>
+
+  <div class="status">
+    <p role="status" data-status>{pieces.length} pieces of work</p>
+    <TaskButton data-clear hidden>Show all</TaskButton>
+  </div>
+
+  <script type="application/json" data-index set:html={JSON.stringify(
+    Object.fromEntries(
+      pieces.map((piece) => [
+        piece.id,
+        {
+          area: piece.areas.map(({ id }) => id),
+          where: [piece.where.id],
+          tech: piece.tech.flatMap((name) => filters[name] ?? []),
+        },
+      ]),
+    ),
+  )} />
+</work-explorer>
+
+<style>
+  .explorer {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-5);
+  }
+
+  /* They do nothing without the script. */
+  :global(:root:not(.js)) :is(.filters, .status) {
+    display: none;
+  }
+
+  /* Room for the status bar under whatever the keyboard moves to. */
+  .explorer :global(:is(a, button, summary)) {
+    scroll-margin-bottom: var(--space-8);
+  }
+
+  .empty {
+    padding: var(--space-5);
+    background: var(--color-surface);
+    border: var(--border-width) solid var(--color-line);
+  }
+
+  .empty[hidden],
+  .explorer :global([data-results] > [hidden]),
+  .status :global([hidden]) {
+    display: none;
+  }
+
+  /* The status bar of a file window. It sits above the shelf, if windows have been put away. */
+  .status {
+    position: sticky;
+    bottom: var(--shelf-height, 0);
+    z-index: var(--layer-menu);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    min-height: calc(var(--size-target) + var(--space-3));
+    padding: var(--space-1) var(--space-2) var(--space-1) var(--space-4);
+    background: var(--color-chrome);
+    border: var(--border-width) solid var(--color-line);
+    box-shadow: var(--bevel-out);
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-medium);
+  }
+
+  .status :global(button) {
+    flex: none;
+  }
+
+  @media (min-width: 48rem) {
+    .explorer {
+      gap: var(--space-6);
+    }
+  }
+
+  @media print {
+    .filters,
+    .status {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  import '../../scripts/work-filter';
+</script>

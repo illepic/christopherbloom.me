@@ -1,13 +1,13 @@
 /**
  * The résumé as data: the public version, put together from the YAML files in ./library.
  * The site's /resume page and its PDF render from this. To change what it says, edit the YAML;
- * the README there explains how. Versions for a specific audience live in ./variants (kept out
- * of git), and `library/versions.ts` reads them.
+ * the README there explains how. Versions for a specific audience are kept out of git, and
+ * `library/versions.ts` reads them.
  */
 import homeText from './library/home.yaml?raw';
 import libraryText from './library/library.yaml?raw';
 import publicText from './library/public.yaml?raw';
-import { assemble, assembleHome, buildLibrary } from './library/assemble';
+import { assemble, assembleHome, assembleWork, buildLibrary } from './library/assemble';
 
 export type Link = { label: string; href: string };
 
@@ -27,6 +27,26 @@ export type Job = {
   about?: string;
   roles: { title: string; period?: string }[];
   work: Work[];
+};
+
+/** A feature or project and what came of it, for /work. */
+export type WorkPiece = {
+  id: string;
+  title: string;
+  /** The employer, or my own projects. */
+  where: { id: string; label: string };
+  /** The name to show: the employer's, unless the piece has its own. */
+  place: string;
+  period?: string;
+  areas: { id: string; label: string }[];
+  outcome: { headline: string; text: string };
+  problem?: string;
+  role: string;
+  approach?: string;
+  /** A left-to-right flow, drawn as chips. */
+  flow?: string[];
+  tech: string[];
+  link?: Link;
 };
 
 export type Resume = {
@@ -58,6 +78,9 @@ export type Resume = {
 const library = buildLibrary({ file: 'src/data/library/library.yaml', text: libraryText });
 
 export const base: Resume = assemble(library, { file: 'src/data/library/public.yaml', text: publicText });
+
+/** Every piece of work, for /work and the case studies on the home page. */
+export const work: WorkPiece[] = assembleWork(library);
 
 /**
  * What the home page shows from the library: the full list of talks, podcasts, writing and

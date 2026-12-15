@@ -2,6 +2,7 @@
 import type { ComponentProps } from 'astro/types';
 import type Badge from '../components/display/Badge.astro';
 import type IconCard from '../components/patterns/IconCard.astro';
+import { work } from './resume';
 
 export const hero = {
   eyebrow: 'Portland, Oregon · Forward-deployed Engineer at Knapsack',
@@ -14,9 +15,12 @@ export const now = {
   text: "At Knapsack I'm the technical lead on enterprise sales, I lead customer experience and services, and I ship product code. In a given week I build demos on a prospect's own components, work in customers' repositories to get their components, tokens and AI tools into production, and merge features into our own platform. I build nearly all of it with AI coding agents.",
 };
 
-/** The sections that have a button on the taskbar. Away from the home page, `home` is the path that leads back to it. */
+/** The sections that have a button on the taskbar, and the pages. Away from the home page, `home` is the path that leads back to it. */
 export const taskbarLinks = (home = '') => [
-  ...['tech', 'work', 'projects', 'career', 'speaking', 'about'].map((label) => ({ label, href: `${home}#${label}` })),
+  ...['tech', 'work', 'projects', 'career', 'speaking', 'about'].map((label) => ({
+    label,
+    href: label === 'work' ? '/work/' : `${home}#${label}`,
+  })),
   { label: 'résumé', href: '/resume/' },
 ];
 
@@ -189,6 +193,15 @@ export const storybook = {
   cta: 'Open Storybook',
 };
 
+/** The page with every piece of work on it. The pieces are in src/data/library/library.yaml. */
+export const workPage = {
+  title: 'Work and what came of it',
+  text: 'These are features and projects I led or built. Each one starts with its outcome. Pick a subject, a place or a technology to narrow them down, or press a technology on any card.',
+  description:
+    'Features and projects by Christopher Bloom, each with its outcome: design systems, full-stack TypeScript, AI agents, architecture and leadership. Filter them by subject or technology.',
+  cta: 'See all my work',
+};
+
 export type CaseStudy = {
   title: string;
   context: string;
@@ -199,6 +212,25 @@ export type CaseStudy = {
   /** Marks the most recent piece of work with a "New!" sticker. */
   fresh?: boolean;
 };
+
+/** A case study made from a piece of work in the library, so its facts are written once. */
+function caseFrom(id: string): CaseStudy {
+  const piece = work.find((entry) => entry.id === id);
+  if (!piece) throw new Error(`No piece of work has the id "${id}" (src/data/library/library.yaml)`);
+  const rows = [
+    { label: 'Constraint', text: piece.problem },
+    { label: 'My role', text: piece.role },
+    { label: 'Approach', text: piece.approach },
+    { label: 'Outcome', text: piece.outcome.text },
+  ];
+  return {
+    title: piece.title,
+    context: [piece.place, piece.period].filter(Boolean).join(' · '),
+    rows: rows.filter((row): row is { label: string; text: string } => Boolean(row.text)),
+    flow: piece.flow,
+    tags: piece.tech,
+  };
+}
 
 export const cases: CaseStudy[] = [
   {
@@ -226,30 +258,7 @@ export const cases: CaseStudy[] = [
     tags: ['Claude Code', 'T3 Code', 'Cursor', 'MCP', 'Strict TypeScript', 'Stacked pull requests'],
     fresh: true,
   },
-  {
-    title: "Knapsack's design-token engine",
-    context: 'Knapsack · 2021 to 2026',
-    rows: [
-      {
-        label: 'Constraint',
-        text: 'A big design system has thousands of tokens across brands and light and dark modes. Designers keep them in Figma, engineers use them in code, and the two copies drift apart.',
-      },
-      {
-        label: 'My role',
-        text: 'I built most of the token engine over five years: output formats, validation, the Tokens Studio parser, and collections and modes.',
-      },
-      {
-        label: 'Approach',
-        text: 'Its collections and modes mirror Figma Variables, so designers and engineers work with the same structure. It checks every token, then writes CSS, SCSS and Less.',
-      },
-      {
-        label: 'Outcome',
-        text: "Fortune 500 design-system teams run it in production. Converting one customer's 11,000 tokens went from 2,200 ms to 822 ms.",
-      },
-    ],
-    flow: ['Figma Variables', 'validate', 'collections + modes', 'CSS · SCSS · Less'],
-    tags: ['TypeScript', 'Design tokens', 'Tokens Studio', 'GraphQL'],
-  },
+  caseFrom('token-engine'),
   {
     title: 'Leading front-end engineering at Phase2',
     context: 'Phase2 Technology · 2014 to 2021',
@@ -274,76 +283,16 @@ export const cases: CaseStudy[] = [
     flow: ['Senior Developer', 'Frontend Lead', 'Director of Engineering'],
     tags: ['Engineering leadership', 'Atomic Design', 'Particle', 'React', 'Vue', 'Web components'],
   },
-  {
-    title: 'Single sign-on for enterprise customers',
-    context: 'Knapsack · 2021 to present',
-    rows: [
-      {
-        label: 'Constraint',
-        text: "Enterprise customers need their people to sign in through the company's own identity provider. Knapsack's first login system had no support for SAML.",
-      },
-      {
-        label: 'My role',
-        text: "I led the move of every Knapsack user to Auth0, then led single sign-on with every enterprise customer's identity team.",
-      },
-      {
-        label: 'Approach',
-        text: 'I compared SAML and OIDC, built a working prototype, and wrote the migration plan before we moved anyone. People type their email first, and the login page sends them to the right identity provider.',
-      },
-      { label: 'Outcome', text: 'Every enterprise customer signs in with single sign-on.' },
-    ],
-    flow: ['email', "customer's identity provider", 'Auth0', 'workspace'],
-    tags: ['Auth0', 'SAML', 'OIDC', 'TypeScript', 'XState', 'PostgreSQL'],
-  },
-  {
-    title: "A customer's build, from 240 seconds to 5",
-    context: 'A Fortune Global 500 pharmaceutical company · 2024',
-    rows: [
-      {
-        label: 'Constraint',
-        text: "Every build of the customer's workspace took four minutes. The fix had to be made in their repository, under their access rules.",
-      },
-      {
-        label: 'My role',
-        text: 'I was onboarded as a vetted contractor with access to their GitHub Enterprise.',
-      },
-      {
-        label: 'Approach',
-        text: 'I found the cause in their repository and fixed it in two rounds, each merged through their own code review.',
-      },
-      { label: 'Outcome', text: 'The build went from 240 seconds to 60, then to 5 (my own measurements).' },
-    ],
-    flow: ['240 s', '60 s', '5 s'],
-    tags: ['Build performance', 'GitHub Enterprise', 'Embedded delivery'],
-  },
-  {
-    title: 'The Figma Variables importer',
-    context: 'Knapsack · 2024',
-    rows: [
-      {
-        label: 'Constraint',
-        text: "A designer's export can contain broken references, and nobody notices until it is already in code.",
-      },
-      { label: 'My role', text: 'I built the importer and owned it.' },
-      {
-        label: 'Approach',
-        text: 'It checks the variables before importing them (first in the browser, later in a Next.js server action) and lists any missing references in the Figma plugin, where the designer can fix them.',
-      },
-      {
-        label: 'Outcome',
-        text: 'It shipped in 2024 and I demoed it in a public Knapsack webinar. Designers now see the problems before they export.',
-      },
-    ],
-    flow: ['Figma plugin', 'validate', 'report in Figma', 'import'],
-    tags: ['Figma Plugin API', 'Figma Variables', 'Next.js', 'TypeScript'],
-  },
+  caseFrom('single-sign-on'),
+  caseFrom('build-speed'),
+  caseFrom('figma-importer'),
   {
     title: 'Front-end architecture for commerce and consumer sites',
     context: 'Phase2 Technology · 2014 to 2021',
     rows: [
       {
         label: 'Pinterest',
-        text: 'help.pinterest.com: as lead developer, I built the React and Flow front end for a machine-learning search over the Drupal help center, and integrated the search engine. The site was a 2019 Webby Awards nominee for Best Home Page and an honoree for Best Navigation/Structure.',
+        text: 'help.pinterest.com: as lead developer, I built the React and Flow front end for a machine-learning search over the Drupal help center, and integrated the search engine, Inbenta. The site was a 2019 Webby Awards nominee for Best Home Page and an honoree for Best Navigation/Structure.',
       },
       {
         label: 'M·A·C',
@@ -351,9 +300,12 @@ export const cases: CaseStudy[] = [
       },
       {
         label: 'Estée Lauder',
-        text: 'esteelauder.com: I led the front-end team in a mobile-first, responsive rebuild.',
+        text: 'esteelauder.com: I led the front-end team through a mobile-first, responsive rebuild and its launch.',
       },
-      { label: 'Jo Malone', text: 'jomalone.com: I built the Fragrance Combiner, an interactive product tool.' },
+      {
+        label: 'Jo Malone',
+        text: 'jomalone.com: I built the Fragrance Combiner, an interactive product tool that ran for six years before it was upgraded to React.',
+      },
       {
         label: 'Weight Watchers',
         text: "weightwatchers.com: as front-end architect, I led the client's CMS team and brought prototyping into their delivery process.",

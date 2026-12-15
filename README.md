@@ -2,7 +2,7 @@
 
 Personal site and résumé for Christopher Bloom, built with [Astro](https://astro.build).
 
-One set of content and one set of design tokens produce three things: the home page, the HTML résumé at `/resume/`, and every résumé PDF. The components the pages are built from are documented in a [Storybook](https://storybook.christopherbloom.me/) on its own subdomain.
+One set of content and one set of design tokens produce four things: the home page, the work page at `/work/`, the HTML résumé at `/resume/`, and every résumé PDF. The components the pages are built from are documented in a [Storybook](https://storybook.christopherbloom.me/) on its own subdomain.
 
 ## How it fits together
 
@@ -10,15 +10,16 @@ One set of content and one set of design tokens produce three things: the home p
 | --- | --- |
 | Design tokens (colour, type, space, size, motion, breakpoints) in Design Tokens Community Group format | `src/tokens/tokens.json` |
 | Tokens turned into CSS custom properties, with light, dark and print values | `src/tokens/css.ts` |
-| Résumé content, written once and picked from by every version | `src/data/library/` |
+| Résumé content and every piece of work with its outcome, written once and picked from by every page and version | `src/data/library/` |
 | Home page content (hero, disciplines, case studies, about) | `src/data/site.ts` |
 | Components, each with its stories beside it | `src/components/`, one folder per kind |
 | The rules for components, as a script | `scripts/check-components.ts` |
 | Token pages and the welcome page shown in Storybook | `src/stories/` |
 | Storybook configuration | `.storybook/` |
+| The filters on the work page | `src/scripts/work-filter.ts` |
 | The contact form's server code | `worker/` |
 | Résumé layout, shared by screen and PDF | `src/components/resume/` |
-| Versions for a specific audience (not in git) | `src/data/variants/` |
+| Versions for a specific audience (not in git) | `private/`, or the folder named in `.env` |
 
 ## Setting up
 
@@ -72,7 +73,7 @@ Storybook renders the `.astro` files themselves, through [`@storybook-astro/fram
 `bun run pdf` writes:
 
 - `public/christopher-bloom-resume.pdf`: the general résumé. It is committed and published with the site.
-- `resumes/christopher-bloom-<slug>.pdf`: one per version in `src/data/variants/`. These are ignored by git.
+- `private/pdf/christopher-bloom-<slug>.pdf`: one per version in `private/`. Git ignores that folder.
 
 It prints with the Chromium from `bun run browser`. If that is missing it tries an installed Chrome, then Edge; set `PDF_BROWSER=chrome` or `PDF_BROWSER=msedge` to choose one.
 
@@ -80,9 +81,11 @@ It prints with the Chromium from `bun run browser`. If that is missing it tries 
 
 Different readers need a different emphasis: a customer's vendor-vetting team, a conference committee, a speaker bio.
 
-1. Copy `src/data/library/example.yaml` to `src/data/variants/<slug>.yaml` and follow `src/data/library/README.md`.
+1. Copy `src/data/library/example.yaml` to `private/<slug>.yaml` and follow `src/data/library/README.md`.
 2. Run `bun run pdf`.
 3. To see it in the browser, run `bun run dev:variants` and open `/resume/<slug>/`. Its download button gives the PDF from step 2.
+
+To keep these versions outside the project, copy `.env.example` to `.env` and name the folder there. Everything above then reads from that folder and prints to it.
 
 These pages are built only when `RESUME_VARIANTS=1` is set, which only those two commands do. The deployed site never contains them, and `bun run build` checks that nothing private is in what it built.
 

@@ -7,7 +7,7 @@
  */
 import { parseDocument } from 'yaml';
 import type { z } from 'astro/zod';
-import type { Resume, Work } from '../resume';
+import type { Resume, Work, WorkPiece } from '../resume';
 import { homeSchema, librarySchema, versionSchema } from './schema';
 
 /** A YAML file: its path, for messages, and what is in it. */
@@ -26,6 +26,8 @@ const NOUN = {
   strengths: 'strength',
   facts: 'fact',
   jobs: 'job',
+  areas: 'area',
+  work: 'piece of work',
   blocks: 'block',
   duties: 'duty',
   tech: 'technology list',
@@ -43,6 +45,8 @@ export type Library = {
   strengths: Map<string, string>;
   facts: Map<string, Piece<'facts'>>;
   jobs: Map<string, Piece<'jobs'>>;
+  areas: Map<string, string>;
+  work: Map<string, Piece<'work'>>;
   /** Duties as references; technologies as a list, or the id of one. */
   blocks: Map<string, { job: string; title?: string; duties: string[]; tech: string | string[] }>;
   tech: Map<string, string[]>;
@@ -134,6 +138,8 @@ export function buildLibrary(...sources: Source[]): Library {
     strengths: new Map(),
     facts: new Map(),
     jobs: new Map(),
+    areas: new Map(),
+    work: new Map(),
     blocks: new Map(),
     tech: new Map(),
     projects: new Map(),
@@ -188,6 +194,14 @@ export function buildLibrary(...sources: Source[]): Library {
     for (const [id, value] of Object.entries(data.links ?? {})) add(library.links, 'links', id, value, `${file}: links`);
     for (const [id, value] of Object.entries(data.facts ?? {})) add(library.facts, 'facts', id, value, `${file}: facts`);
     for (const [id, value] of Object.entries(data.jobs ?? {})) add(library.jobs, 'jobs', id, value, `${file}: jobs`);
+    for (const [id, value] of Object.entries(data.areas ?? {})) add(library.areas, 'areas', id, value, `${file}: areas`);
+    for (const [id, piece] of Object.entries(data.work ?? {})) {
+      const where = `${file}: work`;
+      add(library.work, 'work', id, piece, where);
+      // Its line is a duty, so a block or a version of the résumé can list the piece by its id.
+      if (piece.line) addText('duties', id, piece.line, where);
+      else if (piece.job) problems.push(`${where}: ${id}: needs a \`line\`, so the résumé can use it`);
+    }
     for (const [id, value] of Object.entries(data.earlier ?? {})) add(library.earlier, 'earlier', id, value, `${file}: earlier`);
     for (const [ref, text] of Object.entries(data.summary ?? {})) addText('summary', ref, text, `${file}: summary`);
 
@@ -227,6 +241,12 @@ export function buildLibrary(...sources: Source[]): Library {
   }
 
   for (const addWording of laterWordings) addWording();
+
+  for (const [id, piece] of library.work) {
+    const where = `${definedAt.get(`work ${id}`)}: ${id}`;
+    if (piece.job) find(library.jobs, piece.job, 'jobs', `${where}: job`, problems);
+    for (const area of piece.areas) find(library.areas, area, 'areas', `${where}: areas`, problems);
+  }
 
   // Every block has to hold together, whether or not a version uses it.
   for (const [id, block] of library.blocks) {
@@ -311,6 +331,23 @@ export function assemble(library: Library, source: Source, fallback?: Source): R
   stopOn(problems);
   return resume;
 }
+
+/** Where a project of my own belongs, next to the employers. */
+const OWN = { id: 'own', label: 'My own projects' };
+
+/** Every piece of work, in the order it is written, with the names its ids stand for. */
+export const assembleWork = (library: Library): WorkPiece[] =>
+  [...library.work].map(([id, { job, place, areas, tech = [], line: _, ...piece }]) => {
+    const where = job ? { id: job, label: library.jobs.get(job)!.org } : OWN;
+    return {
+      ...piece,
+      id,
+      where,
+      place: place ?? where.label,
+      areas: areas.map((area) => ({ id: area, label: library.areas.get(area)! })),
+      tech,
+    };
+  });
 
 function communityRow(library: Library, ref: string, where: string, problems: string[]): Resume['community'][number] {
   const text = findText(library.texts.community, ref, 'community', where, problems);

@@ -1,8 +1,8 @@
 # An example version of the résumé, for a specific audience: a customer's vendor-vetting team,
 # a conference committee, a speaker bio.
 #
-# Copy this file to src/data/variants/<name>.yaml and change it. Git ignores everything in that
-# folder, and none of it is ever deployed. README.md in this folder has the details.
+# Copy this file to private/<name>.yaml and change it. Git ignores everything in that folder, and
+# none of it is ever deployed. README.md in this folder has the details.
 
 headline: Design Systems Engineer
 tagline: The three things this audience cares about most

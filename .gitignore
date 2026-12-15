@@ -26,8 +26,7 @@ pnpm-debug.log*
 
 # local PDF build and audience-specific versions: never committed, never deployed
 .pdf-build/
-resumes/
-src/data/variants/*
+private/
 
 # local runs of the Worker, and its local secrets
 .wrangler/

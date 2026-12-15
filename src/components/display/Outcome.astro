@@ -1,0 +1,51 @@
+---
+/** What came of a piece of work: the result in a few words on a coloured band, then a sentence about it. */
+import type { Tone } from '../../tokens/types';
+
+interface Props {
+  headline: string;
+  text: string;
+  tone?: Tone;
+}
+
+const { headline, text, tone = 'yellow' } = Astro.props;
+---
+
+<div class="outcome" data-tone={tone}>
+  <p class="name">Outcome</p>
+  <p class="headline">{headline}</p>
+  <p class="text">{text}</p>
+</div>
+
+<style>
+  .outcome {
+    --edge: var(--border-bevel);
+    display: grid;
+    gap: var(--space-2);
+    padding: var(--space-3) var(--space-4) var(--space-4);
+    background: var(--fill);
+    color: var(--on-fill);
+    border: var(--border-thin) solid var(--color-line);
+    box-shadow: var(--bevel-fill-out);
+  }
+
+  .name {
+    font-family: var(--font-family-mono);
+    font-size: var(--font-size-label);
+    font-weight: var(--font-weight-bold);
+    letter-spacing: var(--font-tracking-label);
+    text-transform: uppercase;
+  }
+
+  .headline {
+    font-family: var(--font-family-display);
+    font-size: var(--font-size-h3);
+    line-height: var(--font-leading-heading);
+    text-wrap: balance;
+  }
+
+  .text {
+    font-size: var(--font-size-small);
+    text-wrap: pretty;
+  }
+</style>

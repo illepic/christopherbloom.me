@@ -51,6 +51,28 @@ export const librarySchema = z
         roles: z.array(z.strictObject({ title: line, period: line.optional() })).min(1, 'is empty'),
       }),
     ),
+    areas: z.record(id, line),
+    /** Features and projects. None gets in without its outcome. */
+    work: z.record(
+      id,
+      z.strictObject({
+        title: line,
+        // Left out for a project of my own.
+        job: id.optional(),
+        // Shown instead of the employer's name.
+        place: line.optional(),
+        period: line.optional(),
+        areas: z.array(id).min(1, 'is empty'),
+        line: wordings.optional(),
+        problem: line.optional(),
+        role: line,
+        approach: line.optional(),
+        outcome: z.strictObject({ headline: line, text: line }),
+        flow: lines.optional(),
+        tech: lines.optional(),
+        link: link.optional(),
+      }),
+    ),
     blocks: z.record(
       id,
       z.strictObject({

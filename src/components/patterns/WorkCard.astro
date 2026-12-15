@@ -1,0 +1,77 @@
+---
+/**
+ * A feature or project on a card, with its outcome first. How it was done waits behind a
+ * button. Technologies that other pieces share are buttons that filter the list.
+ */
+import Disclosure from '../controls/Disclosure.astro';
+import FilterButton from '../controls/FilterButton.astro';
+import AddressBar from '../display/AddressBar.astro';
+import Card from '../display/Card.astro';
+import Chip from '../display/Chip.astro';
+import Flow from '../display/Flow.astro';
+import Outcome from '../display/Outcome.astro';
+import Cluster from '../layout/Cluster.astro';
+import Stack from '../layout/Stack.astro';
+import Heading from '../text/Heading.astro';
+import Label from '../text/Label.astro';
+import Text from '../text/Text.astro';
+import type { WorkPiece } from '../../data/resume';
+import type { Tone } from '../../tokens/types';
+
+interface Props {
+  piece: WorkPiece;
+  tone?: Tone;
+  /** The technologies that can be filtered by: a name, and its value in the address. The others are plain chips. */
+  filters?: Record<string, string>;
+}
+
+const { piece, tone = 'yellow', filters = {} } = Astro.props;
+const more = [
+  { label: 'The problem', text: piece.problem },
+  { label: 'What I did', text: piece.approach },
+].filter((part) => part.text);
+---
+
+<Card as="li" shadow id={piece.id}>
+  <article aria-labelledby={`${piece.id}-title`}>
+    <Stack gap="4">
+      <Stack gap="2">
+        <Label as="p">{[piece.place, piece.period].filter(Boolean).join(' · ')}</Label>
+        <Heading level={2} size="h3" id={`${piece.id}-title`}>{piece.title}</Heading>
+      </Stack>
+      <Outcome {...piece.outcome} tone={tone} />
+      <Text>{piece.role}</Text>
+      {
+        more.length > 0 && (
+          <Disclosure label="How it went" description={`How it went: ${piece.title}`}>
+            <Stack gap="4">
+              {more.map((part) => (
+                <Stack gap="1">
+                  <Label as="p" tone="accent">{part.label}</Label>
+                  <Text>{part.text}</Text>
+                </Stack>
+              ))}
+              {piece.flow && <Flow steps={piece.flow} />}
+            </Stack>
+          </Disclosure>
+        )
+      }
+      {
+        piece.tech.length > 0 && (
+          <Cluster as="ul" gap="2" aria-label="Technologies">
+            {piece.tech.map((name) =>
+              name in filters ? (
+                <li>
+                  <FilterButton group="tech" value={filters[name]} label={name} description={`${name}: show all work with it`} small />
+                </li>
+              ) : (
+                <Chip small>{name}</Chip>
+              ),
+            )}
+          </Cluster>
+        )
+      }
+      {piece.link && <AddressBar href={piece.link.href} label={piece.link.label} />}
+    </Stack>
+  </article>
+</Card>

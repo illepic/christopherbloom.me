@@ -5,12 +5,10 @@ import Button from '../components/controls/Button.astro';
 import Rows from '../components/display/Rows.astro';
 import Stats from '../components/display/Stats.astro';
 import Ticker from '../components/display/Ticker.astro';
-import SiteFooter from '../components/footer/SiteFooter.astro';
 import Cluster from '../components/layout/Cluster.astro';
 import Grid from '../components/layout/Grid.astro';
 import Page from '../components/layout/Page.astro';
 import Section from '../components/layout/Section.astro';
-import SkipLink from '../components/layout/SkipLink.astro';
 import Stack from '../components/layout/Stack.astro';
 import Callout from '../components/patterns/Callout.astro';
 import CaseStudy from '../components/patterns/CaseStudy.astro';
@@ -20,13 +18,11 @@ import ProjectCard from '../components/patterns/ProjectCard.astro';
 import TechStack from '../components/patterns/TechStack.astro';
 import TextFile from '../components/patterns/TextFile.astro';
 import Timeline from '../components/patterns/Timeline.astro';
-import Taskbar from '../components/taskbar/Taskbar.astro';
 import Prose from '../components/text/Prose.astro';
 import Window from '../components/window/Window.astro';
 import { base as resume, community, facts } from '../data/resume';
 import {
   about,
-  badges,
   cases,
   coreTech,
   disciplines,
@@ -34,12 +30,11 @@ import {
   now,
   sideProjects,
   storybook,
-  taskbarLinks,
   tech,
   ticker,
+  workPage,
 } from '../data/site';
-import Base from '../layouts/Base.astro';
-import { swatches, tokenCount } from '../tokens/css';
+import SitePage from '../layouts/SitePage.astro';
 import { toneAt } from '../tokens/types';
 
 // A file name from a title: whole words, 28 characters at most.
@@ -51,108 +46,76 @@ const slug = (text: string) =>
     .replace(/^_|_$/g, '')
     .replace(/^(.{1,28})(_.*)?$/, '$1');
 
-// The footer counter: days since my first webpage, counted from the start of 1999 to the day the site was built.
-const built = new Date();
-const days = Math.floor((built.getTime() - Date.UTC(1999, 0, 1)) / 86_400_000);
-const updated = built.toLocaleDateString('en-US', { day: 'numeric', month: 'long', year: 'numeric' });
-
 const profiles = resume.links.filter((link) => !link.href.includes('christopherbloom.me'));
-
-const corner = {
-  title: 'Thanks for visiting my home page!',
-  counter: { value: days, label: 'days since I made my first webpage in 1999' },
-  links: [
-    { label: 'Top', href: '#main' },
-    { label: 'Work', href: '#work' },
-    { label: 'Projects', href: '#projects' },
-    { label: 'Career', href: '#career' },
-    { label: 'About', href: '#about' },
-    { label: 'Storybook', href: storybook.href },
-    { label: 'Résumé', href: '/resume/' },
-  ],
-  badges,
-  note: `Last updated ${updated}. Best viewed with any browser, at any size.`,
-};
 ---
 
-<Base
+<SitePage
+  home=""
   title="Christopher Bloom: full-stack TypeScript, agentic engineering and design systems"
   description="Christopher Bloom builds full-stack TypeScript products and design systems with AI coding agents, and leads the teams that do it. Forward-deployed Engineer at Knapsack in Portland, Oregon."
 >
-  <SkipLink href="#main" />
-  <Taskbar links={taskbarLinks()} />
+  <Stack gap="6" gapWide="8">
+    <Page>
+      <Stack gap="4" gapWide="5">
+        <Hero {...hero}>
+          <Button href="#work" tone="teal">See the work</Button>
+          <Button href="/resume/">Résumé</Button>
+        </Hero>
+        <Stats items={facts} />
+      </Stack>
+    </Page>
 
-  <main id="main">
-    <Stack gap="6" gapWide="8">
-      <Page>
-        <Stack gap="4" gapWide="5">
-          <Hero {...hero}>
-            <Button href="#work" tone="teal">See the work</Button>
-            <Button href="/resume/">Résumé</Button>
-          </Hero>
-          <Stats items={facts} />
+    <Ticker words={ticker} />
+
+    <Page>
+      <TextFile file="now.txt" text={now.text} />
+
+      <Section number="01" title="Tech I work in" id="tech">
+        <TechStack groups={tech} starred={coreTech} file="tech_stack.exe" />
+      </Section>
+
+      <Section number="02" title="What I do" id="what">
+        <IconCards items={disciplines} />
+        <Callout {...storybook} file="storybook.exe" />
+      </Section>
+
+      <Section number="03" title="Selected work" id="work">
+        <Stack gap="6" gapWide="7">
+          {
+            cases.map((study, index) => (
+              <CaseStudy study={study} file={`case_0${index + 1}_${slug(study.title)}.exe`} tone={toneAt(index)} />
+            ))
+          }
         </Stack>
-      </Page>
+        <Cluster><Button href="/work/" tone="teal">{workPage.cta}</Button></Cluster>
+      </Section>
 
-      <Ticker words={ticker} />
+      <Section number="04" title="Side projects" id="projects">
+        <Grid gap="6" gapWide="7" columnGap="6" ragged>
+          {
+            sideProjects.map((project, index) => (
+              <ProjectCard project={project} file={`${slug(project.name)}.exe`} tone={toneAt(index + 1)} />
+            ))
+          }
+        </Grid>
+      </Section>
 
-      <Page>
-        <TextFile file="now.txt" text={now.text} />
+      <Section number="05" title="Where I've worked" id="career">
+        <Timeline jobs={resume.experience} earlier={resume.earlier} />
+      </Section>
 
-        <Section number="01" title="Tech I work in" id="tech">
-          <TechStack groups={tech} starred={coreTech} file="tech_stack.exe" />
-        </Section>
+      <Section number="06" title="Talks, podcasts and mentoring" id="speaking">
+        <Window title="talks_and_teaching.txt" tone="yellow"><Rows items={community} loose /></Window>
+      </Section>
 
-        <Section number="02" title="What I do" id="what">
-          <IconCards items={disciplines} />
-          <Callout {...storybook} file="storybook.exe" />
-        </Section>
-
-        <Section number="03" title="Selected work" id="work">
-          <Stack gap="6" gapWide="7">
-            {
-              cases.map((study, index) => (
-                <CaseStudy study={study} file={`case_0${index + 1}_${slug(study.title)}.exe`} tone={toneAt(index)} />
-              ))
-            }
-          </Stack>
-        </Section>
-
-        <Section number="04" title="Side projects" id="projects">
-          <Grid gap="6" gapWide="7" columnGap="6" ragged>
-            {
-              sideProjects.map((project, index) => (
-                <ProjectCard project={project} file={`${slug(project.name)}.exe`} tone={toneAt(index + 1)} />
-              ))
-            }
-          </Grid>
-        </Section>
-
-        <Section number="05" title="Where I've worked" id="career">
-          <Timeline jobs={resume.experience} earlier={resume.earlier} />
-        </Section>
-
-        <Section number="06" title="Talks, podcasts and mentoring" id="speaking">
-          <Window title="talks_and_teaching.txt" tone="yellow"><Rows items={community} loose /></Window>
-        </Section>
-
-        <Section number="07" title="About me" id="about">
-          <Window title="about_me.html" tone="teal" menu><Prose paragraphs={about} lead /></Window>
-          <Cluster>
-            {profiles.map((link) => <Button href={link.href} rel="me">{link.label}</Button>)}
-            <Button href="/resume/" tone="teal">Résumé</Button>
-          </Cluster>
-          <ContactForm />
-        </Section>
-      </Page>
-    </Stack>
-  </main>
-
-  <SiteFooter sign="Always under construction" corner={corner} swatches={swatches}>
-    This page and my PDF résumé render from the same {tokenCount} design tokens, kept in one JSON file. Everything on
-    the page is a component, documented in <a href={storybook.href}>Storybook</a>. Built with Astro. Set in Dela Gothic
-    One, Knewave, Monoton, Silkscreen, Space Grotesk and Space Mono, with Times New Roman where it belongs. © {
-      built.getFullYear()
-    } Christopher Bloom.
-  </SiteFooter>
-</Base>
+      <Section number="07" title="About me" id="about">
+        <Window title="about_me.html" tone="teal" menu><Prose paragraphs={about} lead /></Window>
+        <Cluster>
+          {profiles.map((link) => <Button href={link.href} rel="me">{link.label}</Button>)}
+          <Button href="/resume/" tone="teal">Résumé</Button>
+        </Cluster>
+        <ContactForm />
+      </Section>
+    </Page>
+  </Stack>
+</SitePage>
