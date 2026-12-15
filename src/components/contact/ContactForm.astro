@@ -1,0 +1,173 @@
+---
+/**
+ * The contact form, dressed as a new message in a 1990s mail program.
+ *
+ * It posts to the site's Worker (see `worker/`), and Cloudflare Turnstile keeps
+ * robots out. Without a Turnstile site key at build time nothing is rendered,
+ * so the form stays off the site until its setup is finished.
+ */
+import Button from '../controls/Button.astro';
+import Stack from '../layout/Stack.astro';
+import Heading from '../text/Heading.astro';
+import Text from '../text/Text.astro';
+import Window from '../window/Window.astro';
+import Alert from './Alert.astro';
+import Honeypot from './Honeypot.astro';
+import RobotCheck from './RobotCheck.astro';
+import TextField from './TextField.astro';
+import { HONEYPOT, LIMITS, type FieldErrors, type Fields } from '../../../worker/fields';
+
+interface Props {
+  /** The public key of the Turnstile widget. */
+  siteKey?: string;
+  /** Starts every id in the form, for pages that show more than one. */
+  id?: string;
+  /** Draws a later moment in the form's life. For Storybook: the script takes it from there. */
+  state?: 'sending' | 'sent';
+  /** What is already in the fields. For Storybook. */
+  values?: Partial<Fields>;
+  /** What is wrong with the fields. For Storybook. */
+  errors?: FieldErrors;
+  /** Why the message was not sent. For Storybook. */
+  problem?: string;
+}
+
+const {
+  siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY,
+  id = 'contact',
+  state,
+  values = {},
+  errors = {},
+  problem,
+} = Astro.props;
+---
+
+{
+  siteKey && (
+    <Window title="say_hello.eml" tone="purple" snug>
+      <div data-contact data-site-key={siteKey}>
+        <Stack gap="2">
+          <Heading level={3}>Say hello</Heading>
+          <noscript>
+            <Text tone="muted">This form needs JavaScript, because the check that keeps robots out needs it.</Text>
+          </noscript>
+
+          <form action="/api/contact" method="post" hidden={state === 'sent'}>
+            <Text tone="muted">
+              Write to me here and it lands in my inbox. Your name and email address come with it, so I can reply. I don't use
+              them for anything else.
+            </Text>
+            <TextField
+              id={`${id}-name`}
+              name="name"
+              label="Your name"
+              autocomplete="name"
+              maxlength={LIMITS.name}
+              value={values.name}
+              error={errors.name}
+              required
+            />
+            <TextField
+              id={`${id}-email`}
+              name="email"
+              label="Your email"
+              type="email"
+              autocomplete="email"
+              maxlength={LIMITS.email}
+              value={values.email}
+              error={errors.email}
+              required
+            />
+            <TextField
+              id={`${id}-message`}
+              name="message"
+              label="Your message"
+              rows={7}
+              value={values.message}
+              error={errors.message}
+              required
+            />
+            <Honeypot id={`${id}-${HONEYPOT}`} name={HONEYPOT} />
+            <div class="beside-labels">
+              <Stack gap="4">
+                <RobotCheck />
+                <Alert message={problem} data-problem />
+                <div class="send">
+                  <Button tone="teal" type="submit" aria-disabled={state === 'sending' ? 'true' : undefined}>
+                    Send
+                  </Button>
+                  <p class="status" role="status" data-status>
+                    {state === 'sending' && 'Sending your message…'}
+                  </p>
+                </div>
+              </Stack>
+            </div>
+          </form>
+
+          <p class="sent" tabindex="-1" hidden={state !== 'sent'} data-sent>
+            {state === 'sent' && 'Thanks for writing. Your message is on its way to my inbox.'}
+          </p>
+        </Stack>
+      </div>
+    </Window>
+  )
+}
+
+<style>
+  form {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+  }
+
+  form[hidden] {
+    display: none;
+  }
+
+  /* Nobody can send the form without scripts, so it makes way for the note that says so. */
+  @media (scripting: none) {
+    form {
+      display: none;
+    }
+  }
+
+  .send {
+    display: grid;
+    gap: var(--space-3) var(--space-4);
+  }
+
+  .status {
+    color: var(--color-muted);
+  }
+
+  .status:empty {
+    position: absolute;
+  }
+
+  .sent {
+    max-width: var(--size-measure);
+    font-size: var(--font-size-lede);
+    line-height: var(--font-leading-lede);
+  }
+
+  @media (min-width: 40rem) {
+    .beside-labels {
+      margin-left: calc(var(--size-label-column) + var(--space-4));
+    }
+
+    .send {
+      grid-template-columns: auto 1fr;
+      align-items: center;
+    }
+  }
+</style>
+
+{
+  siteKey && (
+    <script>
+      import { startContactForms } from '../../scripts/contact-form';
+
+      startContactForms();
+    </script>
+  )
+}

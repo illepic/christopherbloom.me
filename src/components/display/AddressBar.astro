@@ -1,0 +1,47 @@
+---
+/** A link drawn as a browser's address bar: the word "Address" and a sunken field. */
+import Label from '../text/Label.astro';
+
+interface Props {
+  href: string;
+  /** The address as shown, usually without the protocol. */
+  label: string;
+}
+
+const { href, label } = Astro.props;
+---
+
+<p class="address">
+  <Label aria-hidden="true">Address</Label>
+  <a href={href}>{label}</a>
+</p>
+
+<style>
+  .address {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    max-width: var(--size-field);
+  }
+
+  a {
+    flex: 1;
+    min-width: 0;
+    padding: var(--space-3);
+    overflow: hidden;
+    background: var(--color-surface);
+    box-shadow: var(--bevel-in);
+    font-family: var(--font-family-mono);
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-bold);
+    line-height: var(--font-leading-snug);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  @media (min-width: 48rem) {
+    a {
+      padding-block: var(--space-1);
+    }
+  }
+</style>

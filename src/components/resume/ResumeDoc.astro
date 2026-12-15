@@ -1,0 +1,135 @@
+---
+/**
+ * The résumé itself. Two columns share one axis all the way down: the writing on
+ * the left, and beside it the boxes: contact, strengths, and the technologies each
+ * block of work used. The order in the file is the reading order.
+ * `src/scripts/paginate.ts` lays it out on Letter sheets.
+ */
+import type { Resume } from '../../data/resume';
+import ResumeBox from './ResumeBox.astro';
+import ResumeBullets from './ResumeBullets.astro';
+import ResumeColumns from './ResumeColumns.astro';
+import ResumeFacts from './ResumeFacts.astro';
+import ResumeHeader from './ResumeHeader.astro';
+import ResumeHeading from './ResumeHeading.astro';
+import ResumeJob from './ResumeJob.astro';
+import ResumeLines from './ResumeLines.astro';
+import ResumePaper from './ResumePaper.astro';
+import ResumeProject from './ResumeProject.astro';
+import ResumeSection from './ResumeSection.astro';
+
+interface Props {
+  resume: Resume;
+  /** Draw the edge of the paper, where no window is around it. */
+  framed?: boolean;
+}
+
+const { resume, framed } = Astro.props;
+const { name, headline, tagline, location, links, email, phone } = resume;
+---
+
+<ResumePaper pages={resume.pages} framed={framed}>
+  <ResumeHeader {...{ name, headline, tagline, location, links, email, phone }} />
+
+  <ResumeSection label="Summary">
+    <ResumeColumns>
+      <div class="summary">
+        <ResumeHeading level={2}>Summary</ResumeHeading>
+        {resume.summary.map((paragraph) => <p>{paragraph}</p>)}
+      </div>
+      <ResumeBox title="Strengths"><ResumeLines items={resume.strengths} oneLine /></ResumeBox>
+    </ResumeColumns>
+  </ResumeSection>
+
+  <ResumeFacts items={resume.highlights} />
+
+  <ResumeSection label="Experience">
+    <ResumeHeading level={2}>Experience</ResumeHeading>
+    <div class="resume-section-body">
+      {resume.experience.map((job) => <ResumeJob job={job} />)}
+      {
+        resume.earlier.length > 0 && (
+          <div class="earlier">
+            <ResumeHeading level={3}>Earlier roles</ResumeHeading>
+            <ResumeBullets
+              items={resume.earlier.map((job) => ({
+                lead: job.org,
+                text: `, ${job.title} (${job.period})${job.note ? `. ${job.note}` : ''}`,
+              }))}
+            />
+          </div>
+        )
+      }
+    </div>
+  </ResumeSection>
+
+  {
+    resume.projects.length > 0 && (
+      <ResumeSection label="Independent products">
+        <ResumeHeading level={2}>Independent products</ResumeHeading>
+        <div class="projects">
+          {resume.projects.map((project) => (
+            <ResumeProject project={project} />
+          ))}
+        </div>
+      </ResumeSection>
+    )
+  }
+
+  <ResumeSection label="Speaking and community">
+    <ResumeColumns>
+      <div>
+        <ResumeHeading level={2}>Speaking and community</ResumeHeading>
+        <ResumeBullets items={resume.community.map((item) => ({ lead: `${item.label}:`, text: ` ${item.text}` }))} />
+      </div>
+      <div class="boxes">
+        <ResumeBox title="Education"><ResumeLines items={resume.education} /></ResumeBox>
+        {
+          resume.nonprofit.length > 0 && (
+            <ResumeBox title="Non-profit">
+              <ResumeLines items={resume.nonprofit} />
+            </ResumeBox>
+          )
+        }
+      </div>
+    </ResumeColumns>
+  </ResumeSection>
+</ResumePaper>
+
+<style>
+  .summary p {
+    text-wrap: pretty;
+  }
+
+  .summary p + p {
+    margin-top: calc(0.5em * var(--stretch));
+  }
+
+  .resume-section-body > :global(* + *) {
+    margin-top: calc(0.9em * var(--stretch));
+    padding-top: calc(0.75em * var(--stretch));
+    border-top: var(--border-hair) solid var(--color-rule);
+  }
+
+  .earlier :global(.resume-bullets) {
+    margin-top: 0.25em;
+  }
+
+  .projects {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1em;
+  }
+
+  .boxes {
+    display: grid;
+    gap: 0.6em;
+  }
+
+  @container (max-width: 36rem) {
+    .projects {
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: 0.7em;
+    }
+  }
+</style>

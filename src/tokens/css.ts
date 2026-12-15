@@ -1,4 +1,5 @@
 import tokens from './tokens.json';
+import { TONES, type Tone } from './types';
 
 type Leaf = { $value: string; $description?: string };
 type Group = { [key: string]: Leaf | Group | string };
@@ -18,7 +19,7 @@ function flatten(group: Group, prefix: string[]): [string, string][] {
 const declarations = (pairs: [string, string][]) =>
   pairs.map(([name, value]) => `--${name}:${value};`).join('');
 
-const { color, ...rest } = tokens as unknown as { color: { light: Group; dark: Group } } & Group;
+const { color, ...rest } = tokens as unknown as { color: { light: Group; dark: Group; resume: Group } } & Group;
 
 const hex = (group: Group, key: string) => (group[key] as Leaf).$value;
 
@@ -70,17 +71,65 @@ const starfield = (c: Group) => {
 
 const light = declarations(flatten(color.light, ['color'])) + `--pattern-page:${confetti(color.light)};`;
 const dark = declarations(flatten(color.dark, ['color'])) + `--pattern-page:${starfield(color.dark)};`;
+const sheet = declarations(flatten(color.resume, ['color']));
 const base = declarations(flatten(rest, []));
+
+/** Two inset edges: one lit, one in shade. */
+const bevel = (width: string, lit: string, shaded: string) =>
+  `inset ${width} ${width} 0 ${lit},inset calc(${width} * -1) calc(${width} * -1) 0 ${shaded}`;
+
+const hardShadow = (size: string) => `var(--${size}) var(--${size}) 0 var(--color-shadow)`;
+
+/** Values made from several tokens. `--drop` is the shadow under windows, cards and tiles; it is deeper on a desktop. */
+const composed = declarations([
+  ['bevel-out', bevel('var(--border-bevel)', 'var(--color-chrome-light)', 'var(--color-chrome-dark)')],
+  ['bevel-in', bevel('var(--border-bevel)', 'var(--color-chrome-dark)', 'var(--color-chrome-light)')],
+  ['drop-small', hardShadow('border-shadow-small')],
+  ['drop', hardShadow('border-shadow-small')],
+]);
+
+/** What a title bar of each tone fades to. */
+const fadesTo: Record<Tone, string> = {
+  purple: 'color-mix(in oklab, var(--color-purple), var(--color-ink) 65%)',
+  teal: 'var(--color-yellow)',
+  pink: 'var(--color-yellow)',
+  yellow: 'var(--color-teal)',
+};
+
+/**
+ * A tone sets a fill, text that is readable on it, and the two edges of its bevel, which are
+ * mixed from the fill. A component that changes `--fill` gets new edges with it.
+ */
+const LIT = 'color-mix(in oklab, var(--fill), white 55%)';
+const SHADED = 'color-mix(in oklab, var(--fill), black 28%)';
+const tones = [
+  `[data-tone]{${declarations([
+    ['edge', 'var(--border-width)'],
+    ['bevel-fill-out', bevel('var(--edge)', LIT, SHADED)],
+    ['bevel-fill-in', bevel('var(--edge)', SHADED, LIT)],
+  ])}}`,
+  ...TONES.map(
+    (tone) =>
+      `[data-tone="${tone}"]{${declarations([
+        ['fill', `var(--color-${tone})`],
+        ['fill-end', fadesTo[tone]],
+        ['on-fill', `var(--color-${tone === 'purple' ? 'on-purple' : 'on-accent'})`],
+      ])}}`,
+  ),
+].join('');
 
 /**
  * The stylesheet every page and every PDF starts from.
  * Dark values apply when the visitor prefers dark, unless they chose light.
- * Print always uses the light values.
+ * Print always uses the light values, and so does anything drawn as a sheet of paper.
  */
 export const tokensCss = [
-  `:root{${base}${light}color-scheme:light dark;}`,
+  `:root{${base}${composed}${light}color-scheme:light dark;}`,
+  `@media (min-width:${tokens.breakpoint.desktop.$value}){:root{--drop:${hardShadow('border-shadow')}}}`,
+  tones,
   `@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){${dark}}}`,
   `:root[data-theme="dark"]{${dark}}`,
+  `.paper{${light}${sheet}color-scheme:light;}`,
   `@media print{:root,:root[data-theme="dark"]{${light}}}`,
 ].join('');
 
@@ -97,4 +146,4 @@ export const swatches: Swatch[] = Object.entries(color.light)
   }));
 
 export const tokenCount =
-  flatten(color.light, []).length + flatten(color.dark, []).length + flatten(rest, []).length;
+  flatten(color.light, []).length + flatten(color.dark, []).length + flatten(color.resume, []).length + flatten(rest, []).length;

@@ -1,0 +1,17 @@
+---
+/** A grid of tiles, each with one big figure. Their tones take turns. */
+import Grid from '../layout/Grid.astro';
+import Stat from './Stat.astro';
+import type { Tone } from '../../tokens/types';
+
+interface Props {
+  items: { value: string; text: string }[];
+}
+
+const { items } = Astro.props;
+const order: Tone[] = ['teal', 'pink', 'yellow', 'purple'];
+---
+
+<Grid as="ul" columns={3} phoneColumns={2} gap="4" gapWide="5">
+  {items.map((item, index) => <Stat value={item.value} text={item.text} tone={order[index % order.length]} />)}
+</Grid>

@@ -1,0 +1,32 @@
+---
+/** Labels in one column, text or chips in the other. Give it `items`, or Row components. */
+import Row from './Row.astro';
+import Stack from '../layout/Stack.astro';
+
+interface Props {
+  items?: { label: string; text: string }[];
+  /** More air between rows, for longer text. */
+  loose?: boolean;
+}
+
+const { items = [], loose = false } = Astro.props;
+---
+
+<div class="rows">
+  <Stack as="dl" gap={loose ? '4' : '3'}>
+    {items.map((item) => <Row label={item.label}>{item.text}</Row>)}
+    <slot />
+  </Stack>
+</div>
+
+<style>
+  .rows {
+    max-width: calc(var(--size-measure) + var(--size-label-column));
+  }
+
+  /* Rows of chips use the whole width. */
+  .rows:has(:global(ul)) {
+    --row-gap: var(--space-2);
+    max-width: none;
+  }
+</style>

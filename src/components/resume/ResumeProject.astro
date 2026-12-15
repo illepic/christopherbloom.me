@@ -1,0 +1,46 @@
+---
+/** An independent product in a box: what it is and what it is built with. */
+import type { Resume } from '../../data/resume';
+import ResumeBox from './ResumeBox.astro';
+import ResumeTech from './ResumeTech.astro';
+
+interface Props {
+  project: Resume['projects'][number];
+}
+
+const { project } = Astro.props;
+---
+
+<ResumeBox>
+  <h3>{project.name}{project.link && <a href={project.link.href}>{project.link.label}</a>}</h3>
+  <p>{project.text}</p>
+  <div class="tech"><ResumeTech items={project.tech} label="Technologies" /></div>
+</ResumeBox>
+
+<style>
+  h3 {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1em;
+    font-family: var(--font-family-body);
+    font-size: 1.05em;
+    font-weight: var(--font-weight-bold);
+    line-height: 1.25;
+  }
+
+  a {
+    font-size: 0.82em;
+    font-weight: var(--font-weight-regular);
+    color: var(--color-muted);
+    text-decoration: none;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  .tech {
+    margin-top: 0.5em;
+  }
+</style>

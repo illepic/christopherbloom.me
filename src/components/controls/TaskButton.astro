@@ -1,0 +1,117 @@
+---
+/**
+ * A grey button of the desktop itself: the taskbar, the shelf and dialog boxes. With an
+ * `href` it is a link. `nav` buttons turn into the rows of the start menu on a phone.
+ */
+import type { HTMLAttributes } from 'astro/types';
+
+type Props = {
+  variant?: 'plain' | 'nav' | 'start' | 'shelf';
+} & ((HTMLAttributes<'a'> & { href: string }) | (HTMLAttributes<'button'> & { href?: undefined }));
+
+const { variant = 'plain', class: className, ...attrs } = Astro.props;
+const classes = ['task-button', `task-button--${variant}`, className];
+---
+
+{
+  attrs.href === undefined ? (
+    <button type="button" class:list={classes} {...(attrs as HTMLAttributes<'button'>)}>
+      <slot />
+    </button>
+  ) : (
+    <a class:list={classes} {...(attrs as HTMLAttributes<'a'>)}>
+      <slot />
+    </a>
+  )
+}
+
+<style>
+  .task-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    height: var(--size-target);
+    padding-inline: var(--space-2);
+    background: var(--color-chrome);
+    color: var(--color-ink);
+    border: var(--border-thin) solid var(--color-line);
+    box-shadow: var(--bevel-out);
+    font-family: var(--font-family-label);
+    font-size: var(--font-size-label);
+    letter-spacing: var(--font-tracking-pixel);
+    text-decoration: none;
+    text-transform: uppercase;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+
+  .task-button:hover {
+    color: var(--color-ink);
+    background: var(--color-surface);
+  }
+
+  .task-button:active,
+  .task-button[aria-expanded='true'] {
+    box-shadow: var(--bevel-in);
+  }
+
+  .task-button--start {
+    font-family: var(--font-family-display);
+    font-size: var(--font-size-small);
+    letter-spacing: normal;
+    text-transform: none;
+  }
+
+  .task-button--plain {
+    min-width: var(--space-8);
+  }
+
+  .task-button--shelf {
+    flex: 0 1 calc(var(--space-8) * 3);
+    justify-content: flex-start;
+    min-width: calc(var(--space-8) * 2);
+    height: var(--size-control);
+  }
+
+  .task-button--shelf :global(span) {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* The scrolling row of the shelf would cut the outline off. */
+  .task-button--shelf:focus-visible {
+    outline-offset: 0;
+  }
+
+  @media (min-width: 24rem) {
+    .task-button--start {
+      padding-inline-end: var(--space-3);
+      font-size: var(--font-size-logo);
+    }
+  }
+
+  /* Inside the start menu. Without JavaScript there is no menu, and they stay buttons. */
+  @media (max-width: 47.99rem) {
+    :global(.js) .task-button--nav {
+      justify-content: flex-start;
+      padding-inline: var(--space-4);
+      border: 0;
+      box-shadow: none;
+      font-size: var(--font-size-small);
+    }
+
+    :global(.js) .task-button--nav:is(:hover, :focus-visible) {
+      background: var(--color-purple);
+      color: var(--color-on-purple);
+      outline-offset: calc(var(--border-width) * -1);
+    }
+  }
+
+  @media (min-width: 68rem) {
+    .task-button--nav,
+    .task-button--start {
+      height: var(--size-control);
+    }
+  }
+</style>

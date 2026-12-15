@@ -1,0 +1,25 @@
+---
+/** Things side by side that wrap onto another line when they run out of room, such as buttons. */
+import type { HTMLAttributes } from 'astro/types';
+import { space, type Space } from '../../tokens/types';
+
+interface Props extends HTMLAttributes<'div'> {
+  as?: 'div' | 'ul';
+  gap?: Space;
+  justify?: 'start' | 'center' | 'end' | 'space-between';
+}
+
+const { as: Tag = 'div', gap = '4', justify = 'start', ...attrs } = Astro.props;
+---
+
+<Tag class="cluster" style={`--gap:${space(gap)};--justify:${justify}`} {...attrs}><slot /></Tag>
+
+<style>
+  .cluster {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: var(--justify);
+    gap: var(--gap);
+  }
+</style>

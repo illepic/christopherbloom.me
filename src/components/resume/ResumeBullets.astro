@@ -1,0 +1,37 @@
+---
+/**
+ * A bulleted list. Real list markers, and no positioned elements: positioned content is
+ * written to the PDF after everything else on the page, which scrambles the reading order
+ * that screen readers and other PDF-reading software rely on.
+ */
+interface Props {
+  /** `lead` is set in bold before the text. */
+  items: { lead?: string; text: string }[];
+}
+
+const { items } = Astro.props;
+---
+
+<ul class="resume-bullets">
+  {items.map(({ lead, text }) => <li>{lead && <strong>{lead}</strong>}{text}</li>)}
+</ul>
+
+<style>
+  .resume-bullets {
+    padding-left: 1em;
+    list-style: '•  ' outside;
+  }
+
+  /* Keeps a single word from ending up alone on the last line. */
+  li {
+    text-wrap: pretty;
+  }
+
+  li + li {
+    margin-top: calc(0.2em * var(--stretch));
+  }
+
+  li::marker {
+    color: var(--color-accent-text);
+  }
+</style>

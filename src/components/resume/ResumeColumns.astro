@@ -1,0 +1,35 @@
+---
+/**
+ * The axis of the résumé: the writing on the left and a narrower column beside it.
+ * In a narrow window the second column drops under the first.
+ */
+interface Props {
+  align?: 'start' | 'end' | 'baseline' | 'stretch';
+  /** No space between the two when they are stacked. */
+  tight?: boolean;
+}
+
+const { align = 'start', tight = false } = Astro.props;
+---
+
+<div class:list={['columns', { 'columns--tight': tight }]} style={`--align:${align}`}><slot /></div>
+
+<style>
+  .columns {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--resume-side);
+    column-gap: 1.6em;
+    align-items: var(--align);
+  }
+
+  @container (max-width: 36rem) {
+    .columns {
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: 0.7em;
+    }
+
+    .columns--tight {
+      row-gap: 0;
+    }
+  }
+</style>

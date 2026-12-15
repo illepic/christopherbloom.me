@@ -1,0 +1,18 @@
+---
+/** Left out when the page is printed. */
+interface Props {
+  as?: 'div' | 'span';
+}
+
+const { as: Tag = 'div' } = Astro.props;
+---
+
+<Tag class="screen-only"><slot /></Tag>
+
+<style>
+  @media print {
+    .screen-only {
+      display: none;
+    }
+  }
+</style>

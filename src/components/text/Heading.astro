@@ -1,0 +1,46 @@
+---
+/** A heading. Its level is for the outline of the page; its size can be set apart from it. */
+import type { HTMLAttributes } from 'astro/types';
+
+interface Props extends HTMLAttributes<'h2'> {
+  level: 1 | 2 | 3 | 4;
+  /** The size that goes with the level, unless set. `body` is the body face in bold. */
+  size?: 'h1' | 'h2' | 'h3' | 'body';
+}
+
+const { level, size = ({ 1: 'h1', 2: 'h2', 3: 'h3', 4: 'body' } as const)[level], ...attrs } = Astro.props;
+const Tag = `h${level}` as 'h2';
+---
+
+<Tag class={`heading heading--${size}`} {...attrs}><slot /></Tag>
+
+<style>
+  .heading {
+    margin: 0;
+    font-family: var(--font-family-display);
+    font-weight: var(--font-weight-regular);
+    line-height: var(--font-leading-heading);
+    text-wrap: balance;
+  }
+
+  .heading--h1 {
+    font-size: var(--font-size-h1);
+    line-height: var(--font-leading-display);
+    letter-spacing: var(--font-tracking-tight);
+  }
+
+  .heading--h2 {
+    font-size: var(--font-size-h2);
+  }
+
+  .heading--h3 {
+    font-size: var(--font-size-h3);
+  }
+
+  .heading--body {
+    font-family: var(--font-family-body);
+    font-size: var(--font-size-body);
+    font-weight: var(--font-weight-bold);
+    line-height: var(--font-leading-body);
+  }
+</style>

@@ -4,19 +4,33 @@ import { Meta } from '@storybook/addon-docs/blocks';
 
 # The components behind christopherbloom.me
 
-This is the component library for [my site](https://christopherbloom.me/). Every repeated piece of the page is an Astro component, and each one has stories here.
+This is the component library for [my site](https://christopherbloom.me/). Everything you see there is made of these components, down to the skip link and the hazard tape.
 
 ## How it's put together
 
-- **Design tokens** live in one JSON file, in the Design Tokens Community Group format. A small script turns them into CSS custom properties, once for light and once for dark. The **Foundations** pages read that same file.
-- **Components** are Astro components. They render to plain HTML and CSS. The only scripts on the site are in the taskbar: the theme switch, the animation switch and the clock.
-- **Patterns** are larger pieces built from the components, such as a case study or a side project card.
-- My PDF résumé is styled from the same tokens.
+1. **Tokens.** One JSON file in the Design Tokens Community Group format holds every colour, size, space, speed and breakpoint. A small script turns it into CSS custom properties for light, dark and paper. The **Foundations** pages read that same file.
+2. **Layout and text.** Stack, Cluster, Grid, Heading, Label and Text take care of all the spacing and type. No component sets its own outer margin.
+3. **Components.** Buttons, chips, windows, menus and form fields. Each one is an Astro file with typed props, and its styles sit in the same file.
+4. **Patterns.** Larger pieces made from the others, such as a case study or a side project card.
+5. **Pages.** They only put components together. There is no plain markup and no CSS in a page.
+
+My PDF résumé is made of components too, and takes its values from the same tokens.
+
+## The rules
+
+`bun run check` fails when one of these is broken:
+
+- A page uses a plain element, a class or a style of its own.
+- A component takes props without a type, or has no story.
+- A style has a colour, a length or a time that is not a token.
+- A media query uses a width that is not a breakpoint token.
+
+Props that choose a space or a colour take their options from the tokens file, so `gap="10"` is a type error.
 
 ## Things to try
 
 - Switch between light and dark with the **Theme** button in the toolbar.
+- Open **Windows / Window** and use the window: minimize it, maximize it, or open its menus.
 - Open the **Accessibility** tab under any story to see its automated checks.
-- Open a component's **Docs** page to see its props and every variant together.
 
 [Back to the site](https://christopherbloom.me/) · [Source on GitHub](https://github.com/illepic/christopherbloom.me)

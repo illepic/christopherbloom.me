@@ -1,0 +1,37 @@
+---
+/** The sunken corner of the taskbar: the animation switch, the theme switch and a clock. All of it needs JavaScript. */
+import Clock from './Clock.astro';
+import MotionToggle from './MotionToggle.astro';
+import ThemeToggle from './ThemeToggle.astro';
+---
+
+<div class="tray">
+  <MotionToggle />
+  <ThemeToggle />
+  <Clock />
+</div>
+
+<style>
+  .tray {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+    padding-inline: var(--space-2);
+    box-shadow: var(--bevel-in);
+  }
+
+  /* At the foot of the start menu it is a row like the others. */
+  @media (max-width: 47.99rem) {
+    .tray {
+      margin-top: var(--border-width);
+      border-top: var(--border-thin) solid var(--color-chrome-dark);
+      box-shadow: none;
+    }
+  }
+
+  @media (scripting: none) {
+    .tray {
+      display: none;
+    }
+  }
+</style>

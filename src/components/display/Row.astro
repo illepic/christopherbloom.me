@@ -1,0 +1,30 @@
+---
+/** A label with something beside it, or under it on a phone. For use inside Rows. */
+import Label from '../text/Label.astro';
+
+interface Props {
+  label: string;
+}
+
+const { label } = Astro.props;
+---
+
+<div class="row">
+  <Label as="dt" tone="accent">{label}</Label>
+  <dd><slot /></dd>
+</div>
+
+<style>
+  .row {
+    display: grid;
+    gap: var(--row-gap, 0);
+  }
+
+  @media (min-width: 40rem) {
+    .row {
+      grid-template-columns: var(--size-label-column) minmax(0, 1fr);
+      gap: var(--space-4);
+      align-items: baseline;
+    }
+  }
+</style>

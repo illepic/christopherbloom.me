@@ -1,0 +1,65 @@
+---
+/**
+ * The web 1.0 corner of the footer: centred, in the browser's own serif, with a hit
+ * counter, links in square brackets and a wall of badges, closed with a ridged rule.
+ */
+import type { ComponentProps } from 'astro/types';
+import Badges from '../display/Badges.astro';
+import Counter from '../display/Counter.astro';
+
+interface Props {
+  title: string;
+  counter: ComponentProps<typeof Counter>;
+  links: { label: string; href: string }[];
+  badges: ComponentProps<typeof Badges>['items'];
+  /** The last line, in the manner of "Best viewed with any browser". */
+  note: string;
+}
+
+const { title, counter, links, badges, note } = Astro.props;
+---
+
+<div class="corner">
+  <p class="title">{title}</p>
+  <Counter {...counter} />
+  <nav aria-label="Footer">
+    [{' '}
+    {links.map((link, index) => <Fragment>{index > 0 && ' | '}<a href={link.href}>{link.label}</a></Fragment>)}
+    {' '}]
+  </nav>
+  <Badges items={badges} />
+  <p>{note}</p>
+</div>
+
+<style>
+  .corner {
+    display: grid;
+    justify-items: center;
+    gap: var(--space-5);
+    padding-bottom: var(--space-6);
+    border-bottom: var(--border-ridge) ridge var(--color-on-inverse);
+    font-family: var(--font-family-system);
+    font-size: var(--font-size-corner);
+    text-align: center;
+  }
+
+  .title {
+    font-size: var(--font-size-h2);
+    font-style: italic;
+    font-weight: var(--font-weight-bold);
+    line-height: var(--font-leading-display);
+  }
+
+  a {
+    /* Room for a fingertip around each link. */
+    display: inline-block;
+    padding: var(--space-2) var(--space-1);
+    color: var(--color-inverse-accent);
+    text-decoration-color: currentColor;
+    text-decoration-thickness: var(--border-hair);
+  }
+
+  a:hover {
+    color: var(--color-on-inverse);
+  }
+</style>

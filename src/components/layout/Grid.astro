@@ -1,0 +1,65 @@
+---
+/** Equal columns. A phone gets one, or two for small things such as tiles. */
+import type { HTMLAttributes } from 'astro/types';
+import { space, type Space } from '../../tokens/types';
+
+interface Props extends HTMLAttributes<'div'> {
+  as?: 'div' | 'ul';
+  /** Columns on a desktop. */
+  columns?: 2 | 3;
+  /** Columns on a phone. */
+  phoneColumns?: 1 | 2;
+  gap?: Space;
+  /** Space between the items on a desktop. The same unless set. */
+  gapWide?: Space;
+  /** Space between the columns on a desktop. The same as `gapWide` unless set. */
+  columnGap?: Space;
+  /** When an odd number of items would leave a hole, the first one fills its row. */
+  fillFirst?: boolean;
+  /** Let each item keep its own height. */
+  ragged?: boolean;
+}
+
+const {
+  as: Tag = 'div',
+  columns = 2,
+  phoneColumns = 1,
+  gap = '4',
+  gapWide = gap,
+  columnGap = gapWide,
+  fillFirst = false,
+  ragged = false,
+  ...attrs
+} = Astro.props;
+---
+
+<Tag
+  class:list={['grid', { 'grid--fill-first': fillFirst, 'grid--ragged': ragged }]}
+  style={`--columns:${columns};--phone-columns:${phoneColumns};--gap:${space(gap)};--gap-wide:${space(gapWide)} ${space(columnGap)}`}
+  {...attrs}
+>
+  <slot />
+</Tag>
+
+<style>
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(var(--phone-columns), minmax(0, 1fr));
+    gap: var(--gap);
+  }
+
+  .grid--ragged {
+    align-items: start;
+  }
+
+  @media (min-width: 48rem) {
+    .grid {
+      grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+      gap: var(--gap-wide);
+    }
+
+    .grid--fill-first > :global(:first-child:nth-last-child(odd)) {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

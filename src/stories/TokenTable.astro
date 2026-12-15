@@ -1,0 +1,108 @@
+---
+/** A table of design tokens, read from `tokens.json`. Some kinds are drawn at their real value. Shown in Storybook only. */
+import Stack from '../components/layout/Stack.astro';
+import Heading from '../components/text/Heading.astro';
+
+interface Props {
+  title: string;
+  /** Where the group sits in the file, such as `font.size`. */
+  path: string;
+  /** The group itself. */
+  tokens: object;
+  /** What to draw beside each token: a bar of that length, or a word set in it. */
+  show?: 'length' | 'font-family' | 'font-size' | 'font-weight' | 'line-height' | 'letter-spacing';
+}
+
+type Leaf = { $value: string; $description?: string };
+
+const { title, path, tokens, show } = Astro.props;
+const rows = Object.entries(tokens).filter(([key]) => !key.startsWith('$')) as [string, Leaf][];
+const variable = (name: string) => `var(--${path.replace('.', '-')}-${name})`;
+---
+
+<Stack gap="3">
+  <Heading level={2} size="h3">{title}</Heading>
+  <div class="scroll" role="region" aria-label={title} tabindex="0">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Token</th>
+        <th scope="col">Value</th>
+        {show && <th scope="col">Sample</th>}
+        <th scope="col">Used for</th>
+      </tr>
+    </thead>
+    <tbody>
+      {
+        rows.map(([name, token]) => (
+          <tr>
+            <th scope="row"><code>{path}.{name}</code></th>
+            <td class="value">{token.$value}</td>
+            {show === 'length' && <td class="drawn"><i class="bar" style={`--length:${variable(name)}`} /></td>}
+            {show && show !== 'length' && <td><span class="word" style={`${show}:${variable(name)}`}>Bloom 2007</span></td>}
+            <td>{token.$description}</td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+  </div>
+</Stack>
+
+<style>
+  .scroll {
+    max-width: var(--size-page);
+    overflow-x: auto;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--color-surface);
+    border: var(--border-width) solid var(--color-line);
+    font-size: var(--font-size-small);
+  }
+
+  th,
+  td {
+    padding: var(--space-2) var(--space-3);
+    border-bottom: var(--border-hair) solid var(--color-chrome-dark);
+    text-align: left;
+  }
+
+  thead th {
+    background: var(--color-chrome);
+    font-family: var(--font-family-mono);
+    font-size: var(--font-size-label);
+    letter-spacing: var(--font-tracking-label);
+    text-transform: uppercase;
+  }
+
+  code {
+    font-family: var(--font-family-mono);
+    font-weight: var(--font-weight-bold);
+  }
+
+  .value {
+    font-family: var(--font-family-mono);
+  }
+
+  /* The bar takes the room there is, and never makes the column wider. */
+  .drawn {
+    width: 30%;
+    max-width: 0;
+  }
+
+  .bar {
+    display: block;
+    width: var(--length);
+    max-width: 100%;
+    height: var(--size-glyph);
+    background: var(--color-teal);
+  }
+
+  .word {
+    display: inline-block;
+    overflow-wrap: anywhere;
+  }
+</style>

@@ -1,0 +1,12 @@
+import { hero } from '../../data/site';
+import Button from '../controls/Button.astro';
+import Hero from './Hero.astro';
+
+export default { title: 'Patterns/Hero', component: Hero };
+
+export const Default = {
+  args: {
+    ...hero,
+    slots: { default: { component: Button, props: { href: '#', tone: 'teal' }, slots: { default: 'See the work' } } },
+  },
+};

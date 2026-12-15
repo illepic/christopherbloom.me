@@ -1,0 +1,32 @@
+---
+/** A white box with a heavy outline. */
+import type { HTMLAttributes } from 'astro/types';
+
+interface Props extends HTMLAttributes<'div'> {
+  as?: 'div' | 'li';
+  /** The hard shadow behind it. */
+  shadow?: boolean;
+}
+
+const { as: Tag = 'div', shadow = false, ...attrs } = Astro.props;
+---
+
+<Tag class:list={['card', { 'card--shadow': shadow }]} {...attrs}><slot /></Tag>
+
+<style>
+  .card {
+    padding: var(--space-4);
+    background: var(--color-surface);
+    border: var(--border-width) solid var(--color-line);
+  }
+
+  .card--shadow {
+    box-shadow: var(--drop);
+  }
+
+  @media (min-width: 48rem) {
+    .card {
+      padding: var(--space-5);
+    }
+  }
+</style>

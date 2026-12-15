@@ -1,0 +1,42 @@
+---
+/** One piece of work in a window: where and when, a title, how it flows, labelled rows and the technologies. */
+import Chips from '../display/Chips.astro';
+import Flow from '../display/Flow.astro';
+import Rows from '../display/Rows.astro';
+import Sticker from '../display/Sticker.astro';
+import Cluster from '../layout/Cluster.astro';
+import Stack from '../layout/Stack.astro';
+import Heading from '../text/Heading.astro';
+import Label from '../text/Label.astro';
+import Window from '../window/Window.astro';
+import type { CaseStudy } from '../../data/site';
+import type { Tone } from '../../tokens/types';
+
+interface Props {
+  study: CaseStudy;
+  /** The file name in the window's title bar. */
+  file: string;
+  tone?: Tone;
+}
+
+const { study, file, tone = 'purple' } = Astro.props;
+---
+
+<Window title={file} tone={tone}>
+  <article>
+    <Stack gap="5">
+      <Stack gap="4">
+        <Stack gap="2">
+          <Cluster gap="3">
+            <Label>{study.context}</Label>
+            {study.fresh && <Sticker text="New!" />}
+          </Cluster>
+          <Heading level={3}>{study.title}</Heading>
+        </Stack>
+        {study.flow && <Flow steps={study.flow} />}
+      </Stack>
+      <Rows items={study.rows} />
+      <Chips items={study.tags} label="Technologies" small />
+    </Stack>
+  </article>
+</Window>

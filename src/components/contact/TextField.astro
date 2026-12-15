@@ -1,0 +1,107 @@
+---
+/** A labelled field with room for an error message, like the From and To lines of a message. */
+import type { HTMLAttributes } from 'astro/types';
+
+interface Props {
+  id: string;
+  name: string;
+  label: string;
+  type?: 'text' | 'email';
+  /** Rows of text. With this the field is a text box. */
+  rows?: number;
+  value?: string;
+  /** What is wrong with it. Also marks the field, so the error does not depend on colour. */
+  error?: string;
+  autocomplete?: HTMLAttributes<'input'>['autocomplete'];
+  maxlength?: number;
+  required?: boolean;
+}
+
+const { id, name, label, type = 'text', rows, value, error, autocomplete, maxlength, required = false } = Astro.props;
+const shared = {
+  id,
+  name,
+  required,
+  maxlength,
+  autocomplete,
+  'aria-describedby': `${id}-error`,
+  'aria-invalid': error ? ('true' as const) : undefined,
+};
+---
+
+<div class="field">
+  <label for={id}>{label}</label>
+  {rows ? <textarea {...shared} rows={rows} set:text={value ?? ''} /> : <input {...shared} type={type} value={value} />}
+  <p class="field-error" id={`${id}-error`}>{error}</p>
+</div>
+
+<style>
+  .field {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-1);
+  }
+
+  label {
+    font-weight: var(--font-weight-bold);
+  }
+
+  input,
+  textarea {
+    display: block;
+    width: 100%;
+    min-height: var(--size-target);
+    margin: 0;
+    padding: var(--space-2) var(--space-3);
+    background: var(--color-surface);
+    color: var(--color-ink);
+    border: var(--border-thin) solid var(--color-line);
+    border-radius: 0;
+    box-shadow: var(--bevel-in);
+    font-family: var(--font-family-mono);
+    font-size: var(--font-size-field);
+    line-height: var(--font-leading-lede);
+    resize: vertical;
+  }
+
+  [aria-invalid='true'] {
+    border-color: var(--color-accent-text);
+    outline: var(--border-thin) solid var(--color-accent-text);
+    outline-offset: 0;
+  }
+
+  [aria-invalid='true']:focus-visible {
+    outline-width: var(--border-width);
+    outline-offset: var(--border-width);
+  }
+
+  .field-error {
+    color: var(--color-accent-text);
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-bold);
+  }
+
+  .field-error:not(:empty)::before {
+    content: '⚠\FE0E  ' / '';
+  }
+
+  /* An empty message takes no space. It is not hidden, so that filling it is announced. */
+  .field-error:empty {
+    position: absolute;
+  }
+
+  @media (min-width: 40rem) {
+    .field {
+      grid-template-columns: var(--size-label-column) minmax(0, 1fr);
+      gap: var(--space-1) var(--space-4);
+    }
+
+    label {
+      padding-top: var(--space-2);
+    }
+
+    .field-error {
+      grid-column: 2;
+    }
+  }
+</style>

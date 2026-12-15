@@ -1,0 +1,95 @@
+---
+/** The small line drawings on buttons and title bars. They take the colour of the text around them, apart from the sheet of paper. Decorative. */
+export type GlyphName =
+  | 'bin'
+  | 'close'
+  | 'file'
+  | 'maximize'
+  | 'minimize'
+  | 'pause'
+  | 'play'
+  | 'restore'
+  | 'sun'
+  | 'unroll';
+
+interface Props {
+  name: GlyphName;
+  size?: 'small' | 'medium' | 'large';
+}
+
+const { name, size = 'medium' } = Astro.props;
+
+/** Each drawing fills a square: how many units it is wide, and its line width in those units. */
+const boxes: Record<GlyphName, [number, number]> = {
+  bin: [16, 1.5],
+  close: [10, 1.75],
+  file: [16, 1.5],
+  maximize: [10, 1.75],
+  minimize: [10, 1.75],
+  pause: [16, 0],
+  play: [16, 0],
+  restore: [10, 1.75],
+  sun: [24, 2.25],
+  unroll: [10, 1.75],
+};
+const [box, line] = boxes[name];
+---
+
+<svg
+  class={`glyph glyph--${size}`}
+  viewBox={`0 0 ${box} ${box}`}
+  fill={line ? 'none' : 'currentColor'}
+  stroke={line ? 'currentColor' : 'none'}
+  stroke-width={line}
+  aria-hidden="true"
+>
+  {name === 'minimize' && <path d="M2 8h6" />}
+  {(name === 'maximize' || name === 'unroll') && <path d="M1.5 2h7v6.5h-7z" />}
+  {name === 'restore' && <path d="M1 4h5v5H1zM3.5 4V1.5H9v5H6" />}
+  {name === 'close' && <path d="M2 2l6 6M8 2l-6 6" />}
+  {name === 'pause' && <path d="M4 3h3v10H4zM9 3h3v10H9z" />}
+  {name === 'play' && <path d="M4 2.5v11l9-5.5z" />}
+  {
+    name === 'sun' && (
+      <g stroke-linecap="round">
+        <circle cx="12" cy="12" r="4.5" />
+        <path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8" />
+      </g>
+    )
+  }
+  {
+    name === 'file' && (
+      <>
+        <path d="M2 1h8l4 4v10H2z" fill="var(--color-surface)" stroke="var(--color-on-accent)" />
+        <path d="M10 1v4h4M5 8h6M5 11h6" stroke="var(--color-on-accent)" />
+      </>
+    )
+  }
+  {
+    name === 'bin' && (
+      <>
+        <path d="M3 5h10l-1 10H4z" fill="var(--color-surface)" />
+        <path d="M2 4.5h12M6 4V2h4v2M6.5 7.5v5M9.5 7.5v5" />
+      </>
+    )
+  }
+</svg>
+
+<style>
+  .glyph {
+    display: block;
+    flex: none;
+    width: var(--size-glyph);
+    height: var(--size-glyph);
+  }
+
+  .glyph--small {
+    width: var(--size-glyph-small);
+    height: var(--size-glyph-small);
+  }
+
+  .glyph--large {
+    width: var(--size-glyph-large);
+    height: var(--size-glyph-large);
+  }
+</style>

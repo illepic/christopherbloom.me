@@ -1,0 +1,30 @@
+---
+/** The mark: a teal brushstroke over a purple scribble, from a paper cup of 1992. */
+interface Props {
+  size?: 'small' | 'large';
+}
+
+const { size = 'small' } = Astro.props;
+---
+
+<svg class={`logo logo--${size}`} viewBox="0 0 32 24" fill="none" aria-hidden="true">
+  <path d="M4 13 C 9 4, 15 5, 18 10 S 25 13, 28 6" stroke="var(--color-teal)" stroke-width="6" stroke-linecap="round"></path>
+  <path
+    d="M5 21 l4 -6 l3 5 l4 -7 l3 6 l4 -7 l3 5"
+    stroke="var(--color-purple)"
+    stroke-width="2.25"
+    stroke-linecap="round"
+    stroke-linejoin="round"></path>
+</svg>
+
+<style>
+  .logo {
+    display: block;
+    flex: none;
+    width: var(--space-6);
+  }
+
+  .logo--large {
+    width: var(--space-8);
+  }
+</style>

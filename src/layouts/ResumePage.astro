@@ -1,19 +1,19 @@
 ---
+/** The page around one version of the résumé. */
+import type { ComponentProps } from 'astro/types';
+import ScreenOnly from '../components/layout/ScreenOnly.astro';
+import ResumeViewer from '../components/resume/ResumeViewer.astro';
+import Taskbar from '../components/taskbar/Taskbar.astro';
+import { taskbarLinks } from '../data/site';
 import Base from './Base.astro';
-import Button from '../components/Button.astro';
-import Masthead from '../components/Masthead.astro';
-import ResumeDoc from '../components/ResumeDoc.astro';
-import Window from '../components/Window.astro';
-import type { Resume } from '../data/resume';
 
-interface Props {
-  resume: Resume;
-  /** Path of the matching PDF, when one is published with the site. */
-  pdf?: string;
+interface Props extends ComponentProps<typeof ResumeViewer> {
+  /** Keep it out of search engines. */
   noindex?: boolean;
 }
 
-const { resume, pdf, noindex = false } = Astro.props;
+const { noindex = false, ...viewer } = Astro.props;
+const { resume } = viewer;
 ---
 
 <Base
@@ -21,57 +21,6 @@ const { resume, pdf, noindex = false } = Astro.props;
   description={`Résumé of ${resume.name}, ${resume.headline}. ${resume.location}.`}
   noindex={noindex}
 >
-  <div class="screen-only">
-    <Masthead home="/" />
-  </div>
-  <main class="sheet-wrap">
-    {
-      pdf && (
-        <p class="sheet-actions screen-only">
-          <Button href={pdf} tone="teal" download>
-            Download PDF
-          </Button>
-        </p>
-      )
-    }
-    <!-- On screen the résumé sits in a window. On paper the frame goes away. -->
-    <Window title="resume.pdf" tone="teal" menu printBare class="sheet">
-      <ResumeDoc resume={resume} />
-    </Window>
-  </main>
+  <ScreenOnly><Taskbar links={taskbarLinks('/')} /></ScreenOnly>
+  <main><ResumeViewer {...viewer} /></main>
 </Base>
-
-<style is:global>
-  .sheet-wrap {
-    max-width: 56rem;
-    margin-inline: auto;
-    padding: var(--space-6) clamp(1rem, 4vw, 2rem) var(--space-8);
-  }
-
-  .sheet-actions {
-    display: flex;
-    justify-content: flex-end;
-    margin-bottom: var(--space-5);
-  }
-
-  .sheet > .window-body {
-    padding: clamp(1.5rem, 5vw, 3.5rem);
-  }
-
-  @media print {
-    .screen-only {
-      display: none !important;
-    }
-
-    .sheet-wrap,
-    .window--print-bare,
-    .window--print-bare > .window-body {
-      max-width: none;
-      margin: 0;
-      padding: 0;
-      background: none;
-      border: 0;
-      box-shadow: none;
-    }
-  }
-</style>

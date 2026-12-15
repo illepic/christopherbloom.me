@@ -1,0 +1,25 @@
+---
+/** A field for robots only. It is out of sight, out of the tab order and hidden from assistive technology. */
+interface Props {
+  id: string;
+  name: string;
+}
+
+const { id, name } = Astro.props;
+---
+
+<div class="trap" aria-hidden="true">
+  <label for={id}>Leave this empty</label>
+  <input id={id} name={name} type="text" tabindex="-1" autocomplete="off" />
+</div>
+
+<style>
+  /* Off the page, because robots skip fields that are plainly hidden. */
+  .trap {
+    position: absolute;
+    left: -100vw;
+    width: var(--border-hair);
+    height: var(--border-hair);
+    overflow: hidden;
+  }
+</style>

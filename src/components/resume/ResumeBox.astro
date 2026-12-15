@@ -1,0 +1,43 @@
+---
+/** An outlined box with a teal top, for what sits beside the writing. */
+import ResumeHeading from './ResumeHeading.astro';
+
+interface Props {
+  /** A section heading inside the box. */
+  title?: string;
+  /** A quieter label, for a box that belongs to the text beside it. */
+  label?: string;
+  /** As tall as the text beside it, with the content spread to fill it. */
+  fill?: boolean;
+}
+
+const { title, label, fill = false } = Astro.props;
+---
+
+<div class:list={['resume-box', { 'resume-box--fill': fill }]}>
+  {title && <ResumeHeading level={2}>{title}</ResumeHeading>}
+  {label && <p class="box-label">{label}</p>}
+  <slot />
+</div>
+
+<style>
+  .resume-box {
+    padding: 0.65em 0.7em;
+    border: var(--border-hair) solid var(--color-rule);
+    border-top: var(--border-width) solid var(--color-accent-text);
+  }
+
+  .resume-box--fill {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .box-label {
+    margin-bottom: 0.35em;
+    font-size: 0.86em;
+    font-weight: var(--font-weight-bold);
+    line-height: 1.35;
+    color: var(--color-muted);
+    text-wrap: pretty;
+  }
+</style>

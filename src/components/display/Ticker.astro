@@ -1,0 +1,71 @@
+---
+/**
+ * A marquee. The words are printed twice so the loop has no seam. It is
+ * decoration, hidden from assistive technology: never put content only here.
+ */
+interface Props {
+  words: string[];
+}
+
+const { words } = Astro.props;
+---
+
+<div class="ticker" aria-hidden="true">
+  <div class="track" style={`--words:${words.length}`}>
+    {[0, 1].map(() => <ul>{words.map((word) => <li>{word}</li>)}</ul>)}
+  </div>
+</div>
+
+<style>
+  .ticker {
+    overflow: hidden;
+    background: var(--color-inverse);
+    color: var(--color-on-inverse);
+    border-block: var(--border-width) solid var(--color-line);
+  }
+
+  /* A checkerboard edge above the words. */
+  .ticker::before {
+    content: '';
+    display: block;
+    height: var(--size-band);
+    background: repeating-conic-gradient(var(--color-on-inverse) 0% 25%, var(--color-inverse) 0% 50%) 0 0 /
+      var(--size-band) var(--size-band);
+  }
+
+  /* The time for one loop grows with the list, so a longer list does not scroll faster. */
+  .track {
+    display: flex;
+    width: max-content;
+    padding-block: var(--space-3);
+    animation: ticker calc(var(--words) * var(--motion-ticker-word)) linear infinite;
+  }
+
+  /* Each copy is at least as wide as the screen, so the second one always arrives before the first runs out. */
+  ul {
+    display: flex;
+    flex: none;
+    justify-content: space-around;
+    min-width: 100vw;
+  }
+
+  li {
+    display: flex;
+    align-items: center;
+    font-family: var(--font-family-display);
+    font-size: var(--font-size-h3);
+    white-space: nowrap;
+  }
+
+  li::after {
+    content: '✦';
+    margin-inline: var(--space-5);
+    color: var(--color-inverse-accent);
+  }
+
+  @keyframes ticker {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+</style>

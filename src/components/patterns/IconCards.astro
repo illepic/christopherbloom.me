@@ -1,0 +1,16 @@
+---
+/** A grid of icon cards. An odd card out spans the row. */
+import type { ComponentProps } from 'astro/types';
+import Grid from '../layout/Grid.astro';
+import IconCard from './IconCard.astro';
+
+interface Props {
+  items: ComponentProps<typeof IconCard>[];
+}
+
+const { items } = Astro.props;
+---
+
+<Grid as="ul" gap="4" gapWide="5" fillFirst>
+  {items.map((item) => <IconCard {...item} />)}
+</Grid>

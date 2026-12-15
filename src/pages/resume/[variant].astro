@@ -1,28 +1,24 @@
 ---
 /**
- * Versions for a specific audience, one per file in src/data/variants.
- * These pages exist only in the local PDF build (RESUME_VARIANTS=1).
+ * Versions for a specific audience, one per YAML file in src/data/variants.
+ * These pages exist only locally, when RESUME_VARIANTS=1 (`bun run pdf` and `bun run dev:variants`).
  * The deployed site never contains them, and the variant files are not in git.
  */
 import type { GetStaticPaths } from 'astro';
 import ResumePage from '../../layouts/ResumePage.astro';
-import type { Resume } from '../../data/resume';
+import { siteVersions } from '../../data/library/versions';
 
-export const getStaticPaths = (() => {
-  if (process.env.RESUME_VARIANTS !== '1') return [];
+export const getStaticPaths = (() => siteVersions().map(({ slug }) => ({ params: { variant: slug } }))) satisfies GetStaticPaths;
 
-  const modules = import.meta.glob<{ default: Resume }>('../../data/variants/*.ts', { eager: true });
-
-  return Object.entries(modules)
-    .map(([path, module]) => ({
-      slug: path.split('/').pop()!.replace(/\.ts$/, ''),
-      resume: module.default,
-    }))
-    .filter(({ slug }) => slug !== 'example')
-    .map(({ slug, resume }) => ({ params: { variant: slug }, props: { resume } }));
-}) satisfies GetStaticPaths;
-
-const { resume } = Astro.props;
+const { variant } = Astro.params;
+// Read again here, so the dev server shows an edited version on the next refresh.
+const version = siteVersions().find(({ slug }) => slug === variant);
+if (!version) return new Response(null, { status: 404 });
 ---
 
-<ResumePage resume={resume} noindex />
+<ResumePage
+  resume={version.resume}
+  pdf={`/resume/${variant}.pdf`}
+  filename={`christopher-bloom-${variant}.pdf`}
+  noindex
+/>

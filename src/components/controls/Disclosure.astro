@@ -1,0 +1,79 @@
+---
+/** A button that opens more of something. It is a native `details` element, so it needs no script. */
+import Label from '../text/Label.astro';
+
+interface Props {
+  /** The words on the button. */
+  label: string;
+  /** What a screen reader says, when the words alone are not clear out of context. */
+  description?: string;
+  /** On a desktop, drop the button and always show the content. Browsers that cannot do this keep the button. */
+  openOnDesktop?: boolean;
+}
+
+const { label, description, openOnDesktop = false } = Astro.props;
+---
+
+<details class:list={['disclosure', { 'disclosure--phone': openOnDesktop }]}>
+  <summary aria-label={description}><Label tone="ink" face={openOnDesktop ? 'mono' : 'pixel'}>{label}</Label></summary>
+  <div class="disclosure-body"><slot /></div>
+</details>
+
+<style>
+  summary {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: var(--size-target);
+    padding: var(--space-1) var(--space-3);
+    background: var(--color-chrome);
+    border: var(--border-thin) solid var(--color-line);
+    box-shadow: var(--bevel-out);
+    cursor: pointer;
+    list-style: none;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  summary::before {
+    content: '+';
+    font-family: var(--font-family-mono);
+    font-size: var(--font-size-label);
+    font-weight: var(--font-weight-bold);
+  }
+
+  .disclosure[open] summary {
+    box-shadow: var(--bevel-in);
+  }
+
+  .disclosure[open] summary::before {
+    content: '−';
+  }
+
+  .disclosure[open] .disclosure-body {
+    margin-top: var(--space-4);
+  }
+
+  @media (min-width: 48rem) {
+    summary {
+      min-height: 0;
+    }
+
+    @supports selector(::details-content) {
+      .disclosure--phone summary {
+        display: none;
+      }
+
+      .disclosure--phone::details-content {
+        display: block;
+        content-visibility: visible;
+      }
+
+      .disclosure--phone[open] .disclosure-body {
+        margin-top: 0;
+      }
+    }
+  }
+</style>

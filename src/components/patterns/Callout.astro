@@ -1,0 +1,46 @@
+---
+/** A window with a sentence or two and one button, for pointing somewhere else. */
+import Button from '../controls/Button.astro';
+import Stack from '../layout/Stack.astro';
+import Heading from '../text/Heading.astro';
+import Text from '../text/Text.astro';
+import Window from '../window/Window.astro';
+
+interface Props {
+  title: string;
+  text: string;
+  /** The words on the button. */
+  cta: string;
+  href: string;
+  /** The file name in the window's title bar. */
+  file: string;
+}
+
+const { title, text, cta, href, file } = Astro.props;
+---
+
+<Window title={file} tone="yellow">
+  <div class="callout">
+    <div class="words">
+      <Stack gap="2">
+        <Heading level={3}>{title}</Heading>
+        <Text>{text}</Text>
+      </Stack>
+    </div>
+    <Button href={href} tone="teal">{cta}</Button>
+  </div>
+</Window>
+
+<style>
+  .callout {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4) var(--space-6);
+  }
+
+  .words {
+    flex: 1 1 min(calc(var(--space-8) * 5), 100%);
+  }
+</style>

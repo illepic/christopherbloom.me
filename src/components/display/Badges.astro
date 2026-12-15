@@ -1,0 +1,16 @@
+---
+/** A row of footer badges. */
+import type { ComponentProps } from 'astro/types';
+import Cluster from '../layout/Cluster.astro';
+import Badge from './Badge.astro';
+
+interface Props {
+  items: ComponentProps<typeof Badge>[];
+}
+
+const { items } = Astro.props;
+---
+
+<Cluster as="ul" gap="2" justify="center" aria-label="Badges">
+  {items.map((badge) => <Badge {...badge} />)}
+</Cluster>

@@ -1,0 +1,48 @@
+---
+/** Steps from left to right, joined by arrows. The last step is the result, so it is filled yellow. */
+interface Props {
+  steps: string[];
+  label?: string;
+}
+
+const { steps, label = 'How it flows' } = Astro.props;
+---
+
+<ol class="flow" aria-label={label}>
+  {steps.map((step) => <li><span>{step}</span></li>)}
+</ol>
+
+<style>
+  .flow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+    font-family: var(--font-family-mono);
+    font-size: var(--font-size-label);
+    font-weight: var(--font-weight-bold);
+  }
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  span {
+    padding: var(--space-1) var(--space-3);
+    background: var(--color-accent-soft);
+    border: var(--border-thin) solid var(--color-line);
+  }
+
+  li:last-child span {
+    background: var(--color-yellow);
+    color: var(--color-on-accent);
+  }
+
+  li + li::before {
+    content: '▶';
+    font-size: 0.7em;
+    color: var(--color-accent-text);
+  }
+</style>

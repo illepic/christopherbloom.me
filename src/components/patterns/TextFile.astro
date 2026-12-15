@@ -1,0 +1,17 @@
+---
+/** A window that shows a text file, so it reads like one. */
+import Text from '../text/Text.astro';
+import Window from '../window/Window.astro';
+import type { Tone } from '../../tokens/types';
+
+interface Props {
+  /** The file name in the window's title bar. */
+  file: string;
+  text: string;
+  tone?: Tone;
+}
+
+const { file, text, tone = 'pink' } = Astro.props;
+---
+
+<Window title={file} tone={tone} menu><Text face="mono">{text}</Text></Window>

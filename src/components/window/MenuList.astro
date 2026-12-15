@@ -1,0 +1,48 @@
+---
+/** The panel of a menu. `src/scripts/windows.ts` shows it and moves the focus through it. */
+interface Props {
+  label: string;
+  /** Opens upward, for a menu at the foot of the screen. */
+  up?: boolean;
+  /** Show it from the start. Only Storybook does this. */
+  open?: boolean;
+}
+
+const { label, up = false, open = false } = Astro.props;
+---
+
+<div class:list={['menu-list', { 'menu-list--up': up }]} role="menu" aria-label={label} hidden={!open}><slot /></div>
+
+<style>
+  /* On a phone it is a panel the width of the window, and the text moves down for it. */
+  .menu-list {
+    order: 1;
+    flex: 1 0 100%;
+    padding: var(--border-width);
+    background: var(--color-chrome);
+    color: var(--color-ink);
+    border: var(--border-thin) solid var(--color-line);
+    box-shadow: var(--bevel-out);
+    font-size: var(--font-size-small);
+    line-height: var(--font-leading-snug);
+  }
+
+  .menu-list[hidden] {
+    display: none;
+  }
+
+  @media (min-width: 48rem) {
+    .menu-list {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      z-index: var(--layer-menu);
+      min-width: var(--size-menu);
+      box-shadow: var(--bevel-out), var(--drop-small);
+    }
+
+    .menu-list--up {
+      inset: auto 0 calc(100% + var(--space-4)) auto;
+    }
+  }
+</style>

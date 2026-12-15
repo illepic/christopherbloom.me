@@ -1,0 +1,65 @@
+---
+/** A numbered part of the page: a neon number, a heading, a strip of hatching, then the content. */
+import Heading from '../text/Heading.astro';
+import Stripes from '../display/Stripes.astro';
+import Stack from './Stack.astro';
+import type { Space } from '../../tokens/types';
+
+interface Props {
+  /** Two digits, such as 01. Decoration, so it is not read out. */
+  number: string;
+  title: string;
+  /** For links to this section. */
+  id: string;
+  /** Space between the things inside. */
+  gap?: Space;
+}
+
+const { number, title, id, gap = '5' } = Astro.props;
+---
+
+<section class="section" id={id} aria-labelledby={`${id}-title`}>
+  <div class="section-head">
+    <span class="section-number" aria-hidden="true">{number}</span>
+    <Heading level={2} id={`${id}-title`}>{title}</Heading>
+  </div>
+  <div class="section-rule"><Stripes /></div>
+  <Stack gap={gap}><slot /></Stack>
+</section>
+
+<style>
+  .section {
+    padding-block: var(--space-6);
+  }
+
+  .section-head {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .section-number {
+    font-family: var(--font-family-numeral);
+    font-size: var(--font-size-numeral);
+    line-height: var(--font-leading-flat);
+    color: var(--color-accent-text);
+  }
+
+  .section-rule {
+    margin-block: var(--space-3) var(--space-5);
+  }
+
+  @media (min-width: 48rem) {
+    .section {
+      padding-block: var(--space-8);
+    }
+
+    .section-head {
+      gap: var(--space-4);
+    }
+
+    .section-rule {
+      margin-bottom: var(--space-6);
+    }
+  }
+</style>

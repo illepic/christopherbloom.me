@@ -1,0 +1,167 @@
+---
+/**
+ * The site header, drawn as a desktop taskbar: a start button that leads home, one
+ * button per section, and a tray. On a phone the buttons and the tray fold into a
+ * start menu. Without JavaScript there is no menu and they stay in view.
+ */
+import Page from '../layout/Page.astro';
+import TaskButton from '../controls/TaskButton.astro';
+import StartButton from './StartButton.astro';
+import Tray from './Tray.astro';
+
+interface Props {
+  links: { label: string; href: string }[];
+  /** The words up the side of the start menu. */
+  strip?: string;
+}
+
+const { links, strip = 'bloom 2007' } = Astro.props;
+---
+
+<header class="taskbar">
+  <Page>
+    <div class="row">
+      <StartButton first="Christopher" last="Bloom" />
+      <div class="toggle">
+        <TaskButton aria-expanded="false" aria-controls="taskbar-panel" data-menu-toggle>Menu</TaskButton>
+      </div>
+      <div class="panel" id="taskbar-panel" data-strip={strip}>
+        <nav aria-label="Main">
+          {links.map((link) => <TaskButton variant="nav" href={link.href}>{link.label}</TaskButton>)}
+        </nav>
+        <div class="tray-place"><Tray /></div>
+      </div>
+    </div>
+  </Page>
+</header>
+
+<style>
+  .taskbar {
+    position: sticky;
+    top: 0;
+    z-index: var(--layer-header);
+    background: var(--color-chrome);
+    border-bottom: var(--border-width) solid var(--color-line);
+    box-shadow: inset 0 var(--border-bevel) 0 var(--color-chrome-light);
+  }
+
+  .row {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2) var(--space-3);
+    padding-block: var(--space-2);
+  }
+
+  .toggle {
+    display: none;
+  }
+
+  .panel {
+    flex-basis: 100%;
+  }
+
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1);
+  }
+
+  @media (max-width: 47.99rem) {
+    :global(.js) .toggle {
+      display: block;
+    }
+
+    :global(.js) .panel {
+      display: none;
+    }
+
+    :global(.js) .taskbar[data-open] .panel {
+      position: absolute;
+      top: calc(100% + var(--border-width));
+      right: 0;
+      display: grid;
+      grid-template-columns: var(--size-control) 1fr;
+      width: min(calc(var(--space-8) * 4), 100%);
+      max-height: calc(100dvh - var(--space-8));
+      padding: var(--border-width);
+      overflow-y: auto;
+      background: var(--color-chrome);
+      border: var(--border-width) solid var(--color-line);
+      box-shadow: var(--bevel-out), var(--drop-small);
+    }
+
+    /* The name up the side, as on every start menu of the period. */
+    :global(.js) .panel::before {
+      content: attr(data-strip);
+      grid-row: 1 / span 2;
+      padding-inline: var(--space-3);
+      background: linear-gradient(0deg, var(--color-purple), var(--color-teal));
+      color: var(--color-on-purple);
+      font-family: var(--font-family-display);
+      font-size: var(--font-size-corner);
+      line-height: var(--size-control);
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+    }
+
+    :global(.js) nav {
+      display: grid;
+      gap: 0;
+    }
+  }
+
+  /* From here up, every section has its button on the taskbar: on a row of its own first, then beside the name. */
+  @media (min-width: 48rem) {
+    .taskbar {
+      position: static;
+    }
+
+    .panel {
+      display: contents;
+    }
+
+    nav {
+      order: 3;
+      flex-basis: 100%;
+      flex-wrap: nowrap;
+    }
+  }
+
+  @media (min-width: 68rem) {
+    nav {
+      order: 0;
+      flex: 1;
+    }
+  }
+</style>
+
+<script>
+  // The start menu on a phone: the button, a link, Escape or a tap elsewhere closes it.
+  for (const taskbar of document.querySelectorAll<HTMLElement>('.taskbar')) {
+    const toggle = taskbar.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+    if (!toggle) continue;
+    const isOpen = () => 'open' in taskbar.dataset;
+    const setOpen = (open: boolean) => {
+      taskbar.toggleAttribute('data-open', open);
+      toggle.setAttribute('aria-expanded', String(open));
+    };
+    toggle.addEventListener('click', () => setOpen(!isOpen()));
+    taskbar.querySelector('nav')?.addEventListener('click', (event) => {
+      if ((event.target as Element).closest('a')) setOpen(false);
+    });
+    document.addEventListener('pointerdown', (event) => {
+      if (isOpen() && !taskbar.contains(event.target as Node)) setOpen(false);
+    });
+    taskbar.addEventListener('focusout', (event) => {
+      if (event.relatedTarget && !taskbar.contains(event.relatedTarget as Node)) setOpen(false);
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape' || !isOpen()) return;
+      setOpen(false);
+      toggle.focus();
+    });
+  }
+</script>

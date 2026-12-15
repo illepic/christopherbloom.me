@@ -1,0 +1,47 @@
+---
+/**
+ * A heading on the résumé. Level 1 is the name, 2 a section, 3 an employer or a project
+ * and 4 a block of work. Sizes are in em, so they follow the type size of the sheet.
+ */
+interface Props {
+  level: 1 | 2 | 3 | 4;
+}
+
+const { level } = Astro.props;
+const Tag = `h${level}` as 'h2';
+---
+
+<Tag class={`heading heading--${level}`}><slot /></Tag>
+
+<style>
+  .heading {
+    margin: 0;
+    font-family: var(--font-family-body);
+    font-weight: var(--font-weight-bold);
+  }
+
+  .heading--1 {
+    font-size: 2em;
+    line-height: 1.1;
+  }
+
+  /* No letter-spacing: software that reads the PDF takes spaced capitals for separate words. */
+  .heading--2 {
+    margin-bottom: 0.45em;
+    font-size: 0.86em;
+    line-height: 1.35;
+    text-transform: uppercase;
+    color: var(--color-accent-text);
+  }
+
+  .heading--3 {
+    font-size: 1.2em;
+    line-height: 1.25;
+  }
+
+  .heading--4 {
+    margin-bottom: 0.15em;
+    line-height: 1.35;
+    color: var(--color-accent-text);
+  }
+</style>

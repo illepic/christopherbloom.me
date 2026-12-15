@@ -1,0 +1,41 @@
+---
+/** A strip of diagonal hatching, or of hazard tape with a sign on it. Decoration, apart from the sign. */
+import Label from '../text/Label.astro';
+
+interface Props {
+  kind?: 'hatch' | 'hazard';
+  /** The words on the sign. Hazard tape only. */
+  sign?: string;
+}
+
+const { kind = 'hatch', sign } = Astro.props;
+---
+
+<div class={`stripes stripes--${kind}`} aria-hidden={sign ? undefined : 'true'}>
+  {sign && <p class="sign"><Label tone="ink" face="pixel">{sign}</Label></p>}
+</div>
+
+<style>
+  .stripes--hatch {
+    height: var(--size-band);
+    background: repeating-linear-gradient(135deg, var(--color-teal) 0 var(--size-stripe), transparent 0 calc(var(--size-stripe) * 2));
+  }
+
+  .stripes--hazard {
+    display: flex;
+    justify-content: center;
+    min-height: var(--size-target);
+    padding: var(--space-3);
+    --tape: calc(var(--size-stripe) * 3);
+    background: repeating-linear-gradient(-45deg, var(--color-yellow) 0 var(--tape), var(--color-on-accent) 0 calc(var(--tape) * 2));
+    border-bottom: var(--border-width) solid var(--color-line);
+  }
+
+  .sign {
+    /* The sign is yellow in both themes, so its ink is too. */
+    --color-ink: var(--color-on-accent);
+    padding: var(--space-1) var(--space-4);
+    background: var(--color-yellow);
+    border: var(--border-width) solid var(--color-on-accent);
+  }
+</style>

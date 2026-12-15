@@ -1,0 +1,79 @@
+---
+/** A button with a picture and no words. `flat` sits on the tray; `raised` sits on a title bar. */
+import type { HTMLAttributes } from 'astro/types';
+import Glyph, { type GlyphName } from '../display/Glyph.astro';
+
+interface Props extends HTMLAttributes<'button'> {
+  /** What it does, for people who cannot see the picture. */
+  label: string;
+  glyph: GlyphName;
+  /** The picture while the button is on: pressed, or its window is in another state. */
+  glyphOn?: GlyphName;
+  variant?: 'flat' | 'raised';
+}
+
+const { label, glyph, glyphOn, variant = 'flat', class: className, ...attrs } = Astro.props;
+const size = variant === 'flat' ? 'large' : 'small';
+---
+
+<button type="button" class:list={['icon-button', `icon-button--${variant}`, className]} aria-label={label} {...attrs}>
+  <span class:list={[glyphOn && 'when-off']}><Glyph name={glyph} size={size} /></span>
+  {glyphOn && <span class="when-on"><Glyph name={glyphOn} size={size} /></span>}
+</button>
+
+<style>
+  .icon-button {
+    display: grid;
+    place-items: center;
+    width: var(--size-target);
+    height: var(--size-target);
+    padding: 0;
+    background: none;
+    color: var(--color-ink);
+    border: 0;
+    cursor: pointer;
+  }
+
+  .icon-button:hover {
+    background: var(--color-surface);
+  }
+
+  .icon-button--raised {
+    background: var(--color-chrome);
+    box-shadow: var(--bevel-out);
+  }
+
+  .icon-button--raised:active {
+    box-shadow: var(--bevel-in);
+  }
+
+  /* The ink of a title bar shows up on every tone. */
+  .icon-button--raised:focus-visible {
+    z-index: 1;
+    outline-color: var(--on-fill, var(--color-accent-text));
+    outline-offset: 0;
+  }
+
+  .when-on,
+  .icon-button:is([aria-pressed='true'], [data-on]) .when-off {
+    display: none;
+  }
+
+  .icon-button:is([aria-pressed='true'], [data-on]) .when-on {
+    display: block;
+  }
+
+  @media (min-width: 48rem) {
+    .icon-button--raised {
+      width: var(--size-control-small);
+      height: var(--size-control-small);
+    }
+  }
+
+  @media (min-width: 68rem) {
+    .icon-button--flat {
+      width: var(--space-6);
+      height: var(--size-control);
+    }
+  }
+</style>

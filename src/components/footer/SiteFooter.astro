@@ -1,0 +1,45 @@
+---
+/** The foot of the page: hazard tape, because no home page was ever finished, then the web 1.0 corner and the colophon. */
+import type { ComponentProps } from 'astro/types';
+import Stripes from '../display/Stripes.astro';
+import Swatches from '../display/Swatches.astro';
+import Page from '../layout/Page.astro';
+import Stack from '../layout/Stack.astro';
+import Label from '../text/Label.astro';
+import Text from '../text/Text.astro';
+import HomePageCorner from './HomePageCorner.astro';
+
+interface Props {
+  sign: string;
+  corner: ComponentProps<typeof HomePageCorner>;
+  swatches: ComponentProps<typeof Swatches>['items'];
+}
+
+const { sign, corner, swatches } = Astro.props;
+---
+
+<footer class="footer">
+  <Stripes kind="hazard" sign={sign} />
+  <Page>
+    <Stack gap="6">
+      <HomePageCorner {...corner} />
+      <Stack gap="5">
+        <Label as="p" tone="inverse">Colophon</Label>
+        <Swatches items={swatches} />
+        <Text size="small"><slot /></Text>
+      </Stack>
+    </Stack>
+  </Page>
+</footer>
+
+<style>
+  .footer {
+    display: grid;
+    gap: var(--space-6);
+    margin-top: var(--space-6);
+    padding-bottom: var(--space-7);
+    background: var(--color-inverse);
+    color: var(--color-on-inverse);
+    border-top: var(--border-width) solid var(--color-line);
+  }
+</style>

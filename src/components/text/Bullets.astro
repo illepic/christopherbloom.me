@@ -1,0 +1,26 @@
+---
+/** A bulleted list, with sparkles for bullets. */
+interface Props {
+  items: string[];
+}
+
+const { items } = Astro.props;
+---
+
+<ul class="bullets">
+  {items.map((item) => <li>{item}</li>)}
+</ul>
+
+<style>
+  .bullets {
+    display: grid;
+    gap: var(--space-2);
+    max-width: var(--size-measure);
+    padding-left: 1.4em;
+    list-style: '✦  ' outside;
+  }
+
+  .bullets li::marker {
+    color: var(--color-accent-text);
+  }
+</style>

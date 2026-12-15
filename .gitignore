@@ -28,7 +28,10 @@ pnpm-debug.log*
 .pdf-build/
 resumes/
 src/data/variants/*
-!src/data/variants/example.ts
+
+# local runs of the Worker, and its local secrets
+.wrangler/
+.dev.vars*
 
 # design review screenshots
 .screens/

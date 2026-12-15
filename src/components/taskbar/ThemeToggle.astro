@@ -1,0 +1,14 @@
+---
+/** Switches between light and dark, and remembers the choice. */
+import IconButton from '../controls/IconButton.astro';
+---
+
+<IconButton label="Switch between light and dark" title="Light or dark" glyph="sun" data-theme-toggle />
+
+<script>
+  import { isDark, setDark } from '../../scripts/preferences';
+
+  for (const button of document.querySelectorAll('[data-theme-toggle]')) {
+    button.addEventListener('click', () => setDark(!isDark()));
+  }
+</script>

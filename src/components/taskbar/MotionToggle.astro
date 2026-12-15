@@ -1,0 +1,24 @@
+---
+/** One switch for everything that moves: the marquee, the blinking and the twinkling. */
+import IconButton from '../controls/IconButton.astro';
+---
+
+<IconButton
+  label="Pause animations"
+  title="Pause animations"
+  glyph="pause"
+  glyphOn="play"
+  aria-pressed="false"
+  data-motion-toggle
+/>
+
+<script>
+  import { isPaused, onPreferences, setPaused } from '../../scripts/preferences';
+
+  for (const button of document.querySelectorAll('[data-motion-toggle]')) {
+    const show = () => button.setAttribute('aria-pressed', String(isPaused()));
+    show();
+    onPreferences(show);
+    button.addEventListener('click', () => setPaused(!isPaused()));
+  }
+</script>

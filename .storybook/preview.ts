@@ -22,7 +22,9 @@ if (inBrowser) {
   // The site's layout writes the design tokens into the page as custom properties.
   // Storybook does not render layouts, so the preview frame gets them here.
   const tokens = document.createElement('style');
-  tokens.textContent = tokensCss;
+  // The wallpaper stays on the site: small text is easier to judge on plain paper.
+  // Docs pages cut a story off at its edge, which takes the hard shadow with it. The frame around it still scrolls.
+  tokens.textContent = `${tokensCss}body{--pattern-page:none}.docs-story .sb-story{overflow:visible !important}`;
   document.head.append(tokens);
 }
 

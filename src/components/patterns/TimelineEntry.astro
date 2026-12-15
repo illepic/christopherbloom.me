@@ -1,0 +1,65 @@
+---
+/** One employer on the timeline: the years, the name, the titles held, and details that open on request. */
+import Disclosure from '../controls/Disclosure.astro';
+import Card from '../display/Card.astro';
+import Stack from '../layout/Stack.astro';
+import Heading from '../text/Heading.astro';
+import Label from '../text/Label.astro';
+import Text from '../text/Text.astro';
+import WorkBlock from './WorkBlock.astro';
+import type { Work } from '../../data/resume';
+
+interface Props {
+  period: string;
+  org: string;
+  /** A few words on what the organization is. */
+  about?: string;
+  roles: string[];
+  /** Shown behind a "details" button. Leave it off for a one-line entry. */
+  work?: Work[];
+}
+
+const { period, org, about, roles, work = [] } = Astro.props;
+---
+
+<Card as="li">
+  <div class="entry">
+    <div class="period"><Label as="p" tone="accent">{period}</Label></div>
+    <Stack gap="3">
+      <Stack gap="1">
+        <Heading level={3}>{org}</Heading>
+        {about && <Text size="small">{about}</Text>}
+        <Text tone="muted">{roles.join(' · ')}</Text>
+      </Stack>
+      {
+        work.length > 0 && (
+          <Disclosure label="details" description={`Details of my work at ${org}`}>
+            <Stack gap="5">
+              {work.map((block) => (
+                <WorkBlock work={block} />
+              ))}
+            </Stack>
+          </Disclosure>
+        )
+      }
+    </Stack>
+  </div>
+</Card>
+
+<style>
+  .entry {
+    display: grid;
+    gap: var(--space-1);
+  }
+
+  @media (min-width: 40rem) {
+    .entry {
+      grid-template-columns: var(--size-label-column) minmax(0, 1fr);
+      gap: var(--space-4);
+    }
+
+    .period {
+      padding-top: var(--space-1);
+    }
+  }
+</style>

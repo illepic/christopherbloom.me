@@ -41,6 +41,8 @@ const shots: {
   },
   { name: 'home-phone', path: '/', scheme: 'light', width: 390, height: 844, parts: ['#projects'] },
   { name: 'resume-light', path: '/resume/', scheme: 'light', width: 1280, height: 900 },
+  { name: 'resume-dark', path: '/resume/', scheme: 'dark', width: 1280, height: 900 },
+  { name: 'resume-phone', path: '/resume/', scheme: 'light', width: 390, height: 844 },
 ];
 
 try {
@@ -53,6 +55,8 @@ try {
     const page = await context.newPage();
     await page.goto(`http://localhost:${server.port}${shot.path}`, { waitUntil: 'networkidle' });
     await page.evaluate(() => document.fonts.ready);
+    // The résumé lays itself out after the fonts arrive.
+    if (shot.path.startsWith('/resume')) await page.waitForSelector('.resume-doc[data-layout]');
     await page.screenshot({ path: join(out, `${shot.name}.png`), fullPage: true });
     await page.screenshot({ path: join(out, `${shot.name}-top.png`) });
     for (const [index, selector] of (shot.parts ?? []).entries()) {

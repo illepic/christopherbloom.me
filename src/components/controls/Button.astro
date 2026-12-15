@@ -1,0 +1,65 @@
+---
+/** A beveled push button. With an `href` it is a link; without one it is a real button, for a form. */
+import type { HTMLAttributes } from 'astro/types';
+import type { Tone } from '../../tokens/types';
+
+type Props = {
+  /** Yellow unless set. Teal marks the main action in a group. */
+  tone?: Extract<Tone, 'yellow' | 'teal'>;
+} & ((HTMLAttributes<'a'> & { href: string }) | (HTMLAttributes<'button'> & { href?: undefined }));
+
+const { tone = 'yellow', ...attrs } = Astro.props;
+---
+
+{
+  attrs.href === undefined ? (
+    <button class="button" data-tone={tone} {...(attrs as HTMLAttributes<'button'>)}>
+      <slot />
+    </button>
+  ) : (
+    <a class="button" data-tone={tone} {...(attrs as HTMLAttributes<'a'>)}>
+      <slot />
+    </a>
+  )
+}
+
+<style>
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    padding: var(--space-3) var(--space-5);
+    background: var(--fill);
+    color: var(--on-fill);
+    border: var(--border-width) solid var(--color-line);
+    border-radius: 0;
+    box-shadow: var(--bevel-fill-out), var(--drop-small);
+    font-family: var(--font-family-label);
+    font-size: var(--font-size-small);
+    line-height: var(--font-leading-body);
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .button:hover {
+    --fill: var(--color-pink);
+    color: var(--color-on-accent);
+  }
+
+  /* Pressed: the bevel turns inside out and the button drops onto its shadow. */
+  .button:active {
+    transform: translate(var(--border-shadow-small), var(--border-shadow-small));
+    box-shadow: var(--bevel-fill-in);
+  }
+
+  /* Pressed in and grey, for as long as it waits for an answer. */
+  .button[aria-disabled='true'] {
+    background: var(--color-chrome);
+    color: var(--color-ink);
+    transform: none;
+    box-shadow: var(--bevel-in);
+    cursor: progress;
+  }
+</style>

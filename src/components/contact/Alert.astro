@@ -1,0 +1,33 @@
+---
+/** An error message, in the manner of a dialog box. It takes no space while it is empty, and is read out when it is filled. */
+import type { HTMLAttributes } from 'astro/types';
+
+interface Props extends HTMLAttributes<'p'> {
+  message?: string;
+}
+
+const { message, ...attrs } = Astro.props;
+---
+
+<p class="alert" role="alert" {...attrs}>{message}</p>
+
+<style>
+  .alert {
+    max-width: var(--size-measure);
+    padding: var(--space-3) var(--space-4);
+    background: var(--color-yellow);
+    color: var(--color-on-accent);
+    border: var(--border-width) solid var(--color-line);
+    font-weight: var(--font-weight-bold);
+  }
+
+  .alert:not(:empty)::before {
+    content: '⚠\FE0E  ' / '';
+  }
+
+  .alert:empty {
+    position: absolute;
+    padding: 0;
+    border: 0;
+  }
+</style>

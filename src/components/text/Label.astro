@@ -1,0 +1,46 @@
+---
+/** Small capitals for names, dates and units. The pixel face belongs to the desktop itself: it is hard to read at length. */
+import type { HTMLAttributes } from 'astro/types';
+
+interface Props extends HTMLAttributes<'span'> {
+  as?: 'span' | 'p' | 'dt' | 'time';
+  tone?: 'muted' | 'accent' | 'ink' | 'inverse';
+  face?: 'mono' | 'pixel';
+}
+
+const { as: Tag = 'span', tone = 'muted', face = 'mono', ...attrs } = Astro.props;
+---
+
+<Tag class={`label label--${tone} label--${face}`} {...attrs}><slot /></Tag>
+
+<style>
+  .label {
+    font-family: var(--font-family-mono);
+    font-size: var(--font-size-label);
+    font-weight: var(--font-weight-bold);
+    letter-spacing: var(--font-tracking-label);
+    text-transform: uppercase;
+  }
+
+  .label--pixel {
+    font-family: var(--font-family-label);
+    font-weight: var(--font-weight-regular);
+    letter-spacing: var(--font-tracking-pixel);
+  }
+
+  .label--muted {
+    color: var(--color-muted);
+  }
+
+  .label--accent {
+    color: var(--color-accent-text);
+  }
+
+  .label--ink {
+    color: var(--color-ink);
+  }
+
+  .label--inverse {
+    color: var(--color-inverse-accent);
+  }
+</style>

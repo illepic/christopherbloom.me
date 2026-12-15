@@ -1,0 +1,35 @@
+---
+/**
+ * Things one above the other, with the same space between them. Components on this
+ * site have no outer margins: the space around them always comes from a Stack, a
+ * Cluster or a Grid.
+ */
+import type { HTMLAttributes } from 'astro/types';
+import { space, type Space } from '../../tokens/types';
+
+interface Props extends HTMLAttributes<'div'> {
+  as?: 'div' | 'ul' | 'ol' | 'dl';
+  /** Space between the items. */
+  gap?: Space;
+  /** Space between them on a desktop. The same unless set. */
+  gapWide?: Space;
+}
+
+const { as: Tag = 'div', gap = '4', gapWide = gap, ...attrs } = Astro.props;
+---
+
+<Tag class="stack" style={`--gap:${space(gap)};--gap-wide:${space(gapWide)}`} {...attrs}><slot /></Tag>
+
+<style>
+  .stack {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--gap);
+  }
+
+  @media (min-width: 48rem) {
+    .stack {
+      gap: var(--gap-wide);
+    }
+  }
+</style>

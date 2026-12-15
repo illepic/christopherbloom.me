@@ -1,0 +1,28 @@
+---
+/** Where I've worked, newest first: the main jobs with their details, then earlier ones on a line each. */
+import Stack from '../layout/Stack.astro';
+import TimelineEntry from './TimelineEntry.astro';
+import type { Resume } from '../../data/resume';
+
+interface Props {
+  jobs: Resume['experience'];
+  earlier?: Resume['earlier'];
+}
+
+const { jobs, earlier = [] } = Astro.props;
+---
+
+<Stack as="ol" gap="4">
+  {
+    jobs.map((job) => (
+      <TimelineEntry
+        period={job.period}
+        org={job.org}
+        about={job.about}
+        roles={job.roles.map((role) => role.title)}
+        work={job.work}
+      />
+    ))
+  }
+  {earlier.map((job) => <TimelineEntry period={job.period} org={job.org} roles={[job.title]} />)}
+</Stack>

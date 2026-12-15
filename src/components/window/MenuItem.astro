@@ -1,0 +1,88 @@
+---
+/** One line of a menu. It is a link when it has an `href`, and can carry a tick or a dot. */
+import type { HTMLAttributes } from 'astro/types';
+
+type Props = {
+  /** What `src/scripts/windows.ts` does when it is chosen. */
+  action?: 'print' | 'close' | 'copy' | 'select-all' | 'day' | 'night' | 'pause' | 'about';
+  /** `choice` is one of several, with a dot. `switch` is on or off, with a tick. */
+  kind?: 'command' | 'choice' | 'switch';
+} & ((HTMLAttributes<'a'> & { href: string }) | (HTMLAttributes<'button'> & { href?: undefined }));
+
+const { action, kind = 'command', ...attrs } = Astro.props;
+const shared = {
+  class: 'menu-item',
+  role: ({ command: 'menuitem', choice: 'menuitemradio', switch: 'menuitemcheckbox' } as const)[kind],
+  'aria-checked': kind === 'command' ? undefined : ('false' as const),
+  'data-do': action,
+  tabindex: -1,
+};
+---
+
+{
+  attrs.href === undefined ? (
+    <button type="button" {...shared} {...(attrs as HTMLAttributes<'button'>)}>
+      <slot />
+    </button>
+  ) : (
+    <a {...shared} {...(attrs as HTMLAttributes<'a'>)}>
+      <slot />
+    </a>
+  )
+}
+
+<style>
+  .menu-item {
+    /* Room on the left for a tick. */
+    --tick: var(--space-5);
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-height: var(--size-target);
+    padding: var(--space-1) var(--space-5) var(--space-1) calc(var(--tick) + var(--space-2));
+    background: none;
+    color: inherit;
+    border: 0;
+    font: inherit;
+    text-align: left;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+
+  .menu-item:is(:hover, :focus) {
+    background: var(--color-purple);
+    color: var(--color-on-purple);
+  }
+
+  /* The dotted rectangle that marked the focus in those days. */
+  .menu-item:focus-visible {
+    outline: var(--border-thin) dotted currentColor;
+    outline-offset: calc(var(--border-shadow-small) * -1);
+  }
+
+  .menu-item[aria-checked]::before {
+    content: '';
+    flex: none;
+    width: var(--tick);
+    margin-left: calc(var(--tick) * -1);
+  }
+
+  /* The second line keeps the mark out of what a screen reader says. Older browsers skip it. */
+  .menu-item[aria-checked='true']::before {
+    content: '✓';
+    content: '✓' / '';
+    font-weight: var(--font-weight-bold);
+  }
+
+  .menu-item[role='menuitemradio'][aria-checked='true']::before {
+    content: '●';
+    content: '●' / '';
+  }
+
+  @media (min-width: 48rem) {
+    .menu-item {
+      min-height: var(--space-6);
+    }
+  }
+</style>

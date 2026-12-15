@@ -39,7 +39,9 @@ try {
   const page = await browser.newPage();
   for (const job of jobs) {
     await page.goto(`http://localhost:${server.port}${job.url}`, { waitUntil: 'networkidle' });
-    await page.evaluate(() => document.fonts.ready);
+    // The page lays itself out on sheets and sizes its type to fill them; wait for that.
+    await page.waitForSelector('.resume-doc[data-layout="paged"]');
+    const fit = await page.evaluate(() => ({ ...document.querySelector<HTMLElement>('.resume-doc')!.dataset }));
     const pdf = await page.pdf({
       path: job.out,
       preferCSSPageSize: true,
@@ -48,7 +50,11 @@ try {
       outline: true,
     });
     const pages = pdf.toString('latin1').match(/\/Type\s*\/Page[^s]/g)?.length ?? 0;
-    console.log(`${job.out.replace(root + sep, '')}  ${pages} page${pages === 1 ? '' : 's'}`);
+    const wanted = Number(fit.pages);
+    console.log(
+      `${job.out.replace(root + sep, '')}  ${pages} page${pages === 1 ? '' : 's'}, ${fit.size}pt type, last page ${fit.fill}% full` +
+        (pages === wanted ? '' : `  (wanted ${wanted}: ${pages > wanted ? 'cut content' : 'there is room for more'})`),
+    );
   }
 } finally {
   await browser.close();

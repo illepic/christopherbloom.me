@@ -1,0 +1,64 @@
+# The public résumé: which pieces of library.yaml it shows, in order.
+# Other versions start from this one, so a section they leave out follows the list here.
+
+headline: Engineering Leader and Architect
+tagline: Front-end platforms, design systems, agent-first engineering
+
+links:
+  - site
+  - linkedin
+  - github
+
+summary:
+  - engineering-leader
+  - agent-first
+  - love-teaching
+
+strengths:
+  - engineering-leadership
+  - software-architecture
+  - agent-workflows
+  - design-systems
+  - full-stack-typescript
+  - web-languages
+  - sales-engineering
+  - teaching
+
+facts:
+  - phase2-engineers
+  - internship-hires
+  - talks
+  - colleague-reviews
+  - type-errors
+  - build-time
+
+blocks:
+  - knapsack-leadership
+  - knapsack-architecture
+  - knapsack-agents
+  - knapsack-design-systems
+  - phase2-leadership
+  - phase2-sites
+  - superstar-sites
+
+earlier:
+  - orchestra
+  - art-institute
+  - omega
+
+projects:
+  - lifebloom
+  - mush
+
+community:
+  - talks
+  - webinars-and-podcast
+  - mentoring
+  - trail-building
+
+education:
+  - mba
+  - ba
+
+nonprofit:
+  - evergreen

@@ -1,0 +1,43 @@
+---
+/** A page that could not be shown: an error window with one way on. */
+import Button from '../controls/Button.astro';
+import Cluster from '../layout/Cluster.astro';
+import Stack from '../layout/Stack.astro';
+import Text from '../text/Text.astro';
+import Window from '../window/Window.astro';
+
+interface Props {
+  /** The number, set in neon. */
+  code: string;
+  text: string;
+  action: { label: string; href: string };
+}
+
+const { code, text, action } = Astro.props;
+---
+
+<div class="error">
+  <Window title="error.exe" tone="pink">
+    <Stack gap="4">
+      <h1>{code}</h1>
+      <Text>{text}</Text>
+      <Cluster><Button href={action.href} tone="teal">{action.label}</Button></Cluster>
+    </Stack>
+  </Window>
+</div>
+
+<style>
+  .error {
+    max-width: calc(var(--space-8) * 8);
+    margin-inline: auto;
+    padding-block: var(--space-8);
+  }
+
+  h1 {
+    font-family: var(--font-family-numeral);
+    font-size: var(--font-size-numeral);
+    font-weight: var(--font-weight-regular);
+    line-height: var(--font-leading-flat);
+    color: var(--color-accent-text);
+  }
+</style>

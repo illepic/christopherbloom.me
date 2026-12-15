@@ -1,0 +1,101 @@
+---
+/**
+ * The "About" box behind Help in a window's menu, as every 1990s program had one.
+ * It closes with Escape, or with either of its buttons, which need no script.
+ */
+import IconButton from '../controls/IconButton.astro';
+import TaskButton from '../controls/TaskButton.astro';
+import Logo from '../display/Logo.astro';
+import Stack from '../layout/Stack.astro';
+import Heading from '../text/Heading.astro';
+import Text from '../text/Text.astro';
+import TitleBar from './TitleBar.astro';
+import { storybook } from '../../data/site';
+import { tokenCount } from '../../tokens/css';
+
+interface Props {
+  /** Show it in place from the start. Only Storybook does this; the site opens it over the page. */
+  open?: boolean;
+}
+
+const { open = false } = Astro.props;
+const typefaces = ['Dela Gothic One', 'Knewave', 'Monoton', 'Silkscreen', 'Space Grotesk', 'Space Mono'];
+const year = new Date().getFullYear();
+---
+
+<dialog class="about-box" data-tone="purple" aria-label="About this site" open={open}>
+  <form method="dialog">
+    <TitleBar title="About this site">
+      <IconButton slot="controls" type="submit" variant="raised" glyph="close" label="Close About this site" />
+    </TitleBar>
+    <div class="body">
+      <Logo size="large" />
+      <Stack gap="3">
+        <Heading level={2} size="h3">christopherbloom.me</Heading>
+        <Text size="small">© {year} Christopher Bloom</Text>
+        <Text size="small">
+          Built with Astro and TypeScript, from {tokenCount} design tokens kept in one file. Everything you see is a
+          component, and you can see each one in <a href={storybook.href}>Storybook</a>.
+        </Text>
+        <Text size="small">Set in six typefaces: {typefaces.slice(0, -1).join(', ')} and {typefaces.at(-1)}.</Text>
+        <div class="screen" data-screen hidden></div>
+      </Stack>
+    </div>
+    <div class="actions"><TaskButton type="submit" autofocus={!open}>OK</TaskButton></div>
+  </form>
+</dialog>
+
+<style>
+  .about-box {
+    width: min(var(--size-dialog), calc(100vw - 2 * var(--space-4)));
+    max-height: calc(100dvh - 2 * var(--space-4));
+    padding: var(--border-width);
+    overflow: auto;
+    background: var(--color-chrome);
+    color: var(--color-ink);
+    border: var(--border-width) solid var(--color-line);
+    box-shadow: var(--bevel-out), var(--drop);
+  }
+
+  /* Every other pixel dimmed, as a desktop did behind a question. */
+  .about-box::backdrop {
+    background: repeating-conic-gradient(black 0 25%, transparent 0 50%) 0 0 / var(--space-1) var(--space-1);
+    opacity: 0.6;
+  }
+
+  .body {
+    display: grid;
+    gap: var(--space-4);
+    padding: var(--space-5) var(--space-4);
+  }
+
+  .screen {
+    padding-top: var(--space-3);
+    border-top: var(--border-hair) solid var(--color-chrome-dark);
+    font-size: var(--font-size-small);
+  }
+
+  .actions {
+    display: flex;
+    justify-content: flex-end;
+    padding: 0 var(--space-4) var(--space-4);
+  }
+
+  @media (min-width: 48rem) {
+    .body {
+      grid-template-columns: auto 1fr;
+      gap: var(--space-5);
+      padding: var(--space-5);
+    }
+
+    .actions {
+      padding: 0 var(--space-5) var(--space-5);
+    }
+  }
+
+  @media print {
+    .about-box {
+      display: none;
+    }
+  }
+</style>

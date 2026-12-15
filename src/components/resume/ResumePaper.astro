@@ -1,0 +1,130 @@
+---
+/**
+ * White paper in both themes, with the colours and the type of the résumé. Everything on the résumé goes on it.
+ * `src/scripts/paginate.ts` cuts it into Letter sheets, so the class names here are ones it knows.
+ */
+interface Props {
+  /** How many sheets to fill. */
+  pages?: number;
+  /** Draw the edge of the paper, where no window is around it. */
+  framed?: boolean;
+}
+
+const { pages = 2, framed = false } = Astro.props;
+---
+
+<article class:list={['resume-doc paper', { framed }]} data-pages={pages}>
+  <div class="resume"><slot /></div>
+</article>
+
+<style>
+  .resume-doc {
+    /* How much of the sheet the second column takes. */
+    --resume-side: 31%;
+    container-type: inline-size;
+  }
+
+  /*
+   * One layout for screen and paper. Sizes inside are in em, so the type size set on
+   * the sheet scales everything with it. The text is real text in reading order, so
+   * software that reads PDFs can parse it.
+   */
+  .resume {
+    /* Gaps between blocks are multiplied by this to fill the sheet. */
+    --stretch: var(--resume-stretch, 1);
+    font-size: var(--font-size-small);
+    line-height: var(--font-leading-lede);
+    color: var(--color-ink);
+  }
+
+  .framed {
+    padding: var(--space-5);
+    background: var(--color-surface);
+    outline: var(--border-thin) solid var(--color-line);
+  }
+</style>
+
+<style is:global>
+  /* The sheets. `src/scripts/paginate.ts` makes these elements, so the rules cannot belong to this file's markup. */
+  .resume-doc[data-layout='paged'] {
+    display: grid;
+    gap: var(--space-5);
+    width: var(--sheet-width);
+  }
+
+  .sheet-page {
+    width: var(--sheet-width);
+    height: var(--sheet-height);
+    padding: var(--sheet-margin);
+    overflow: hidden;
+    background: var(--color-surface);
+    outline: var(--border-thin) solid var(--color-line);
+    box-shadow: var(--border-shadow) var(--border-shadow) 0 var(--color-shadow);
+    container-type: inline-size;
+  }
+
+  .sheet-page > .resume {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    font-size: var(--resume-size, 9.2pt); /* raw: the paginator sets the real size */
+    line-height: calc(1.36 + (var(--stretch) - 1) * 0.12);
+  }
+
+  .sheet-page > .resume > * {
+    flex: none;
+  }
+
+  .sheet-page > .resume > :first-child {
+    margin-top: 0;
+  }
+
+  /* A sheet that is all but full spreads its sections to reach the bottom margin. */
+  .sheet-page[data-flush] > .resume {
+    justify-content: space-between;
+  }
+
+  /* The label of a section or a job that started on the sheet before. */
+  .resume [data-label][data-continued]::before {
+    content: attr(data-label) ', continued';
+    display: block;
+    margin-bottom: 0.45em;
+    font-size: 0.86em;
+    font-weight: var(--font-weight-bold);
+    line-height: 1.35;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+
+  /* The sheets carry their own margins, so the printed page has none. */
+  @page {
+    size: Letter;
+    margin: 0;
+  }
+
+  @media print {
+    .resume-doc[data-layout='paged'] {
+      display: block;
+    }
+
+    .sheet-page {
+      outline: 0;
+      box-shadow: none;
+      break-after: page;
+    }
+
+    .sheet-page:last-child {
+      break-after: auto;
+    }
+
+    /* Printed without the script: one run of text with the margin around it. */
+    .resume-doc:not([data-layout='paged']) {
+      padding: var(--sheet-margin);
+    }
+
+    .resume-doc:not([data-layout='paged']) .resume {
+      font-size: 9.2pt; /* raw: the middle of the paginator's range */
+      line-height: var(--font-leading-snug);
+    }
+  }
+</style>

@@ -1,0 +1,54 @@
+---
+/** One name on the menu row and the list that opens under it. The first letter is underlined, as it was for the Alt key. */
+import MenuList from './MenuList.astro';
+
+interface Props {
+  name: string;
+  /** The window it belongs to, so it can be told from the same menu in another window. */
+  of: string;
+}
+
+const { name, of } = Astro.props;
+---
+
+<div class="menu">
+  <button type="button" class="menu-button" aria-haspopup="menu" aria-expanded="false" aria-label={`${name}, ${of}`}><u>{name[0]}</u>{name.slice(1)}</button>
+  <MenuList label={name}><slot /></MenuList>
+</div>
+
+<style>
+  .menu {
+    display: contents;
+  }
+
+  .menu-button {
+    min-height: var(--size-target);
+    padding: 0 var(--space-4);
+    background: none;
+    color: var(--color-ink);
+    border: 0;
+    font: inherit;
+    cursor: pointer;
+  }
+
+  .menu-button:is(:hover, [aria-expanded='true']) {
+    background: var(--color-purple);
+    color: var(--color-on-purple);
+  }
+
+  .menu-button:focus-visible {
+    outline-offset: calc(var(--border-width) * -1);
+  }
+
+  @media (min-width: 48rem) {
+    .menu {
+      display: block;
+      position: relative;
+    }
+
+    .menu-button {
+      min-height: var(--space-6);
+      padding-inline: var(--space-2);
+    }
+  }
+</style>

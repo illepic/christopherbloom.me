@@ -1,0 +1,40 @@
+---
+/** A card with a pictogram, a heading and a sentence or two. */
+import Card from '../display/Card.astro';
+import Pictogram, { type PictogramName } from '../display/Pictogram.astro';
+import Stack from '../layout/Stack.astro';
+import Heading from '../text/Heading.astro';
+import Text from '../text/Text.astro';
+
+interface Props {
+  icon: PictogramName;
+  title: string;
+  text: string;
+}
+
+const { icon, title, text } = Astro.props;
+---
+
+<Card as="li" shadow>
+  <div class="icon-card">
+    <Pictogram name={icon} />
+    <Stack gap="2">
+      <Heading level={3}>{title}</Heading>
+      <Text tone="muted">{text}</Text>
+    </Stack>
+  </div>
+</Card>
+
+<style>
+  .icon-card {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: var(--space-3);
+  }
+
+  @media (min-width: 48rem) {
+    .icon-card {
+      gap: var(--space-4);
+    }
+  }
+</style>

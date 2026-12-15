@@ -1,0 +1,138 @@
+---
+/**
+ * The résumé in a window, as in a document viewer, with a button to download it. Once the
+ * sheets are laid out the window hugs them and shows a pasteboard behind. On paper the
+ * frame goes away and only the sheets are left.
+ */
+import type { Resume } from '../../data/resume';
+import Button from '../controls/Button.astro';
+import Cluster from '../layout/Cluster.astro';
+import ScreenOnly from '../layout/ScreenOnly.astro';
+import Window from '../window/Window.astro';
+import ResumeDoc from './ResumeDoc.astro';
+
+interface Props {
+  resume: Resume;
+  /** Path of the matching PDF. */
+  pdf: string;
+  /** What the PDF is called once downloaded. The name in its path unless set. */
+  filename?: string;
+}
+
+const { resume, pdf, filename } = Astro.props;
+---
+
+<div class="viewer">
+  <ScreenOnly>
+    <div class="actions">
+      <Cluster justify="end"><Button href={pdf} tone="teal" download={filename ?? true}>Download PDF</Button></Cluster>
+    </div>
+  </ScreenOnly>
+  <Window title="resume.pdf" tone="teal" menu pdf={pdf} filename={filename} printBare>
+    <ResumeDoc resume={resume} />
+  </Window>
+</div>
+
+<script is:inline>
+  // Hold the résumé back until it is laid out, so the sheets do not flash in. If the script below never runs, show it anyway.
+  document.documentElement.classList.add('paging');
+  setTimeout(() => document.documentElement.classList.remove('paging'), 3000);
+</script>
+
+<script>
+  import tokens from '../../tokens/tokens.json';
+  import { flow, paginate } from '../../scripts/paginate';
+
+  const host = document.querySelector<HTMLElement>('.resume-doc');
+  const source = host?.querySelector<HTMLElement>('.resume');
+
+  if (host && source) {
+    const template = source.cloneNode(true) as HTMLElement;
+    // Screens narrower than a sheet get one flowing column instead.
+    const roomForSheets = window.matchMedia(`(min-width: ${tokens.breakpoint.aside.$value})`);
+    let missed = false;
+    const layOut = () => {
+      // Nothing can be measured while the window is put away. It is laid out when it comes back.
+      missed = host.getClientRects().length === 0;
+      if (missed) return;
+      if (roomForSheets.matches) paginate(host, template);
+      else flow(host, template);
+      document.documentElement.classList.remove('paging');
+    };
+
+    host.closest('site-window')?.addEventListener('window-open', () => {
+      if (missed) layOut();
+    });
+
+    // Sizes are measured, so the fonts have to be in first.
+    document.fonts.ready.then(() => {
+      layOut();
+      // File, then Print, in a window on the home page leads here. The mark goes first, so a reload does not print again.
+      if (location.hash === '#print') {
+        history.replaceState(null, '', location.pathname);
+        window.print();
+      }
+    });
+
+    // Paper is narrower than the breakpoint, so the width is not asked while printing: print always gets sheets.
+    let printing = false;
+    const onPaper = window.matchMedia('print');
+    roomForSheets.addEventListener('change', () => {
+      if (!printing && !onPaper.matches) layOut();
+    });
+    window.addEventListener('beforeprint', () => {
+      printing = true;
+      if (host.dataset.layout !== 'paged') paginate(host, template);
+    });
+    window.addEventListener('afterprint', () => {
+      printing = false;
+      layOut();
+    });
+  }
+</script>
+
+<style>
+  .viewer {
+    /* White paper in both themes. */
+    --window-fill: white;
+    --window-padding: var(--space-5);
+    max-width: calc(var(--size-page) - var(--space-7) * 2);
+    margin-inline: auto;
+    padding: var(--space-6) var(--space-gutter) var(--space-8);
+  }
+
+  .actions {
+    margin-bottom: var(--space-5);
+  }
+
+  :global(.paging .resume-doc) {
+    visibility: hidden;
+  }
+
+  @media screen {
+    .viewer:has(:global([data-layout='paged'])) {
+      --window-fill: color-mix(in oklab, var(--color-chrome), var(--color-ink) 30%);
+      width: fit-content;
+      max-width: none;
+    }
+
+    /* Filling the screen, the document stays in the middle. */
+    .viewer :global([data-state='maximized'] .resume-doc) {
+      margin-inline: auto;
+    }
+  }
+
+  @media print {
+    .viewer {
+      width: auto;
+      max-width: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    :global(html),
+    :global(body) {
+      background: white;
+    }
+  }
+</style>

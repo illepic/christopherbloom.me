@@ -1,0 +1,79 @@
+---
+/**
+ * The File, Edit, View and Help row of a window, and the About box that Help opens.
+ * Everything here needs `src/scripts/windows.ts`, so the row is inert until that has run.
+ */
+import DesktopOnly from '../layout/DesktopOnly.astro';
+import AboutDialog from './AboutDialog.astro';
+import Menu from './Menu.astro';
+import MenuItem from './MenuItem.astro';
+import MenuRule from './MenuRule.astro';
+
+interface Props {
+  /** The window's title. */
+  title: string;
+  /** Path of this page's own PDF. File then prints the page itself; otherwise it leads to the résumé. */
+  pdf?: string;
+  /** What the PDF is called once downloaded. */
+  filename?: string;
+}
+
+const { title, pdf, filename } = Astro.props;
+---
+
+<div class="window-menu" inert>
+  <Menu name="File" of={title}>
+    {pdf ? <MenuItem action="print">Print…</MenuItem> : <MenuItem href="/resume/#print">Print résumé…</MenuItem>}
+    <MenuItem href={pdf ?? '/christopher-bloom-resume.pdf'} download={filename ?? true}>
+      {pdf ? 'Save as PDF' : 'Save résumé as PDF'}
+    </MenuItem>
+    <DesktopOnly>
+      <MenuRule />
+      <MenuItem action="close">Close</MenuItem>
+    </DesktopOnly>
+  </Menu>
+  <DesktopOnly>
+    <Menu name="Edit" of={title}>
+      <MenuItem action="copy">Copy</MenuItem>
+      <MenuItem action="select-all">Select all</MenuItem>
+    </Menu>
+  </DesktopOnly>
+  <Menu name="View" of={title}>
+    <MenuItem kind="choice" action="day">Day</MenuItem>
+    <MenuItem kind="choice" action="night">Night</MenuItem>
+    <MenuRule />
+    <MenuItem kind="switch" action="pause">Pause animations</MenuItem>
+  </Menu>
+  <Menu name="Help" of={title}>
+    <MenuItem action="about">About this site…</MenuItem>
+  </Menu>
+  <span class="window-status" role="status"></span>
+</div>
+<AboutDialog />
+
+<style>
+  .window-menu {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    font-size: var(--font-size-small);
+    line-height: var(--font-leading-snug);
+  }
+
+  .window-status {
+    margin-left: auto;
+    padding-inline: var(--space-2);
+  }
+
+  @media (min-width: 48rem) {
+    .window-menu {
+      padding: 0 var(--space-1);
+    }
+  }
+
+  @media print {
+    .window-menu {
+      display: none;
+    }
+  }
+</style>

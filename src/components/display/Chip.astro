@@ -1,0 +1,49 @@
+---
+/** A small raised label. A starred chip turns yellow: those are the ones to lead with. */
+interface Props {
+  as?: 'li' | 'span';
+  starred?: boolean;
+  /** The typewriter face at a smaller size, for a list of technologies beside some text. */
+  small?: boolean;
+}
+
+const { as: Tag = 'li', starred = false, small = false } = Astro.props;
+---
+
+<Tag class:list={['chip', { 'chip--starred': starred, 'chip--small': small }]} data-tone={starred ? 'yellow' : undefined}><slot /></Tag>
+
+<style>
+  .chip {
+    padding: var(--space-1) var(--space-2);
+    background: var(--color-chrome);
+    box-shadow: var(--bevel-out);
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-medium);
+    line-height: var(--font-leading-snug);
+  }
+
+  .chip--small {
+    font-family: var(--font-family-mono);
+    font-size: var(--font-size-label);
+    font-weight: var(--font-weight-regular);
+    line-height: var(--font-leading-body);
+  }
+
+  .chip--starred {
+    --edge: var(--border-bevel);
+    background: var(--fill);
+    color: var(--on-fill);
+    box-shadow: var(--bevel-fill-out);
+    font-weight: var(--font-weight-bold);
+  }
+
+  .chip--starred::before {
+    content: '★ ';
+  }
+
+  @media (min-width: 40rem) {
+    .chip {
+      padding-inline: var(--space-3);
+    }
+  }
+</style>

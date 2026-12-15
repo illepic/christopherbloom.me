@@ -1,0 +1,42 @@
+---
+/** The place for Cloudflare's Turnstile widget. It is as tall as the widget, so nothing moves when that arrives. */
+import Text from '../text/Text.astro';
+---
+
+<div class="check">
+  <div class="check-note">
+    <Text size="small" tone="muted">Cloudflare checks that you are not a robot. The check starts when you begin to write.</Text>
+  </div>
+  <div data-turnstile></div>
+</div>
+
+<style>
+  .check {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: center;
+    min-height: 65px; /* raw: the height of Cloudflare's widget */
+    line-height: 0;
+  }
+
+  .check-note {
+    line-height: var(--font-leading-body);
+  }
+
+  :global([data-checking]) .check-note {
+    display: none;
+  }
+
+  /* Under 300px of room the widget is the compact one, which is taller. */
+  @media (max-width: 23.99rem) {
+    .check {
+      min-height: 140px; /* raw: the height of Cloudflare's compact widget */
+    }
+  }
+
+  @media (min-width: 40rem) {
+    .check {
+      max-width: calc(var(--space-8) * 5);
+    }
+  }
+</style>

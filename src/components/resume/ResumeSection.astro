@@ -1,0 +1,20 @@
+---
+/** A section of the résumé. When it runs over two sheets, the second part says "continued" after its label. */
+interface Props {
+  label: string;
+}
+
+const { label } = Astro.props;
+---
+
+<section class="resume-section" data-label={label}><slot /></section>
+
+<style>
+  .resume-section {
+    margin-top: calc(0.9em * var(--stretch));
+  }
+
+  .resume-section[data-continued] {
+    margin-top: 0;
+  }
+</style>

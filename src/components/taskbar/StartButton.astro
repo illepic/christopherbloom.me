@@ -1,0 +1,40 @@
+---
+/** The start button: my name as a logo. It leads to the top of the home page. */
+import Logo from '../display/Logo.astro';
+import TaskButton from '../controls/TaskButton.astro';
+
+interface Props {
+  /** Set in the display face. */
+  first: string;
+  /** Set in the brush script. */
+  last: string;
+  href?: string;
+}
+
+const { first, last, href = '/' } = Astro.props;
+---
+
+<TaskButton variant="start" href={href} aria-label={`${first} ${last}, home`}>
+  <span class="mark"><Logo /></span>
+  <span>{first} <em>{last}</em></span>
+</TaskButton>
+
+<style>
+  /* The narrowest phones have room for the name only. */
+  .mark {
+    display: none;
+  }
+
+  em {
+    font-family: var(--font-family-script);
+    font-size: 1.3em;
+    font-style: normal;
+    color: var(--color-accent-text);
+  }
+
+  @media (min-width: 24rem) {
+    .mark {
+      display: block;
+    }
+  }
+</style>

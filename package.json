@@ -8,11 +8,15 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
-    "build:storybook": "storybook build --output-dir storybook-static && rm -f storybook-static/christopher-bloom-resume.pdf",
+    "dev:variants": "RESUME_VARIANTS=1 astro dev",
+    "build": "astro build && bun src/data/library/check.ts dist",
+    "build:storybook": "storybook build --output-dir storybook-static && rm -f storybook-static/christopher-bloom-resume.pdf && bun src/data/library/check.ts storybook-static",
     "storybook": "storybook dev --port 6006",
     "preview": "astro preview",
-    "check": "astro check",
+    "check": "astro check --minimumSeverity warning && bun run check:components",
+    "check:components": "bun scripts/check-components.ts",
+    "test": "bun test worker",
+    "check:private": "bun src/data/library/check.ts",
     "pdf": "bun run pdf:build && bun run pdf:print",
     "pdf:build": "RESUME_VARIANTS=1 astro build --outDir .pdf-build",
     "pdf:print": "bun scripts/pdf.ts",
@@ -27,13 +31,16 @@
     "@fontsource/monoton": "^5.3.1",
     "@fontsource/silkscreen": "^5.3.1",
     "@fontsource/space-mono": "^5.3.1",
-    "astro": "^7.5.0"
+    "astro": "^7.5.0",
+    "yaml": "^2.9.1"
   },
   "devDependencies": {
+    "@astrojs/check": "^0.9.12",
     "@storybook-astro/framework": "^2.0.0",
     "@storybook/addon-a11y": "^11.0.5",
     "@storybook/addon-docs": "^11.0.5",
     "@storybook/builder-vite": "^11.0.5",
+    "@types/bun": "^1.4.5",
     "playwright-core": "^1.66.0",
     "storybook": "^11.0.5",
     "typescript": "^6"

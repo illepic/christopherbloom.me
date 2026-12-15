@@ -1,0 +1,31 @@
+---
+/** The first thing the Tab key reaches: a way past the taskbar. Out of sight until it has the focus. */
+interface Props {
+  /** The id of the main content, with its #. */
+  href: string;
+}
+
+const { href } = Astro.props;
+---
+
+<a class="skip" href={href}><slot>Skip to content</slot></a>
+
+<style>
+  .skip {
+    position: absolute;
+    left: var(--space-4);
+    top: calc(var(--space-9) * -1);
+    z-index: var(--layer-skip);
+    padding: var(--space-2) var(--space-4);
+    background: var(--color-yellow);
+    color: var(--color-on-accent);
+    border: var(--border-width) solid var(--color-line);
+    font-family: var(--font-family-mono);
+    font-size: var(--font-size-label);
+    font-weight: var(--font-weight-bold);
+  }
+
+  .skip:focus {
+    top: var(--space-4);
+  }
+</style>

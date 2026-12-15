@@ -1,0 +1,170 @@
+---
+/**
+ * A panel dressed as a 1990s desktop window: a title bar with minimize, maximize
+ * and close buttons, an optional menu row, then the content. `src/scripts/windows.ts`
+ * makes the buttons and menus work. Until it runs they are inert, so without
+ * JavaScript they are ornament and the content is simply there.
+ */
+import IconButton from '../controls/IconButton.astro';
+import DesktopOnly from '../layout/DesktopOnly.astro';
+import Shelf from './Shelf.astro';
+import TitleBar from './TitleBar.astro';
+import WindowMenu from './WindowMenu.astro';
+import type { Tone } from '../../tokens/types';
+
+interface Props {
+  title: string;
+  /** Colour of the title bar. */
+  tone?: Tone;
+  /** Show a File / Edit / View / Help row under the title bar. */
+  menu?: boolean;
+  /** Path of this page's own PDF, for a window that holds a printable document. File then prints and saves that. */
+  pdf?: string;
+  /** What that PDF is called once downloaded. The name in its path unless set. */
+  filename?: string;
+  /** Drop the frame when printed, leaving only the content. */
+  printBare?: boolean;
+  /** In a Grid, fill the whole row. */
+  fullRow?: boolean;
+  /** Narrower edges on a phone. */
+  snug?: boolean;
+}
+
+const { title, tone = 'purple', menu = false, pdf, filename, printBare = false, fullRow = false, snug = false } = Astro.props;
+---
+
+<site-window
+  class:list={['window', { 'window--print-bare': printBare, 'window--full-row': fullRow, 'window--snug': snug }]}
+  data-title={title}
+  data-tone={tone}
+>
+  <TitleBar title={title} icon waits>
+    <Fragment slot="controls">
+      <IconButton variant="raised" glyph="minimize" glyphOn="unroll" label={`Minimize ${title}`} data-do="minimize" />
+      <DesktopOnly>
+        <IconButton variant="raised" glyph="maximize" glyphOn="restore" label={`Maximize ${title}`} data-do="maximize" />
+        <IconButton variant="raised" glyph="close" label={`Close ${title}`} data-do="close" />
+      </DesktopOnly>
+    </Fragment>
+  </TitleBar>
+  {menu && <WindowMenu title={title} pdf={pdf} filename={filename} />}
+  <div class="window-body"><slot /></div>
+</site-window>
+<Shelf />
+
+<style>
+  .window {
+    display: block;
+    min-width: 0;
+    padding: var(--border-width);
+    background: var(--color-chrome);
+    border: var(--border-width) solid var(--color-line);
+    box-shadow: var(--bevel-out), var(--drop);
+  }
+
+  /* What surrounds a window can change the edges and the colour of its body with the two variables here. */
+  .window-body {
+    margin-top: var(--border-width);
+    padding: var(--window-padding, var(--space-4));
+    background: var(--window-fill, var(--color-surface));
+    box-shadow: var(--bevel-in);
+  }
+
+  .window > :global(.window-menu) ~ .window-body {
+    margin-top: 0;
+  }
+
+  .window--snug {
+    --window-padding: var(--space-4) var(--space-3);
+  }
+
+  @media (min-width: 48rem) {
+    .window-body {
+      padding: var(--window-padding, var(--space-5));
+    }
+
+    .window--snug {
+      --window-padding: var(--space-5);
+    }
+
+    .window--full-row {
+      grid-column: 1 / -1;
+    }
+  }
+
+  /*
+   * States. The script sets `data-state`. Every rule for a state is for the screen only,
+   * so paper always gets the whole window.
+   */
+
+  /* Put away, on a phone: rolled up to the title bar, in place. */
+  @media screen {
+    .window:is([data-state='minimized'], [data-state='closed']) > :global(:not(.window-bar)) {
+      display: none;
+    }
+
+    .window:is([data-state='minimized'], [data-state='closed']) > :global(.window-bar) {
+      cursor: pointer;
+    }
+  }
+
+  @media screen and (min-width: 48rem) {
+    /* Put away, with room for a shelf: gone from the page. */
+    .window:is([data-state='minimized'], [data-state='closed']) {
+      display: none;
+    }
+
+    /* Over the whole page, above the shelf if there is one. The body scrolls by itself. */
+    .window[data-state='maximized'] {
+      position: fixed;
+      inset: 0 0 var(--shelf-height, 0);
+      z-index: var(--layer-maximized);
+      display: flex;
+      flex-direction: column;
+      width: auto;
+      max-width: none;
+      margin: 0;
+      box-shadow: var(--bevel-out);
+    }
+
+    .window[data-state='maximized'] > :global(*) {
+      flex: none;
+    }
+
+    .window[data-state='maximized'] > .window-body {
+      flex: 1;
+      min-height: 0;
+      overflow: auto;
+      overscroll-behavior: contain;
+    }
+
+    .window[data-state='maximized'] > .window-body:focus-visible {
+      outline-offset: calc(var(--border-width) * -1);
+    }
+
+    :global(:root:has(.window[data-state='maximized'])) {
+      overflow: hidden;
+    }
+  }
+
+  /* Paper gets the words. */
+  @media print {
+    .window :global(.window-controls),
+    .window--print-bare > :global(.window-bar) {
+      display: none;
+    }
+
+    .window--print-bare,
+    .window--print-bare > .window-body {
+      margin: 0;
+      padding: 0;
+      background: none;
+      border: 0;
+      box-shadow: none;
+    }
+  }
+</style>
+
+<script>
+  import '../../scripts/windows';
+</script>

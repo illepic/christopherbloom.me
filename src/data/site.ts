@@ -1,35 +1,45 @@
 /** Content for the home page that is not part of the résumé itself. */
+import type { ComponentProps } from 'astro/types';
+import type Badge from '../components/display/Badge.astro';
+import type IconCard from '../components/patterns/IconCard.astro';
 
 export const hero = {
   eyebrow: 'Portland, Oregon · Forward-deployed Engineer at Knapsack',
   // The words inside [brackets] are set in the brush script.
   title: 'I build design systems and the tools that [put them to work.]',
-  lede: "I've been building for the web since 2007, mostly where design hands off to engineering. I wrote a big chunk of Knapsack's design-system platform, and now I'm the engineer its enterprise customers work with directly.",
-  stats: [
-    { value: '~20', unit: 'years', label: 'building for the web' },
-    { value: '145', unit: 'pull requests', label: "in Knapsack's token engine" },
-    { value: '21', unit: 'talks', label: 'at conferences and meetups' },
-    { value: '10+', unit: 'years', label: 'mentoring new developers' },
-  ],
+  lede: "I've been building for the web since 2007. At Phase2 I directed a group of more than 20 engineers. At Knapsack I built most of the design-token engine that Fortune 500 teams run in production, and led single sign-on for our enterprise customers. I work agent-first: I write the spec, run many coding agents in parallel, and have a separate agent review their work before it merges.",
 };
 
 export const now = {
-  label: 'Now',
-  text: "At Knapsack I split my time between product engineering, technical sales and customer work. In a given week I ship product code, run technical evaluations with enterprise design-system teams, and work in customers' own repositories to get their components, tokens and AI tooling into production. Most of what I build now, I build with AI coding agents.",
+  text: "At Knapsack I'm the technical lead on enterprise sales, I lead customer experience and services, and I ship product code. In a given week I build demos on a prospect's own components, work in customers' repositories to get their components, tokens and AI tools into production, and merge features into our own platform. I build nearly all of it with AI coding agents.",
 };
+
+/** The sections that have a button on the taskbar. Away from the home page, `home` is the path that leads back to it. */
+export const taskbarLinks = (home = '') => [
+  ...['tech', 'work', 'projects', 'career', 'speaking', 'about'].map((label) => ({ label, href: `${home}#${label}` })),
+  { label: 'résumé', href: '/resume/' },
+];
 
 /** Words that scroll past in the band under the hero. */
 export const ticker = [
-  'Welcome to my home page',
-  'Design systems',
-  'Design tokens',
-  'Figma Variables',
-  'TypeScript',
-  'React',
   'Full-stack TypeScript',
-  'Front-end architecture',
-  'Agentic development',
+  'Agent-first engineering',
+  'Design systems',
+  'React',
+  'Claude Code',
+  'Design tokens',
+  'TanStack Start',
+  'Parallel agents',
+  'Figma Variables',
+  'Effect',
+  'T3 Code',
+  'Multi-brand theming',
+  'Elysia + Bun',
+  'Agent code review',
   'Web components',
+  'PostgreSQL + Drizzle',
+  'MCP',
+  'Software architecture',
 ];
 
 /**
@@ -47,12 +57,32 @@ export const tech: { group: string; items: string[] }[] = [
       'Tailwind CSS',
       'XState',
       'Next.js',
+      'Web components',
+      'Vue',
+      'Angular',
       'shadcn/ui',
       'Astro',
       'Vite',
-      'Web Components',
+      'webpack',
       'React Native',
       'Expo',
+    ],
+  },
+  {
+    group: 'Back end',
+    items: ['Effect', 'Elysia', 'Bun', 'Drizzle', 'PostgreSQL', 'Node.js', 'GraphQL', 'Apollo', 'Hasura', 'Zod'],
+  },
+  {
+    group: 'AI agents',
+    items: [
+      'Claude Code',
+      'T3 Code',
+      'Cursor',
+      'Model Context Protocol (MCP)',
+      'Anthropic API',
+      'Agent skills and subagents',
+      'Vercel eve',
+      'Jev',
     ],
   },
   {
@@ -60,8 +90,10 @@ export const tech: { group: string; items: string[] }[] = [
     items: [
       'Design tokens',
       'Figma Variables',
+      'Storybook',
       'Figma Plugin API',
       'Figma REST API',
+      'Figma MCP',
       'Code Connect',
       'Tokens Studio',
       'Style Dictionary',
@@ -69,32 +101,32 @@ export const tech: { group: string; items: string[] }[] = [
       'Multi-brand theming',
     ],
   },
-  {
-    group: 'AI',
-    items: [
-      'Claude Code',
-      'Cursor',
-      'Model Context Protocol (MCP)',
-      'Anthropic API',
-      'Agent skills and subagents',
-      'Vercel eve',
-      'T3 Code',
-    ],
-  },
-  {
-    group: 'Back end',
-    items: ['Effect', 'Elysia', 'Bun', 'Drizzle', 'PostgreSQL', 'Node.js', 'GraphQL', 'Apollo Server', 'Hasura', 'Zod'],
-  },
-  { group: 'Identity', items: ['Auth0', 'SAML', 'OIDC', 'Single sign-on', 'Better Auth'] },
+  { group: 'Identity', items: ['Better Auth', 'Auth0', 'SAML', 'OIDC', 'Single sign-on'] },
   {
     group: 'Testing',
-    items: ['Vitest', 'Playwright', 'React Testing Library', 'Accessibility testing (axe)', 'Strict TypeScript', 'Biome'],
+    items: ['Playwright', 'Vitest', 'React Testing Library', 'Accessibility testing (axe)', 'Strict TypeScript', 'Biome'],
   },
   {
     group: 'Delivery',
-    items: ['GitHub Actions', 'Docker', 'Cloudflare', 'Netlify', 'Render', 'OpenTelemetry', 'Sentry', 'PostHog'],
+    items: [
+      'Stacked pull requests',
+      'GitHub Actions',
+      'Vercel',
+      'Cloudflare',
+      'Docker',
+      'GitLab',
+      'Bitbucket',
+      'Netlify',
+      'Render',
+      'OpenTelemetry',
+      'Sentry',
+      'PostHog',
+    ],
   },
-  { group: 'Before 2021', items: ['Drupal', 'PHP', 'Twig', 'Pattern Lab', 'Atomic Design'] },
+  {
+    group: 'Before 2021',
+    items: ['Atomic Design', 'Pattern Lab', 'Redux', 'RxJS', 'StencilJS', 'Elm', 'jQuery', 'Drupal', 'PHP', 'Twig'],
+  },
 ];
 
 export const coreTech = [
@@ -116,35 +148,36 @@ export const coreTech = [
   'Playwright',
 ];
 
-export const disciplines: {
-  icon: 'full-stack' | 'tokens' | 'architecture' | 'design-to-code' | 'agents';
-  title: string;
-  text: string;
-}[] = [
+export const disciplines: ComponentProps<typeof IconCard>[] = [
   {
     icon: 'full-stack',
     title: 'Full-stack TypeScript',
-    text: 'I work in TypeScript on both sides: React and Next.js in the browser, and Node.js, GraphQL and PostgreSQL on the server. Strict types throughout.',
+    text: 'I work in strict TypeScript on both sides: React, TanStack Start and Next.js in the browser, and Effect, Elysia, Bun, Drizzle and PostgreSQL on the server.',
+  },
+  {
+    icon: 'agents',
+    title: 'Agent-first engineering',
+    text: 'I write the spec, run many Claude Code agents in parallel, and have a separate agent review their work before it merges. The results are accurate and production-quality because I wrote this kind of code by hand for two decades.',
+  },
+  {
+    icon: 'leadership',
+    title: 'Engineering leadership',
+    text: "I directed a group of more than 20 engineers at Phase2 and created the company's first internship program. At Knapsack I've reviewed more than 1,000 of my colleagues' pull requests, and interviewed, onboarded and mentored new engineers.",
   },
   {
     icon: 'tokens',
-    title: 'Design systems and tokens',
-    text: 'I build token engines, multi-brand and light and dark theming, and component libraries, and I write the docs that go with them.',
+    title: 'Design systems engineering',
+    text: "I built most of Knapsack's design-token engine. I work on component libraries and multi-brand theming in React, web components, Vue and Angular.",
   },
   {
     icon: 'architecture',
-    title: 'Front-end architecture',
-    text: 'Mostly React, with XState for anything stateful. I care about component structure, performance and accessibility.',
+    title: 'Software architecture',
+    text: "I was the front-end architect on maccosmetics.com and weightwatchers.com. At Knapsack I designed read-only deploys, so one workspace can serve several fixed versions of a site, even behind a customer's firewall.",
   },
   {
     icon: 'design-to-code',
     title: 'Design to code',
-    text: 'I use Figma Variables, the plugin API and the REST API to get what designers define into code without anyone retyping it.',
-  },
-  {
-    icon: 'agents',
-    title: 'Agentic development',
-    text: 'I write the spec, run several coding agents at once, and have a second agent review the work. Strict types, tests and lint rules catch the rest.',
+    text: "I use Figma Variables, the plugin API and the REST API to get what designers define into code without anyone retyping it. I built Knapsack's Figma Variables importer.",
   },
 ];
 
@@ -161,13 +194,38 @@ export type CaseStudy = {
   context: string;
   rows: { label: string; text: string }[];
   /** A left-to-right flow, drawn as chips. */
-  flow: string[];
+  flow?: string[];
   tags: string[];
   /** Marks the most recent piece of work with a "New!" sticker. */
   fresh?: boolean;
 };
 
 export const cases: CaseStudy[] = [
+  {
+    title: 'How I build with AI coding agents',
+    context: 'Knapsack and my own products · 2026',
+    rows: [
+      {
+        label: 'Constraint',
+        text: 'AI coding agents write a lot of code fast, and some of it is wrong. Someone has to catch that before it merges.',
+      },
+      {
+        label: 'My role',
+        text: "I write the spec, review the agent's plan, and decide what gets merged.",
+      },
+      {
+        label: 'Approach',
+        text: "I start from a written spec and plan, run many agents in parallel, and have a second agent review the first one's work. Strict types, tests and lint rules catch what review misses.",
+      },
+      {
+        label: 'Outcome',
+        text: "At Knapsack, I took the whole application UI from 2,263 type errors to zero under strict TypeScript, in 18 stacked pull requests. I introduced that workflow to the team. On a product of my own, 264 pull requests merged and 387 test files were written in 40 days.",
+      },
+    ],
+    flow: ['spec', 'plan', 'parallel agents', 'agent review', 'merge'],
+    tags: ['Claude Code', 'T3 Code', 'Cursor', 'MCP', 'Strict TypeScript', 'Stacked pull requests'],
+    fresh: true,
+  },
   {
     title: "Knapsack's design-token engine",
     context: 'Knapsack · 2021 to 2026',
@@ -178,11 +236,11 @@ export const cases: CaseStudy[] = [
       },
       {
         label: 'My role',
-        text: 'I built most of the token engine over five years, in about 145 pull requests.',
+        text: 'I built most of the token engine over five years: output formats, validation, the Tokens Studio parser, and collections and modes.',
       },
       {
         label: 'Approach',
-        text: 'It uses the same collections and modes as Figma Variables. It validates tokens, reads Tokens Studio files, and writes CSS, SCSS and Less.',
+        text: 'Its collections and modes mirror Figma Variables, so designers and engineers work with the same structure. It checks every token, then writes CSS, SCSS and Less.',
       },
       {
         label: 'Outcome',
@@ -193,25 +251,49 @@ export const cases: CaseStudy[] = [
     tags: ['TypeScript', 'Design tokens', 'Tokens Studio', 'GraphQL'],
   },
   {
-    title: 'The Figma Variables importer',
-    context: 'Knapsack · 2024',
+    title: 'Leading front-end engineering at Phase2',
+    context: 'Phase2 Technology · 2014 to 2021',
+    rows: [
+      {
+        label: 'My role',
+        text: 'I joined as a senior developer, became front-end lead, and finished as Director of Engineering for front end. I directed a group of more than 20 engineers and stayed hands-on.',
+      },
+      {
+        label: 'Approach',
+        text: 'I established the Atomic Design approach we used across the company to connect design with development. I was the top contributor to Particle, our open-source design-system starter, which has more than 300 stars on GitHub.',
+      },
+      {
+        label: 'Growing people',
+        text: "I created the company's first internship program. It led to ten hires in two rounds.",
+      },
+      {
+        label: 'On stage',
+        text: 'I represented the company at DrupalCon and Decoupled Days.',
+      },
+    ],
+    flow: ['Senior Developer', 'Frontend Lead', 'Director of Engineering'],
+    tags: ['Engineering leadership', 'Atomic Design', 'Particle', 'React', 'Vue', 'Web components'],
+  },
+  {
+    title: 'Single sign-on for enterprise customers',
+    context: 'Knapsack · 2021 to present',
     rows: [
       {
         label: 'Constraint',
-        text: "A designer's export can contain broken references, and nobody notices until it is already in code.",
+        text: "Enterprise customers need their people to sign in through the company's own identity provider. Knapsack's first login system had no support for SAML.",
       },
-      { label: 'My role', text: 'I built the importer and owned it, in about 20 pull requests.' },
+      {
+        label: 'My role',
+        text: "I led the move of every Knapsack user to Auth0, then led single sign-on with every enterprise customer's identity team.",
+      },
       {
         label: 'Approach',
-        text: 'It checks the variables before importing them (first in the browser, later in a Next.js server action) and lists any missing references in the Figma plugin, where the designer can fix them.',
+        text: 'I compared SAML and OIDC, built a working prototype, and wrote the migration plan before we moved anyone. People type their email first, and the login page sends them to the right identity provider.',
       },
-      {
-        label: 'Outcome',
-        text: 'It shipped in 2024 and I demoed it in a public Knapsack webinar. Designers now see the problems before they export.',
-      },
+      { label: 'Outcome', text: 'Every enterprise customer signs in with single sign-on.' },
     ],
-    flow: ['Figma plugin', 'validate', 'report in Figma', 'import'],
-    tags: ['Figma Plugin API', 'Figma Variables', 'Next.js', 'TypeScript'],
+    flow: ['email', "customer's identity provider", 'Auth0', 'workspace'],
+    tags: ['Auth0', 'SAML', 'OIDC', 'TypeScript', 'XState', 'PostgreSQL'],
   },
   {
     title: "A customer's build, from 240 seconds to 5",
@@ -235,29 +317,49 @@ export const cases: CaseStudy[] = [
     tags: ['Build performance', 'GitHub Enterprise', 'Embedded delivery'],
   },
   {
-    title: 'How I build with AI coding agents',
-    context: 'Knapsack and my own products · 2026',
+    title: 'The Figma Variables importer',
+    context: 'Knapsack · 2024',
     rows: [
       {
         label: 'Constraint',
-        text: 'AI coding agents write a lot of code fast, and some of it is wrong. Someone has to catch that before it merges.',
+        text: "A designer's export can contain broken references, and nobody notices until it is already in code.",
       },
-      {
-        label: 'My role',
-        text: "I write the spec, review the agent's plan, and decide what gets merged.",
-      },
+      { label: 'My role', text: 'I built the importer and owned it.' },
       {
         label: 'Approach',
-        text: "I start from a written spec and plan, run several agents in parallel, and have a second agent review the first one's work. Strict types, tests and lint rules catch what review misses.",
+        text: 'It checks the variables before importing them (first in the browser, later in a Next.js server action) and lists any missing references in the Figma plugin, where the designer can fix them.',
       },
       {
         label: 'Outcome',
-        text: "At Knapsack, the application UI went from 2,263 type errors to zero under strict TypeScript. On a product of my own, 264 pull requests merged and 387 test files were written in 40 days.",
+        text: 'It shipped in 2024 and I demoed it in a public Knapsack webinar. Designers now see the problems before they export.',
       },
     ],
-    flow: ['spec', 'plan', 'parallel agents', 'agent review', 'merge'],
-    tags: ['Claude Code', 'Cursor', 'MCP', 'Strict TypeScript'],
-    fresh: true,
+    flow: ['Figma plugin', 'validate', 'report in Figma', 'import'],
+    tags: ['Figma Plugin API', 'Figma Variables', 'Next.js', 'TypeScript'],
+  },
+  {
+    title: 'Front-end architecture for commerce and consumer sites',
+    context: 'Phase2 Technology · 2014 to 2021',
+    rows: [
+      {
+        label: 'Pinterest',
+        text: 'help.pinterest.com: as lead developer, I built the React and Flow front end for a machine-learning search over the Drupal help center, and integrated the search engine. The site was a 2019 Webby Awards nominee for Best Home Page and an honoree for Best Navigation/Structure.',
+      },
+      {
+        label: 'M·A·C',
+        text: 'maccosmetics.com: as front-end architect, I wrote a custom JavaScript framework out of necessity. The entire front-end application was built on it.',
+      },
+      {
+        label: 'Estée Lauder',
+        text: 'esteelauder.com: I led the front-end team in a mobile-first, responsive rebuild.',
+      },
+      { label: 'Jo Malone', text: 'jomalone.com: I built the Fragrance Combiner, an interactive product tool.' },
+      {
+        label: 'Weight Watchers',
+        text: "weightwatchers.com: as front-end architect, I led the client's CMS team and brought prototyping into their delivery process.",
+      },
+    ],
+    tags: ['JavaScript', 'React', 'Flow', 'Drupal', 'Sass', 'Responsive design', 'Angular', 'Node.js', 'Pattern Lab'],
   },
 ];
 
@@ -360,13 +462,14 @@ export const sideProjects: SideProject[] = [
 ];
 
 export const about = [
-  "I started building websites in 2007 and I've stayed between design and engineering ever since. I've been a designer-developer, an agency engineering director, a college instructor and a principal engineer. Lately I'm the engineer customers work with directly.",
-  "I've always taught alongside the day job. I taught web development at the Art Institute of Portland, co-organized two code-mentoring meetups in Portland, and have mentored new developers one-on-one for more than ten years.",
-  "I'm always happy to nerd out about design systems, design tokens and how AI is changing the way we build software.",
+  "I started building websites in 2007 and I've stayed between design and engineering ever since. I've been a designer-developer, an agency engineering director, a college instructor and a principal engineer. Today I lead customer experience and services at Knapsack, and I still ship code.",
+  'I love this work and I love teaching it. I taught web development at the Art Institute of Portland, co-organized two code-mentoring meetups in Portland, and have mentored new developers one-on-one for more than ten years.',
+  "I have an MBA and a bachelor's degree in business and economics from Washington State University. I'm also a council member of the Evergreen Mountain Bike Alliance, and I build trails as a volunteer in southwest Washington.",
+  "I'm always happy to nerd out about TypeScript, design systems and how AI is changing the way we build software.",
 ];
 
 /** Footer badges, in the proportions of the 88 by 31 pixel buttons of the early web. */
-export const badges: { top: string; bottom: string; tone: 'purple' | 'teal' | 'pink' | 'yellow' }[] = [
+export const badges: ComponentProps<typeof Badge>[] = [
   { top: 'Built with', bottom: 'Astro', tone: 'purple' },
   { top: 'Design tokens', bottom: 'inside', tone: 'teal' },
   { top: 'TypeScript', bottom: 'strict mode', tone: 'yellow' },

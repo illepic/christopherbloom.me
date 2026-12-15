@@ -1,0 +1,22 @@
+---
+/** A block of related work, as on the résumé: a subheading, what I did and the technologies. */
+import Chips from '../display/Chips.astro';
+import Stack from '../layout/Stack.astro';
+import Bullets from '../text/Bullets.astro';
+import Heading from '../text/Heading.astro';
+import type { Work } from '../../data/resume';
+
+interface Props {
+  work: Work;
+}
+
+const { work } = Astro.props;
+---
+
+<Stack gap="4">
+  <Stack gap="2">
+    {work.label && <Heading level={4}>{work.label}</Heading>}
+    <Bullets items={work.bullets} />
+  </Stack>
+  <Chips items={work.tech} label="Technologies" small />
+</Stack>

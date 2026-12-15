@@ -1,0 +1,140 @@
+---
+/**
+ * The bar at the foot of the screen that holds windows that are put away. `src/scripts/windows.ts`
+ * builds it when the first one goes, from the parts in the template here, so it is made of the same
+ * components as everything else. Every Window brings this along; a page gets it once.
+ */
+import TaskButton from '../controls/TaskButton.astro';
+import Glyph from '../display/Glyph.astro';
+import MenuItem from './MenuItem.astro';
+import MenuList from './MenuList.astro';
+import MenuRule from './MenuRule.astro';
+
+interface Props {
+  /** Names to show in place, for Storybook. The site never sets this. */
+  preview?: string[];
+}
+
+const { preview } = Astro.props;
+
+const store = globalThis as { shelvesDrawn?: WeakSet<Request> };
+const drawn = (store.shelvesDrawn ??= new WeakSet());
+const isFirst = !drawn.has(Astro.request);
+if (!preview) drawn.add(Astro.request);
+---
+
+{
+  preview && (
+    <div class="shelf shelf--preview" role="region" aria-label="Windows put away">
+      <div class="shelf-row">
+        {preview.map((name) => (
+          <TaskButton variant="shelf" aria-label={`Bring back ${name}`}>
+            <Glyph name="file" />
+            <span>{name}</span>
+          </TaskButton>
+        ))}
+      </div>
+    </div>
+  )
+}
+{
+  !preview && isFirst && (
+    <template data-window-kit>
+      <div class="shelf" data-part="shelf" role="region" aria-label="Windows put away">
+        <div class="shelf-row" />
+      </div>
+      <TaskButton variant="shelf" data-part="button">
+        <Glyph name="file" />
+        <span data-name />
+      </TaskButton>
+      <div class="shelf-bin menu" data-part="bin">
+        <TaskButton variant="shelf" class="menu-button" aria-haspopup="menu" aria-expanded="false">
+          <Glyph name="bin" />
+          <span data-name />
+        </TaskButton>
+        <MenuList label="Closed windows" up />
+      </div>
+      <MenuItem data-part="item" />
+      <MenuRule />
+      <div class="ghost" data-part="ghost" aria-hidden="true" />
+    </template>
+  )
+}
+
+<style>
+  .shelf {
+    display: none;
+  }
+
+  .shelf-row {
+    display: flex;
+    flex: 1;
+    gap: var(--space-2);
+    min-width: 0;
+    /* Space for the focus outline, which scrolling would cut off. */
+    padding: calc(var(--border-width) * 2);
+    overflow-x: auto;
+  }
+
+  .shelf-bin {
+    position: relative;
+    flex: none;
+  }
+
+  /* A title bar that flies to the shelf, and a picture that folds away like a tube screen. */
+  .ghost {
+    position: fixed;
+    z-index: var(--layer-flying);
+    overflow: hidden;
+    padding: var(--space-1) var(--space-2);
+    background: var(--color-surface);
+    border: var(--border-width) solid var(--color-line);
+    font-family: var(--font-family-label);
+    font-size: var(--font-size-label);
+    white-space: nowrap;
+    pointer-events: none;
+  }
+
+  .ghost[data-tone] {
+    background: linear-gradient(90deg, var(--fill), var(--fill-end));
+    color: var(--on-fill);
+    border-width: var(--border-thin);
+  }
+
+  /* There is no shelf on a phone. */
+  @media screen and (min-width: 48rem) {
+    .shelf {
+      position: fixed;
+      inset: auto 0 0;
+      z-index: var(--layer-shelf);
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      height: var(--size-shelf);
+      padding-inline: var(--space-3);
+      background: var(--color-chrome);
+      border-top: var(--border-width) solid var(--color-line);
+      box-shadow: inset 0 var(--border-bevel) 0 var(--color-chrome-light);
+    }
+
+    .shelf--preview {
+      position: static;
+    }
+
+    /* The last lines of the page can still be scrolled clear of the shelf. */
+    :global(:root:has(body > .shelf)) {
+      --shelf-height: var(--size-shelf);
+      scroll-padding-bottom: var(--size-shelf);
+    }
+
+    :global(body:has(> .shelf)) {
+      padding-bottom: var(--size-shelf);
+    }
+  }
+
+  @media print {
+    .ghost {
+      display: none;
+    }
+  }
+</style>

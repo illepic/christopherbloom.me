@@ -8,15 +8,17 @@ One set of content and one set of design tokens produce three things: the home p
 
 | What | Where |
 | --- | --- |
-| Design tokens (colour, type, space) in Design Tokens Community Group format | `src/tokens/tokens.json` |
+| Design tokens (colour, type, space, size, motion, breakpoints) in Design Tokens Community Group format | `src/tokens/tokens.json` |
 | Tokens turned into CSS custom properties, with light, dark and print values | `src/tokens/css.ts` |
-| Résumé content | `src/data/resume.ts` |
+| Résumé content, written once and picked from by every version | `src/data/library/` |
 | Home page content (hero, disciplines, case studies, about) | `src/data/site.ts` |
-| Components, each with its stories beside it | `src/components/` |
+| Components, each with its stories beside it | `src/components/`, one folder per kind |
+| The rules for components, as a script | `scripts/check-components.ts` |
 | Token pages and the welcome page shown in Storybook | `src/stories/` |
 | Storybook configuration | `.storybook/` |
-| Résumé layout, shared by screen and PDF | `src/components/ResumeDoc.astro` |
-| Versions for a specific audience, one file each (not in git) | `src/data/variants/` |
+| The contact form's server code | `worker/` |
+| Résumé layout, shared by screen and PDF | `src/components/resume/` |
+| Versions for a specific audience (not in git) | `src/data/variants/` |
 
 ## Setting up
 
@@ -43,12 +45,24 @@ bun run storybook    # local Storybook at http://localhost:6006
 bun run build        # the deployed site, in dist/
 bun run build:storybook   # the deployed Storybook, in storybook-static/
 bun run pdf          # build and print every résumé PDF
+bun run check        # types, and the rules for components
+bun run test         # tests for the contact form's server code
 bun run screens      # build, then save screenshots to .screens/ for design review
 ```
 
 ## Components and Storybook
 
-Anything that repeats on a page is an Astro component in `src/components/`, with a `.stories.ts` file next to it. Storybook renders the `.astro` files themselves, through [`@storybook-astro/framework`](https://storybook-astro.org).
+Everything on the site is an Astro component in `src/components/`, with a `.stories.ts` file next to it. `bun run check` holds them to these rules:
+
+- Pages only put components together. They have no plain elements, classes or styles.
+- Props are typed. One that chooses a space, a size or a tone takes its options from the tokens (`src/tokens/types.ts`).
+- Styles sit in the component's own file and take every colour, length and time from the tokens. Sizes relative to the text or the screen (`em`, `%`, `fr`) are fine. A value that cannot be a token has a comment that starts with `raw:` and says why.
+- Media queries only use the widths in the `breakpoint` tokens.
+- Every component has a story, or is listed in the story of the component it is part of.
+
+A component has no outer margin. Space between components comes from `Stack`, `Cluster` and `Grid`.
+
+Storybook renders the `.astro` files themselves, through [`@storybook-astro/framework`](https://storybook-astro.org).
 
 - A story passes props as `args`. Slot content goes in `args.slots`.
 - `.storybook/preview.ts` loads the same fonts, stylesheet and tokens as the site's layout, and adds a light and dark switch to the toolbar.
@@ -58,7 +72,7 @@ Anything that repeats on a page is an Astro component in `src/components/`, with
 `bun run pdf` writes:
 
 - `public/christopher-bloom-resume.pdf`: the general résumé. It is committed and published with the site.
-- `resumes/christopher-bloom-<slug>.pdf`: one per file in `src/data/variants/`. These are ignored by git.
+- `resumes/christopher-bloom-<slug>.pdf`: one per version in `src/data/variants/`. These are ignored by git.
 
 It prints with the Chromium from `bun run browser`. If that is missing it tries an installed Chrome, then Edge; set `PDF_BROWSER=chrome` or `PDF_BROWSER=msedge` to choose one.
 
@@ -66,19 +80,21 @@ It prints with the Chromium from `bun run browser`. If that is missing it tries 
 
 Different readers need a different emphasis: a customer's vendor-vetting team, a conference committee, a speaker bio.
 
-1. Copy `src/data/variants/example.ts` to `src/data/variants/<slug>.ts`.
-2. Change the headline, summary, bullets or section order. Put private contact details there, not in `resume.ts`.
-3. Run `bun run pdf`.
+1. Copy `src/data/library/example.yaml` to `src/data/variants/<slug>.yaml` and follow `src/data/library/README.md`.
+2. Run `bun run pdf`.
+3. To see it in the browser, run `bun run dev:variants` and open `/resume/<slug>/`. Its download button gives the PDF from step 2.
 
-These pages are built only when `RESUME_VARIANTS=1` is set, which only the PDF build does. The deployed site never contains them.
+These pages are built only when `RESUME_VARIANTS=1` is set, which only those two commands do. The deployed site never contains them, and `bun run build` checks that nothing private is in what it built.
 
 ## Why the PDF is plain underneath
 
-Screen readers and other software read the text of a PDF in the order it was written. The résumé is a single column of real text with real headings and list markers, and it avoids positioned elements, which a browser writes to the PDF out of order.
+Screen readers and other software read the text of a PDF in the order it was written. The résumé is real text with real headings and list markers. The boxes beside each job are ordinary grid cells that follow the work they belong to, so they read in the right order. It avoids positioned elements, which a browser writes to the PDF out of order, and letter-spaced capitals, which some software reads as separate words.
+
+`src/scripts/paginate.ts` lays the résumé out on Letter sheets, for the screen and the PDF alike, and picks the largest type that fills them. `bun run pdf` reports the size it chose.
 
 ## Deploying
 
-The site and the Storybook are both static. Each runs on its own Cloudflare Worker as static assets, built from this one repository. In the Cloudflare dashboard, connect the repository to two Workers:
+The site and the Storybook are both static, apart from one address that answers the contact form (`worker/README.md` covers that and its setup). Each runs on its own Cloudflare Worker as static assets, built from this one repository. In the Cloudflare dashboard, connect the repository to two Workers:
 
 | | Site | Storybook |
 | --- | --- | --- |

@@ -1,0 +1,45 @@
+---
+/** Technologies as small tags, most important first. `src/scripts/paginate.ts` hides the ones that do not fit on a sheet. */
+interface Props {
+  items: string[];
+  /** Read out before the list, where no visible label sits above it. */
+  label?: string;
+  /** Spread the rows to fill the box. */
+  fill?: boolean;
+}
+
+const { items, label, fill = false } = Astro.props;
+---
+
+<ul class:list={['resume-tech', { 'resume-tech--fill': fill }]} aria-label={label}>
+  {items.map((item) => <li>{item}</li>)}
+</ul>
+
+<style>
+  .resume-tech {
+    display: flex;
+    flex-wrap: wrap;
+    align-content: space-between;
+    gap: 0.3em;
+  }
+
+  .resume-tech--fill {
+    flex: 1;
+  }
+
+  /* Tags widen to fill their row, so the right edge of the box is even. */
+  li {
+    flex: 1 1 auto;
+    padding: 0.1em 0.45em;
+    text-align: center;
+    font-size: 0.86em;
+    line-height: 1.4;
+    white-space: nowrap;
+    border: var(--border-hair) solid var(--color-rule);
+    border-radius: 0.25em;
+  }
+
+  li[hidden] {
+    display: none;
+  }
+</style>

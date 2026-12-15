@@ -1,0 +1,57 @@
+---
+/** The top of the home page: who this is, in one headline, and two ways on. The words come first on a phone. */
+import Cluster from '../layout/Cluster.astro';
+import Stack from '../layout/Stack.astro';
+import Heading from '../text/Heading.astro';
+import Label from '../text/Label.astro';
+import WordArt from '../text/WordArt.astro';
+import HeroArt from './HeroArt.astro';
+
+interface Props {
+  /** The line above the headline. */
+  eyebrow: string;
+  /** Words inside [brackets] are set as word art. */
+  title: string;
+  lede: string;
+}
+
+const { eyebrow, title, lede } = Astro.props;
+const parts = title.split(/\[(.+?)\]/);
+---
+
+<header class="hero">
+  <Stack gap="5">
+    <Stack gap="3" gapWide="4">
+      <Label as="p" tone="accent">{eyebrow}</Label>
+      <Heading level={1}>{parts.map((part, index) => (index % 2 === 1 ? <WordArt text={part} /> : part))}</Heading>
+    </Stack>
+    <p class="lede">{lede}</p>
+    <!-- Buttons -->
+    <Cluster><slot /></Cluster>
+  </Stack>
+  <HeroArt />
+</header>
+
+<style>
+  .hero {
+    display: grid;
+    gap: var(--space-5);
+    padding-block: var(--space-5) var(--space-4);
+  }
+
+  .lede {
+    max-width: 44ch;
+    font-size: var(--font-size-lede);
+    line-height: var(--font-leading-lede);
+    text-wrap: pretty;
+  }
+
+  @media (min-width: 48rem) {
+    .hero {
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      align-items: center;
+      gap: var(--space-6);
+      padding-block: var(--space-7) var(--space-6);
+    }
+  }
+</style>

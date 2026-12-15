@@ -1,0 +1,17 @@
+---
+/** Left out on a phone, for things that need a wide screen or a mouse. It adds no box of its own. */
+---
+
+<div class="desktop-only"><slot /></div>
+
+<style>
+  .desktop-only {
+    display: none;
+  }
+
+  @media (min-width: 48rem) {
+    .desktop-only {
+      display: contents;
+    }
+  }
+</style>

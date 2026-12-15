@@ -1,35 +1,18 @@
 ---
+import Page from '../components/layout/Page.astro';
+import ErrorMessage from '../components/patterns/ErrorMessage.astro';
+import Taskbar from '../components/taskbar/Taskbar.astro';
+import { taskbarLinks } from '../data/site';
 import Base from '../layouts/Base.astro';
-import Button from '../components/Button.astro';
-import Masthead from '../components/Masthead.astro';
-import Window from '../components/Window.astro';
 ---
 
 <Base title="Page not found: Christopher Bloom" description="This page does not exist." noindex>
-  <Masthead home="/" />
-  <main class="page lost">
-    <Window title="error.exe" tone="pink">
-      <h1>404</h1>
-      <p>There is no page at this address. It may have moved, or the link may be wrong.</p>
-      <p class="actions"><Button href="/" tone="teal">Go to the home page</Button></p>
-    </Window>
-  </main>
+  <Taskbar links={taskbarLinks('/')} />
+  <Page as="main">
+    <ErrorMessage
+      code="404"
+      text="There is no page at this address. It may have moved, or the link may be wrong."
+      action={{ label: 'Go to the home page', href: '/' }}
+    />
+  </Page>
 </Base>
-
-<style>
-  .lost {
-    max-width: 40rem;
-    padding-block: var(--space-8);
-  }
-
-  h1 {
-    font-family: var(--font-family-numeral);
-    font-size: var(--font-size-h1);
-    line-height: 1;
-    color: var(--color-accent-text);
-  }
-
-  p {
-    margin-top: var(--space-4);
-  }
-</style>

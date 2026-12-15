@@ -1,0 +1,75 @@
+---
+/** One employer: the name, the years and titles, then blocks of work with the technologies each one used. */
+import type { Job } from '../../data/resume';
+import ResumeBox from './ResumeBox.astro';
+import ResumeBullets from './ResumeBullets.astro';
+import ResumeColumns from './ResumeColumns.astro';
+import ResumeHeading from './ResumeHeading.astro';
+import ResumeTech from './ResumeTech.astro';
+
+interface Props {
+  job: Job;
+}
+
+const { job } = Astro.props;
+---
+
+<div class="resume-job" data-label={job.org}>
+  <div class="resume-job-head">
+    <ResumeColumns align="baseline" tight>
+      <ResumeHeading level={3}>
+        {job.org}
+        {job.about && <span class="about">{job.about}</span>}
+      </ResumeHeading>
+      <p class="period">{job.period}</p>
+      <ul>
+        {
+          job.roles.map((role) => (
+            <li>
+              <strong>{role.title}</strong>
+              {role.period && ` (${role.period})`}
+            </li>
+          ))
+        }
+      </ul>
+    </ResumeColumns>
+  </div>
+  {
+    job.work.map((work) => (
+      <div class="resume-work">
+        <ResumeColumns align="stretch">
+          <div>
+            {work.label && <ResumeHeading level={4}>{work.label}</ResumeHeading>}
+            <ResumeBullets items={work.bullets.map((text) => ({ text }))} />
+          </div>
+          <ResumeBox label="Technologies" fill>
+            <ResumeTech items={work.tech} fill />
+          </ResumeBox>
+        </ResumeColumns>
+      </div>
+    ))
+  }
+</div>
+
+<style>
+  .about {
+    margin-left: 0.5em;
+    font-size: 0.82em;
+    font-weight: var(--font-weight-regular);
+    color: var(--color-muted);
+  }
+
+  .period {
+    font-weight: var(--font-weight-bold);
+  }
+
+  .resume-work {
+    margin-top: calc(0.6em * var(--stretch));
+  }
+
+  @container (max-width: 36rem) {
+    .resume-work {
+      margin-top: 1.2em;
+    }
+  }
+</style>

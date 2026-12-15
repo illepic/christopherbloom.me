@@ -1,0 +1,32 @@
+---
+/** Text with a panel beside it. The panel drops underneath when there is no room. */
+// A condition that came out false still counts as a slot, so look at what it holds.
+const aside = Astro.slots.has('aside') ? (await Astro.slots.render('aside')).trim() : '';
+---
+
+<div class:list={['sidebar', { 'sidebar--two': aside }]}>
+  <div><slot /></div>
+  {aside && <div class="panel" set:html={aside} />}
+</div>
+
+<style>
+  .sidebar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-5);
+  }
+
+  @media (min-width: 60rem) {
+    .sidebar--two {
+      grid-template-columns: minmax(0, var(--size-measure)) minmax(0, 1fr);
+      gap: var(--space-7);
+      align-items: start;
+    }
+
+    .panel {
+      padding: var(--space-4);
+      background: var(--color-accent-soft);
+      box-shadow: var(--bevel-in);
+    }
+  }
+</style>

@@ -1,0 +1,29 @@
+---
+/** The technologies I work in, as groups of chips, with a key for the stars. */
+import Chip from '../display/Chip.astro';
+import Chips from '../display/Chips.astro';
+import Row from '../display/Row.astro';
+import Rows from '../display/Rows.astro';
+import Stack from '../layout/Stack.astro';
+import Text from '../text/Text.astro';
+import Window from '../window/Window.astro';
+
+interface Props {
+  groups: { group: string; items: string[] }[];
+  /** The ones I use most. They get a star and come first in their group. */
+  starred: string[];
+  /** The file name in the window's title bar. */
+  file: string;
+}
+
+const { groups, starred, file } = Astro.props;
+---
+
+<Window title={file} tone="teal">
+  <Stack gap="5">
+    <Rows loose>
+      {groups.map(({ group, items }) => <Row label={group}><Chips items={items} starred={starred} /></Row>)}
+    </Rows>
+    <Text size="small" tone="muted"><Chip as="span" starred>Starred</Chip> is what I use most.</Text>
+  </Stack>
+</Window>

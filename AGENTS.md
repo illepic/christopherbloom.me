@@ -8,6 +8,10 @@ astro dev --background
 
 Manage the background server with `astro dev stop`, `astro dev status`, and `astro dev logs`.
 
+## Components
+
+Everything on the site is a component with typed props and token-based styles. Read "Components and Storybook" in `README.md` before adding or changing one, and run `bun run check` afterwards.
+
 ## Documentation
 
 Full documentation: https://docs.astro.build

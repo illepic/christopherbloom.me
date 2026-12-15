@@ -1,0 +1,22 @@
+---
+/** A wrapping list of chips. Starred ones move to the front. */
+import Cluster from '../layout/Cluster.astro';
+import Chip from './Chip.astro';
+
+interface Props {
+  items: string[];
+  /** Names that get a star, if they are in the list. */
+  starred?: string[];
+  small?: boolean;
+  /** Read out before the list. Leave it off when a visible label sits beside the chips. */
+  label?: string;
+}
+
+const { items, starred = [], small = false, label } = Astro.props;
+const isStarred = (name: string) => starred.includes(name);
+const ordered = [...items.filter(isStarred), ...items.filter((name) => !isStarred(name))];
+---
+
+<Cluster as="ul" gap="2" aria-label={label}>
+  {ordered.map((name) => <Chip starred={isStarred(name)} small={small}>{name}</Chip>)}
+</Cluster>

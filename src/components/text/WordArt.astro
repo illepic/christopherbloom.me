@@ -1,0 +1,31 @@
+---
+/** A phrase in the brush script, slanted and extruded like word art: three steps of pink, then teal. For one phrase on a page. */
+interface Props {
+  text: string;
+}
+
+const { text } = Astro.props;
+---
+
+<em class="word-art">{text}</em>
+
+<style>
+  .word-art {
+    display: inline-block;
+    /* The slant lifts the far end, so a long phrase needs room above it. */
+    margin-top: 0.22em;
+    font-family: var(--font-family-script);
+    font-size: 1.12em;
+    font-style: normal;
+    line-height: var(--font-leading-flat);
+    color: var(--color-accent-text);
+    text-shadow:
+      0.025em 0.025em 0 var(--color-pink),
+      0.05em 0.05em 0 var(--color-pink),
+      0.075em 0.075em 0 var(--color-pink),
+      0.1em 0.1em 0 var(--color-teal),
+      0.125em 0.125em 0 var(--color-teal);
+    transform: rotate(-3deg);
+    transform-origin: left center;
+  }
+</style>

@@ -1,0 +1,54 @@
+---
+/** A paragraph. Lines stop at a comfortable length unless `wide` is set. */
+import type { HTMLAttributes } from 'astro/types';
+
+interface Props extends HTMLAttributes<'p'> {
+  size?: 'small' | 'body' | 'lede';
+  tone?: 'ink' | 'muted';
+  /** The typewriter face, for a window that shows a text file. */
+  face?: 'body' | 'mono';
+  wide?: boolean;
+}
+
+const { size = 'body', tone = 'ink', face = 'body', wide = false, ...attrs } = Astro.props;
+---
+
+<p class:list={['text', `text--${size}`, { 'text--muted': tone === 'muted', 'text--mono': face === 'mono', 'text--wide': wide }]} {...attrs}>
+  <slot />
+</p>
+
+<style>
+  .text {
+    max-width: var(--size-measure);
+    font-size: var(--font-size-body);
+    text-wrap: pretty;
+  }
+
+  .text--small {
+    font-size: var(--font-size-small);
+  }
+
+  .text--lede {
+    font-size: var(--font-size-lede);
+    line-height: var(--font-leading-lede);
+  }
+
+  .text--muted {
+    color: var(--color-muted);
+  }
+
+  .text--mono {
+    font-family: var(--font-family-mono);
+    font-size: var(--font-size-small);
+  }
+
+  @media (min-width: 48rem) {
+    .text--mono {
+      font-size: var(--font-size-body);
+    }
+  }
+
+  .text--wide {
+    max-width: none;
+  }
+</style>

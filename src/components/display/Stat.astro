@@ -1,0 +1,51 @@
+---
+/** A coloured tile with one big figure. */
+import type { Tone } from '../../tokens/types';
+
+interface Props {
+  /** An item of a list, unless it stands alone. */
+  as?: 'li' | 'div';
+  value: string;
+  /** What the figure counts. Read straight after it. */
+  text: string;
+  tone?: Tone;
+}
+
+const { as: Tag = 'li', value, text, tone = 'teal' } = Astro.props;
+---
+
+<Tag class="stat" data-tone={tone}>
+  <strong>{value}</strong>
+  <span>{text}</span>
+</Tag>
+
+<style>
+  .stat {
+    padding: var(--space-3) var(--space-4) var(--space-4);
+    background: var(--fill);
+    color: var(--on-fill);
+    border: var(--border-width) solid var(--color-line);
+    box-shadow: var(--bevel-fill-out), var(--drop);
+  }
+
+  strong {
+    display: block;
+    font-family: var(--font-family-display);
+    font-size: var(--font-size-h2);
+    font-weight: var(--font-weight-regular);
+    line-height: var(--font-leading-flat);
+  }
+
+  span {
+    display: block;
+    margin-top: var(--space-2);
+    font-size: var(--font-size-small);
+    line-height: var(--font-leading-snug);
+  }
+
+  @media (min-width: 48rem) {
+    .stat {
+      padding: var(--space-4);
+    }
+  }
+</style>

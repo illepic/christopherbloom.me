@@ -1,0 +1,31 @@
+---
+/** A small crooked label that flashes between two colours, as on every new link of 1997. */
+import Label from '../text/Label.astro';
+
+interface Props {
+  text: string;
+}
+
+const { text } = Astro.props;
+---
+
+<strong class="flash-sticker"><Label tone="ink">{text}</Label></strong>
+
+<style>
+  .flash-sticker {
+    /* It is bright in both themes, so its ink is dark in both. */
+    --color-ink: var(--color-on-accent);
+    display: inline-block;
+    padding: 0 var(--space-2);
+    background: var(--color-yellow);
+    border: var(--border-thin) solid var(--color-line);
+    transform: rotate(-4deg);
+    animation: flash var(--motion-blink) steps(1) infinite;
+  }
+
+  @keyframes flash {
+    50% {
+      background: var(--color-pink);
+    }
+  }
+</style>
