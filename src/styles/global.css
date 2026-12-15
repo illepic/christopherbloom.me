@@ -109,7 +109,7 @@ a:hover {
 }
 
 /* The pixel face is for the desktop chrome only: it is hard to read at length. */
-.task-links,
+.task-button,
 .tray-clock,
 .job summary,
 .construction .label {
@@ -139,6 +139,8 @@ a:hover {
 /* ---------- Taskbar ---------- */
 
 .taskbar {
+  /* The start button, the section buttons and the tray all stand this tall. */
+  --task-height: 2.5rem;
   background: var(--color-chrome);
   border-bottom: var(--border-width) solid var(--color-line);
   box-shadow: inset 0 var(--border-bevel) 0 var(--color-chrome-light);
@@ -152,24 +154,29 @@ a:hover {
   padding-block: var(--space-2);
 }
 
-.start,
-.task-links a {
+.task-button {
   display: inline-flex;
   align-items: center;
+  gap: var(--space-2);
+  height: var(--task-height, 2.5rem);
+  padding-inline: var(--space-2);
   background: var(--color-chrome);
   color: var(--color-ink);
   border: 2px solid var(--color-line);
   box-shadow: var(--bevel-out);
+  font-size: var(--font-size-label);
   text-decoration: none;
+  text-transform: uppercase;
   white-space: nowrap;
 }
 
+/* The start button is a task button with the name set as a logo. */
 .start {
-  gap: var(--space-2);
-  padding: var(--space-1) var(--space-3) var(--space-1) var(--space-2);
+  padding-inline-end: var(--space-3);
   font-family: var(--font-family-display);
   font-size: 1rem;
-  line-height: 1.2;
+  letter-spacing: 0;
+  text-transform: none;
 }
 
 .start-mark {
@@ -191,18 +198,12 @@ a:hover {
   min-width: 0;
 }
 
-.task-links a {
-  padding: var(--space-2);
-}
-
-.start:hover,
-.task-links a:hover {
+.task-button:hover {
   color: var(--color-ink);
   background: var(--color-surface);
 }
 
-.start:active,
-.task-links a:active {
+.task-button:active {
   box-shadow: var(--bevel-in);
 }
 
@@ -210,8 +211,9 @@ a:hover {
   display: flex;
   align-items: center;
   gap: var(--space-1);
+  height: var(--task-height);
   margin-left: auto;
-  padding: var(--space-1) var(--space-2);
+  padding-inline: var(--space-2);
   box-shadow: var(--bevel-in);
 }
 

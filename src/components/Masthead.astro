@@ -4,6 +4,8 @@
  * one button per section, and a tray with the animation switch, the theme
  * switch and a clock.
  */
+import TaskButton from './TaskButton.astro';
+
 interface Props {
   /** Prefix for in-page links when the masthead is used away from the home page. */
   home?: string;
@@ -24,15 +26,15 @@ const links = [
 
 <header class="taskbar">
   <div class="page taskbar-inner">
-    <a class="start" href="/" aria-label="Christopher Bloom, home">
+    <TaskButton class="start" href="/" aria-label="Christopher Bloom, home">
       <svg class="start-mark" viewBox="0 0 32 24" fill="none" aria-hidden="true">
         <path d="M4 13 C 9 4, 15 5, 18 10 S 25 13, 28 6" stroke="var(--color-teal)" stroke-width="6" stroke-linecap="round"></path>
         <path d="M5 21 l4 -6 l3 5 l4 -7 l3 6 l4 -7 l3 5" stroke="var(--color-purple)" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"></path>
       </svg>
       <span>Christopher <em>Bloom</em></span>
-    </a>
-    <nav class="task-links label" aria-label="Main">
-      {links.map((link) => <a href={link.href}>{link.label}</a>)}
+    </TaskButton>
+    <nav class="task-links" aria-label="Main">
+      {links.map((link) => <TaskButton href={link.href}>{link.label}</TaskButton>)}
     </nav>
     <div class="tray">
       <button class="motion-toggle" type="button" aria-pressed="false" aria-label="Pause animations" title="Pause animations">

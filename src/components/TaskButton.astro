@@ -1,0 +1,12 @@
+---
+/** A grey taskbar button. The start button and the section buttons are both this, so they stand the same height. */
+import type { HTMLAttributes } from 'astro/types';
+
+interface Props extends HTMLAttributes<'a'> {
+  href: string;
+}
+
+const { class: className, ...attrs } = Astro.props;
+---
+
+<a class:list={['task-button', className]} {...attrs}><slot /></a>
