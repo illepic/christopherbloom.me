@@ -1,0 +1,105 @@
+# The public résumé. It only lists ids from the tables, in the order they show.
+# Another version follows this one in any section it leaves out.
+
+headline: Front-end Architect and Engineering Lead
+tagline: Front-end platforms, design systems, agent-first engineering
+
+links: [site, linkedin, github]
+
+summaries: [engineering-leader, agent-first, love-teaching]
+
+strengths:
+  [
+    engineering-leadership, software-architecture, agent-workflows, design-systems,
+    full-stack-typescript, web-languages, sales-engineering, teaching,
+  ]
+
+facts: [phase2-engineers, internship-hires, talks, colleague-reviews, type-errors, build-time]
+
+# In full, with their duties. Order here is the order on the page.
+jobs:
+  - job: knapsack
+    sections:
+      - title: Technical leadership
+        duties: [enterprise-sales, ai-engagement, colleague-reviews]
+        tech:
+          [
+            react, web-components, vue, angular, component-libraries, multi-brand-theming, mcp,
+            tailwind-css, storybook, github, gitlab, vercel, cloudflare, bitbucket, handlebars,
+            astro, vite,
+          ]
+
+      - title: Architecture
+        duties: [token-engine, single-sign-on, read-only-deploys]
+        tech:
+          [
+            typescript, javascript, react, next-js, node-js, graphql, xstate, postgresql, vitest,
+            playwright, hasura, auth0, apollo, saml, oidc, zod, pnpm, vite,
+          ]
+
+      - title: Agent-first engineering
+        duties: [agent-first-code, changelog-pipeline]
+        tech:
+          [
+            claude-code, t3-code, cursor, anthropic-api, mcp, vercel-eve, agent-skills, subagents,
+            stacked-pull-requests, zod, jev,
+          ]
+
+      - title: Design systems and performance
+        duties: [build-speed, figma-tools]
+        tech:
+          [
+            figma-variables, figma-plugin-api, figma-rest-api, code-connect, tokens-studio,
+            style-dictionary, w3c-design-tokens, css-variables, sass, less, figma-mcp,
+          ]
+
+  - job: phase2
+    sections:
+      - title: Engineering and thought leadership
+        duties: [phase2-group, conference-stage, particle, atomic-design]
+        tech:
+          [
+            atomic-design, particle, typescript, react, vue, web-components, tailwind-css,
+            pattern-lab, webpack, graphql, twig, sass, redux, rxjs, stenciljs, babel, elm,
+          ]
+
+      - title: Architecture for commerce and consumer sites
+        duties: [pinterest-help-center, mac-cosmetics, estee-lauder, jo-malone, weight-watchers]
+        tech:
+          [
+            javascript, html, css, react, flow, sass, angular, responsive-design, node-js, webpack,
+            jquery, pattern-lab, drupal, mustache, grunt, gulp, webdriverio, mocha, chai, lodash,
+            vagrant, php, npm,
+          ]
+
+  - job: superstar
+    sections:
+      - duties: [sony-music, theming-teams, custom-themes, business-growth]
+        tech:
+          [
+            html5, css, javascript, sass, jquery, responsive-design, drupal, php, mysql, photoshop,
+            web-standards, vagrant, git,
+          ]
+
+# On one line each.
+earlier: [orchestra, art-institute, omega]
+
+projects:
+  - duty: lifebloom-platform
+    tech:
+      [
+        react, tanstack-start, effect, elysia, bun, postgresql, playwright, drizzle, tailwind-css,
+        better-auth, discord-api, shadcn-ui, casl, zod,
+      ]
+  - duty: mush-app
+    tech:
+      [
+        react, react-native, expo, tanstack-start, xstate, maplibre, elysia, bun, drizzle, postgis,
+        tailwind-css, better-auth, websockets, shadcn-ui,
+      ]
+
+community: [talks-short, webinars-and-podcast, mentoring-short, trail-building]
+
+education: [mba, ba]
+
+nonprofit: [evergreen]

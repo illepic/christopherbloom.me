@@ -1,0 +1,200 @@
+# What I did, one sentence a row, as a résumé says it.
+#
+# job   → jobs
+# work  → work, every piece the sentence is about
+#
+# A row needs one or the other. It needs both only when it is about the job and names a piece of work too.
+# Two ways to say the same thing are two rows with the same links.
+
+strict-typescript:
+  work: [strict-typescript]
+  text: >-
+    Moved the whole application UI to strict TypeScript in 18 stacked pull requests, from 2,263 type
+    errors to none.
+
+token-engine:
+  work: [token-engine]
+  text: >-
+    Built most of the platform's design-token engine: output formats, validation, a Tokens Studio
+    parser, and collections and modes that mirror Figma Variables.
+
+read-only-deploys:
+  work: [read-only-deploys]
+  text: >-
+    Designed and built read-only deploys, so one workspace can serve several fixed versions of a
+    site, even behind a customer's firewall.
+
+single-sign-on:
+  work: [single-sign-on]
+  text: >-
+    Led the move of every Knapsack user to Auth0, then single sign-on (SAML, OIDC) with every
+    enterprise customer's identity team.
+
+build-speed:
+  work: [build-speed]
+  text: >-
+    Cut a customer's workspace build from 240 seconds to 5, and conversion of their 11,000 design
+    tokens from 2,200 ms to 822 ms.
+
+ai-engagement:
+  work: [ai-engagement]
+  text: >-
+    Tech lead on an AI design-system engagement at a Fortune Global 500 pharmaceutical company, and
+    owner of the rollout that connected their design system to AI tools over MCP.
+
+changelog-pipeline:
+  work: [changelog-pipeline]
+  text: >-
+    Wrote Knapsack's changelog pipeline on the Anthropic API, with draft, style and review stages
+    and schema-checked output.
+
+figma-importer:
+  work: [figma-importer]
+  text: >-
+    Built Knapsack's Figma Variables importer, which shows designers their broken references before
+    they reach code.
+
+customer-documents:
+  work: [customer-documents]
+  text: >-
+    Built an internal application that let sales staff who don't write code make customer-ready
+    documents in minutes, with drafts from the Anthropic API.
+
+platform-migration:
+  work: [platform-migration]
+  text: >-
+    Built the migrator and diagnostic tooling for the 2023 platform migration, and moved enterprise
+    customers onto it.
+
+prop-inference:
+  work: [prop-inference]
+  text: >-
+    Cut the step that reads a design system's React props from about 90 seconds to 5 on a site with
+    84 component demos.
+
+hosting-upgrade:
+  work: [hosting-upgrade]
+  text: >-
+    Moved the customer sites Knapsack hosts off a retiring platform version in three days, five
+    months before the deadline, with no code changes.
+
+enterprise-sales:
+  work: [enterprise-sales]
+  text: >-
+    Technical lead on enterprise sales since 2025, with demos on prospects' own components that led
+    directly to revenue. Has also led customer experience and services since 2026.
+
+figma-retokenizer:
+  work: [figma-retokenizer]
+  text: >-
+    Built and launched a Figma plugin, on my own, that re-tokenizes a global apparel brand's
+    variables.
+
+pinterest-help-center:
+  work: [pinterest-help-center]
+  text: >-
+    help.pinterest.com: as lead developer, built the React and Flow front end for a machine-learning
+    search over the Drupal help center, and integrated the search engine, Inbenta. Webby Awards
+    nominee for Best Home Page (2019).
+
+mac-cosmetics:
+  work: [mac-cosmetics]
+  text: >-
+    maccosmetics.com: as front-end architect, wrote a custom JavaScript framework out of necessity.
+    The entire front-end application was built on it.
+
+jo-malone:
+  work: [jo-malone]
+  text: "jomalone.com: built the interactive Fragrance Combiner, which ran for six years."
+
+estee-lauder:
+  work: [estee-lauder]
+  text: "esteelauder.com: led the front-end team that launched its mobile-first rebuild."
+
+weight-watchers:
+  work: [weight-watchers]
+  text: >-
+    weightwatchers.com: as front-end architect, led the client's CMS team and brought prototyping
+    into their delivery process.
+
+wilson-center:
+  work: [wilson-center]
+  text: >-
+    wilsoncenter.org: as front-end architect, trained the internal team and set up modular markup
+    for the Drupal site, which launched successfully.
+
+particle:
+  work: [particle]
+  text: Top contributor to Particle, an open-source design-system starter (300+ stars).
+
+internship-program:
+  work: [internship-program]
+  text: "Created and led the company's first internship program: ten hires in two rounds."
+
+sony-music:
+  work: [sony-music]
+  text: >-
+    Main liaison to Sony Music for dozens of artist sites, including michaeljackson.com,
+    whitneyhouston.com, ozzy.com, kingsofleon.com and avrillavigne.com.
+
+lifebloom-platform:
+  work: [lifebloom-platform]
+  text: >-
+    A live, multi-tenant platform for online gaming communities. I designed its architecture and its
+    agent workflow: specs, parallel agents and independent agent review.
+
+mush-app:
+  work: [mush-app]
+  text: >-
+    A ride-planning web app for mountain bikers in Washington and Oregon, with a native app in
+    progress. A package I built syncs its design tokens from CSS to React Native.
+
+colleague-reviews:
+  job: knapsack
+  text: >-
+    Reviewed more than 1,000 of my colleagues' pull requests, and interviewed, onboarded and
+    mentored new engineers.
+
+agent-first-code:
+  job: knapsack
+  work: [strict-typescript]
+  text: >-
+    Ships product code agent-first with Claude Code and T3 Code. Moved the whole application UI to
+    strict TypeScript in 18 stacked pull requests, a workflow I introduced to the team.
+
+figma-tools:
+  work: [figma-importer, figma-retokenizer]
+  text: >-
+    Built Knapsack's Figma Variables importer, and a Figma plugin that re-tokenizes a global apparel
+    brand's variables.
+
+phase2-group:
+  job: phase2
+  work: [internship-program]
+  text: >-
+    Directed a group of more than 20 engineers while staying hands-on, and created the company's
+    first internship program: ten hires in two rounds.
+
+conference-stage:
+  job: phase2
+  text: Represented the company on stage at DrupalCon and Decoupled Days.
+
+atomic-design:
+  job: phase2
+  text: >-
+    Established the Atomic Design approach used across the company to connect design with
+    development.
+
+theming-teams:
+  job: superstar
+  text: >-
+    Led distributed theming teams on the larger builds, and coordinated quality assurance across all
+    client work.
+
+custom-themes:
+  job: superstar
+  text: Built custom themes end to end, from HTML, CSS and JavaScript to PHP templates.
+
+business-growth:
+  job: superstar
+  text: "Helped grow the business: three new clients and two new hires in six months."

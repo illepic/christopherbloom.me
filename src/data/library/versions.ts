@@ -7,24 +7,35 @@
  */
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import type { Resume } from '../resume';
-import { assemble, buildLibrary, read, type Source } from './assemble';
+import { assembleResume, read, readTables, type Source } from './assemble';
 import { PRIVATE } from './private';
 import { contactSchema } from './schema';
 
-const PUBLIC = 'src/data/library';
+const PUBLIC = 'src/data';
 
 const open = (file: string): Source => ({ file, text: readFileSync(file, 'utf8') });
-const openIfThere = (file: string) => (existsSync(file) ? open(file) : undefined);
+const yamlIn = (folder: string) =>
+  existsSync(folder)
+    ? readdirSync(folder)
+        .filter((file) => /\.ya?ml$/.test(file))
+        .sort()
+        .map((file) => open(`${folder}/${file}`))
+    : [];
 
-/** Every file in the private folder that the library knows about. Any of them can be missing. */
+/** Every public file: the tables, and the files that pick from them. */
+export const publicTables = () => yamlIn(`${PUBLIC}/tables`);
+export const publicResume = (name: string) => open(`${PUBLIC}/resumes/${name}.yaml`);
+export const homePage = () => open(`${PUBLIC}/pages/home.yaml`);
+
+/** Every file in the private folder. Any of them can be missing. */
 export function privateSources() {
-  const files = existsSync(PRIVATE) ? readdirSync(PRIVATE).sort() : [];
+  const contact = `${PRIVATE}/_contact.yaml`;
   return {
-    library: openIfThere(`${PRIVATE}/_library.yaml`),
-    contact: openIfThere(`${PRIVATE}/_contact.yaml`),
-    versions: files
-      .filter((file) => /\.ya?ml$/.test(file) && !file.startsWith('_'))
-      .map((file) => ({ slug: file.replace(/\.ya?ml$/, ''), source: open(`${PRIVATE}/${file}`) })),
+    tables: yamlIn(`${PRIVATE}/tables`),
+    contact: existsSync(contact) ? open(contact) : undefined,
+    versions: yamlIn(PRIVATE)
+      .map((source) => ({ slug: source.file.replace(/^.*\/|\.ya?ml$/g, ''), source }))
+      .filter(({ slug }) => !slug.startsWith('_')),
   };
 }
 
@@ -33,15 +44,15 @@ export const readContact = (source = privateSources().contact) => source && read
 
 /** Every private version, put together. */
 export function readVersions(): { slug: string; resume: Resume }[] {
-  const { library: extra, contact: contactFile, versions } = privateSources();
+  const { tables, contact: contactFile, versions } = privateSources();
   if (versions.length === 0) return [];
 
-  const library = buildLibrary(open(`${PUBLIC}/library.yaml`), ...(extra ? [extra] : []));
-  const base = open(`${PUBLIC}/public.yaml`);
+  const data = readTables([...publicTables(), ...tables]);
+  const base = publicResume('public');
   const contact = readContact(contactFile);
-  if (!contact) throw new Error(`Résumé library\n  - ${PRIVATE}/_contact.yaml: missing. It needs an email, and can have a phone.`);
+  if (!contact) throw new Error(`Site data\n  - ${PRIVATE}/_contact.yaml: missing. It needs an email, and can have a phone.`);
 
-  return versions.map(({ slug, source }) => ({ slug, resume: { ...assemble(library, source, base), ...contact } }));
+  return versions.map(({ slug, source }) => ({ slug, resume: { ...assembleResume(data, source, base), ...contact } }));
 }
 
 /** The same for the site, which has these versions only when RESUME_VARIANTS=1. */

@@ -1,0 +1,29 @@
+# Every employer.
+#
+# about    what the organization is
+# summary  what I did there, in a few words
+#
+# The years come from the roles.
+
+knapsack:
+  org: Knapsack
+  place: Portland, Oregon
+  about: Design-system platform for enterprise teams
+
+phase2:
+  org: Phase2 Technology
+  about: Digital agency for enterprise and consumer brands
+
+superstar:
+  org: Superstar Media
+
+art-institute:
+  org: Art Institute of Portland
+  summary: Built and taught three courses in web development.
+
+orchestra:
+  org: Orchestra
+  summary: Led design, visual identity and code.
+
+omega:
+  org: Omega Business Solutions

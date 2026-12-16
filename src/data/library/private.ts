@@ -3,7 +3,7 @@
  * named by RESUME_PRIVATE_DIR in `.env` (see `.env.example`), which can be outside the project.
  *
  *   <name>.yaml     one version, shown at /resume/<name>/
- *   _library.yaml   pieces only those versions use, in the shape of library.yaml
+ *   tables/         rows only those versions use, in files named like the public tables
  *   _contact.yaml   email and phone, shown on every one of those versions
  *   pdf/            what `bun run pdf` printed
  */

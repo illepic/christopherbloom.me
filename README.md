@@ -10,7 +10,7 @@ One set of content and one set of design tokens produce four things: the home pa
 | --- | --- |
 | Design tokens (colour, type, space, size, motion, breakpoints) in Design Tokens Community Group format | `src/tokens/tokens.json` |
 | Tokens turned into CSS custom properties, with light, dark and print values | `src/tokens/css.ts` |
-| Résumé content and every piece of work with its outcome, written once and picked from by every page and version | `src/data/library/` |
+| Résumé content and every piece of work with its outcome, in linked tables that every page and version picks from | `src/data/` |
 | Home page content (hero, disciplines, case studies, about) | `src/data/site.ts` |
 | Components, each with its stories beside it | `src/components/`, one folder per kind |
 | The rules for components, as a script | `scripts/check-components.ts` |

@@ -1,0 +1,63 @@
+# An example version, for a specific audience: a vendor-vetting team, a conference committee, a
+# speaker bio.
+#
+# Copy this file to private/<name>.yaml and change it. Git ignores that folder, and none of it is
+# ever deployed. A section left out follows the public résumé, as links, earlier, education and
+# nonprofit do here. `projects: []` shows none. `pages` is how many Letter pages to fill: two,
+# unless it says otherwise.
+
+headline: Design Systems Engineer
+tagline: The three things this audience cares about most
+
+summaries: [engineering-leader, love-teaching]
+
+strengths: [design-systems, full-stack-typescript, web-languages, teaching]
+
+facts: [years-building, type-errors, talks, build-time]
+
+# In full, with their duties. Order here is the order on the page.
+jobs:
+  - job: knapsack
+    sections:
+      - title: Design systems and performance
+        duties: [build-speed, figma-tools]
+        tech:
+          [
+            figma-variables, figma-plugin-api, figma-rest-api, code-connect, tokens-studio,
+            style-dictionary, w3c-design-tokens, css-variables, sass, less, figma-mcp,
+          ]
+
+      - title: Platform architecture
+        duties: [token-engine, read-only-deploys]
+        tech: [typescript, react, node-js, graphql]
+
+  - job: phase2
+    sections:
+      - title: Engineering and thought leadership
+        duties: [phase2-group, conference-stage, particle, atomic-design]
+        tech:
+          [
+            atomic-design, particle, typescript, react, vue, web-components, tailwind-css,
+            pattern-lab, webpack, graphql, twig, sass, redux, rxjs, stenciljs, babel, elm,
+          ]
+
+  - job: superstar
+    sections:
+      - duties: [sony-music, theming-teams, custom-themes, business-growth]
+        tech:
+          [
+            html5, css, javascript, sass, jquery, responsive-design, drupal, php, mysql, photoshop,
+            web-standards, vagrant, git,
+          ]
+
+projects:
+  - duty: mush-app
+    tech:
+      [
+        react, react-native, expo, tanstack-start, xstate, maplibre, elysia, bun, drizzle, postgis,
+        tailwind-css, better-auth, websockets, shadcn-ui,
+      ]
+
+community: [talks-full, webinars-and-podcast, mentoring-short]
+
+pages: 2

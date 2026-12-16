@@ -1,13 +1,12 @@
 /**
- * The résumé as data: the public version, put together from the YAML files in ./library.
- * The site's /resume page and its PDF render from this. To change what it says, edit the YAML;
- * the README there explains how. Versions for a specific audience are kept out of git, and
- * `library/versions.ts` reads them.
+ * What the site shows from its data: the public résumé, every piece of work, and the home page's
+ * figures and speaking list. The facts are rows in ./tables, ./resumes and ./pages pick from them,
+ * and the README here explains both. Versions of the résumé for a specific audience are kept out of
+ * git, and `library/versions.ts` reads them.
  */
-import homeText from './library/home.yaml?raw';
-import libraryText from './library/library.yaml?raw';
-import publicText from './library/public.yaml?raw';
-import { assemble, assembleHome, assembleWork, buildLibrary } from './library/assemble';
+import { assembleHome, assembleResume, assembleWork, readTables } from './library/assemble';
+import homeText from './pages/home.yaml?raw';
+import publicText from './resumes/public.yaml?raw';
 
 export type Link = { label: string; href: string };
 
@@ -33,18 +32,21 @@ export type Job = {
 export type WorkPiece = {
   id: string;
   title: string;
+  /** What it is called, where that is shorter than the title. */
+  name: string;
   /** The employer, or my own projects. */
   where: { id: string; label: string };
-  /** The name to show: the employer's, unless the piece has its own. */
+  /** The name to show: the employer, or a client the title does not name. */
   place: string;
   period?: string;
   areas: { id: string; label: string }[];
   outcome: { headline: string; text: string };
   problem?: string;
-  role: string;
+  /** What I did on it. */
+  contribution: string;
   approach?: string;
   /** A left-to-right flow, drawn as chips. */
-  flow?: string[];
+  steps?: string[];
   tech: string[];
   link?: Link;
 };
@@ -75,15 +77,16 @@ export type Resume = {
 };
 
 // Only the public files are read here, so a version that asks for a private piece cannot build on any machine.
-const library = buildLibrary({ file: 'src/data/library/library.yaml', text: libraryText });
+const files = import.meta.glob<string>('./tables/*.yaml', { query: '?raw', import: 'default', eager: true });
+const data = readTables(Object.entries(files).map(([path, text]) => ({ file: path.replace('./', 'src/data/'), text })));
 
-export const base: Resume = assemble(library, { file: 'src/data/library/public.yaml', text: publicText });
+export const base: Resume = assembleResume(data, { file: 'src/data/resumes/public.yaml', text: publicText });
 
 /** Every piece of work, for /work and the case studies on the home page. */
-export const work: WorkPiece[] = assembleWork(library);
+export const work: WorkPiece[] = assembleWork(data);
 
 /**
- * What the home page shows from the library: the full list of talks, podcasts, writing and
+ * What the home page picks for itself: the full list of talks, podcasts, writing and
  * mentoring (the résumé carries a short one), and the figures under the hero.
  */
-export const { community, facts } = assembleHome(library, { file: 'src/data/library/home.yaml', text: homeText });
+export const { community, facts } = assembleHome(data, { file: 'src/data/pages/home.yaml', text: homeText });

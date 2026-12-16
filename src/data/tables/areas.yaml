@@ -1,0 +1,10 @@
+# The subjects a piece of work can belong to.
+
+agents: AI agents
+full-stack: Full-stack TypeScript
+design-systems: Design systems
+architecture: Architecture
+performance: Performance and reliability
+front-end: Consumer sites
+leadership: Leadership and teaching
+community: Community projects

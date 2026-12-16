@@ -1,0 +1,579 @@
+# Features and projects. /work shows all of them, in this order.
+#
+# name          the product's own name, where it has one
+# job           → jobs; left out for a project of my own
+# roles         → roles, the titles I held while I did it; left out when not sure
+# client        → clients
+# start, end    years; no end means it is still going
+# areas, tech   → areas, → tech, the most important first
+# contribution  what my part was
+# outcome       required: nothing gets in without one
+
+strict-typescript:
+  title: Strict TypeScript for a whole application
+  job: knapsack
+  roles: [knapsack-forward-deployed]
+  start: 2026
+  end: 2026
+  areas: [full-stack, agents, performance]
+  tech: [typescript, react, claude-code, stacked-pull-requests, vitest]
+  problem: >-
+    Knapsack's application UI was built without strict null checks, so the compiler could miss a
+    whole class of bugs. Turning the checks on showed 2,263 errors.
+  contribution: >-
+    I led the rollout, split it into layers, and directed the coding agents that wrote the changes.
+  approach: >-
+    I stacked 18 pull requests on top of each other, each small enough to review. A second agent
+    checked the first one's work, and then a colleague reviewed it.
+  steps: [layer, agent writes, agent reviews, colleague reviews, merge]
+  outcome:
+    headline: 2,263 type errors to 0
+    text: >-
+      The whole application UI passes strict null checks, and it's in production. I also introduced
+      the team to stacked pull requests.
+
+token-engine:
+  title: Knapsack's design-token engine
+  job: knapsack
+  roles: [knapsack-forward-deployed, knapsack-principal]
+  start: 2021
+  end: 2026
+  areas: [design-systems, full-stack, performance]
+  tech: [typescript, design-tokens, tokens-studio, graphql]
+  problem: >-
+    A big design system has thousands of tokens across brands and light and dark modes. Designers
+    keep them in Figma, engineers use them in code, and the two copies drift apart.
+  contribution: >-
+    I built most of the token engine over five years: output formats, validation, the Tokens Studio
+    parser, and collections and modes.
+  approach: >-
+    Its collections and modes mirror Figma Variables, so designers and engineers work with the same
+    structure. It checks every token, then writes CSS, SCSS and Less.
+  steps: [Figma Variables, validate, collections + modes, CSS · SCSS · Less]
+  outcome:
+    headline: In production at Fortune 500 companies
+    text: >-
+      Fortune 500 design-system teams run it in production. Converting one customer's 11,000 tokens
+      went from 2,200 ms to 822 ms.
+
+read-only-deploys:
+  title: Several fixed versions of a site from one workspace
+  job: knapsack
+  roles: [knapsack-forward-deployed]
+  start: 2026
+  end: 2026
+  areas: [architecture, full-stack]
+  tech: [typescript, next-js, graphql, postgresql, hasura, zod, playwright]
+  problem: >-
+    Customers want to preview content before everyone sees it. That used to take a second workspace
+    with its own copy of everything.
+  contribution: >-
+    I proposed the feature from what customers needed, designed it, and built most of it.
+  approach: >-
+    One workspace now serves the version people are editing and, beside it, fixed versions at their
+    own addresses. I worked through every layer: the database, the API, page loading, address checks
+    and end-to-end tests.
+  outcome:
+    headline: Live 11 weeks after kickoff
+    text: >-
+      It went live in November 2026 with public documentation, and it supports customers who host
+      Knapsack behind their own firewall.
+
+single-sign-on:
+  title: Single sign-on for enterprise customers
+  job: knapsack
+  roles: [knapsack-forward-deployed, knapsack-principal]
+  start: 2021
+  areas: [architecture, full-stack]
+  tech: [auth0, saml, oidc, typescript, xstate, postgresql]
+  problem: >-
+    Enterprise customers need their people to sign in through the company's own identity provider.
+    Knapsack's first login system had no support for SAML.
+  contribution: >-
+    I led the move of every Knapsack user to Auth0, then led single sign-on with every enterprise
+    customer's identity team.
+  approach: >-
+    I compared SAML and OIDC, built a working prototype, and wrote the migration plan before we
+    moved anyone. People type their email first, and the login page sends them to the right identity
+    provider.
+  steps: [email, customer's identity provider, Auth0, workspace]
+  outcome:
+    headline: Every enterprise customer uses it
+    text: >-
+      All of Knapsack's users moved to Auth0 in one night, and every enterprise customer now signs
+      in with single sign-on.
+
+build-speed:
+  title: A customer's build, from 240 seconds to 5
+  job: knapsack
+  roles: [knapsack-principal]
+  client: pharma
+  start: 2024
+  end: 2024
+  areas: [performance, design-systems]
+  tech: [build-performance, github-enterprise, embedded-delivery]
+  problem: >-
+    Every build of the customer's workspace took four minutes. The fix had to be made in their
+    repository, under their access rules.
+  contribution: I was onboarded as a vetted contractor with access to their GitHub Enterprise.
+  approach: >-
+    I found the cause in their repository and fixed it in two rounds, each merged through their own
+    code review.
+  steps: [240 s, 60 s, 5 s]
+  outcome:
+    headline: 240 seconds to 5
+    text: The build went from 240 seconds to 60, then to 5 (my own measurements).
+
+ai-engagement:
+  title: A design system that AI tools can read
+  job: knapsack
+  roles: [knapsack-forward-deployed]
+  client: pharma
+  start: 2026
+  end: 2026
+  areas: [agents, design-systems, leadership]
+  tech: [mcp, auth0, design-tokens]
+  problem: >-
+    The customer wanted its AI tools to work from its real design system, and every connection had
+    to go through its own security gateway.
+  contribution: >-
+    I was Knapsack's tech lead on the engagement and owned the rollout. Colleagues built the MCP
+    server itself.
+  approach: >-
+    I gathered the requirements, set up sign-in from one system to another, and wrote the guide for
+    connecting through the customer's gateway.
+  outcome:
+    headline: Accepted as complete
+    text: >-
+      Knapsack's MCP server now accepts sign-in from other systems, and the customer accepted the
+      finished engagement in August 2026.
+
+changelog-pipeline:
+  title: A changelog that writes its own first draft
+  job: knapsack
+  roles: [knapsack-forward-deployed]
+  start: 2026
+  end: 2026
+  areas: [agents, full-stack]
+  tech: [anthropic-api, typescript, zod, github-actions]
+  problem: >-
+    Release notes tend to read like notes between engineers. Customers want to know what changed for
+    them.
+  contribution: I designed the pipeline and wrote it.
+  approach: >-
+    Every Monday a job reads the latest releases and drafts the entries. A second stage rewrites
+    them in our house style, and a third looks for security details that shouldn't be public. The
+    output has to match a schema, and a person decides what gets published.
+  steps: [releases, draft, style, security review, a person merges]
+  outcome:
+    headline: The changelog stays current
+    text: >-
+      Each week's entries arrive as a pull request that's ready to review, and the public changelog
+      is up to date.
+  link:
+    label: docs.knapsack.cloud/changelog
+    href: https://docs.knapsack.cloud/changelog
+
+figma-importer:
+  title: The Figma Variables importer
+  job: knapsack
+  roles: [knapsack-principal]
+  start: 2024
+  end: 2024
+  areas: [design-systems, full-stack]
+  tech: [figma-plugin-api, figma-variables, next-js, typescript]
+  problem: >-
+    A designer's export can contain broken references, and nobody notices until it is already in
+    code.
+  contribution: I built the importer and owned it.
+  approach: >-
+    It checks the variables before importing them (first in the browser, later in a Next.js server
+    action) and lists any missing references in the Figma plugin, where the designer can fix them.
+  steps: [Figma plugin, validate, report in Figma, import]
+  outcome:
+    headline: Problems caught before export
+    text: >-
+      It shipped in 2024 and I demoed it in a public Knapsack webinar. Designers now see the
+      problems before they export.
+
+customer-documents:
+  title: Customer documents that sales staff make themselves
+  job: knapsack
+  roles: [knapsack-forward-deployed]
+  start: 2026
+  end: 2026
+  areas: [agents, full-stack]
+  tech:
+    [
+      astro, react, typescript, zod, postgresql, tailwind-css, anthropic-api, claude-code,
+      playwright,
+    ]
+  problem: >-
+    Account plans, playbooks and assessments were separate HTML files, and each one took hours to
+    make.
+  contribution: I built the application. A colleague wrote much of the content.
+  approach: >-
+    Each account is one YAML file, checked against a schema, and each kind of page is a template.
+    Survey answers go through the Anthropic API to draft a summary, and agent skills help people who
+    don't code make the rest.
+  outcome:
+    headline: Hours to minutes
+    text: >-
+      By the team's own account, making a document went from hours to minutes. Sales staff opened
+      their own pull requests.
+
+platform-migration:
+  title: Moving customers to a new version of the platform
+  job: knapsack
+  roles: [knapsack-principal]
+  start: 2023
+  end: 2023
+  areas: [architecture, full-stack]
+  tech: [typescript, node-js, immer, vitest]
+  problem: >-
+    Knapsack's 2023 release changed how every customer's content was stored. Each site had to move
+    without losing any of it.
+  contribution: >-
+    I built the migrator for content and navigation, and a tool that finds and repairs damaged data.
+    The release itself was a team effort.
+  approach: >-
+    Customers ran one command in their own repository, so they could review every change in Git and
+    undo it. When a real site turned up a case I hadn't planned for, I fixed the migrator.
+  outcome:
+    headline: Nearly everyone moved in six months
+    text: The new version came out in June 2023. By mid-December nearly every customer was on it.
+
+prop-inference:
+  title: Reading component props 18 times faster
+  job: knapsack
+  roles: [knapsack-forward-deployed]
+  start: 2026
+  end: 2026
+  areas: [performance, design-systems]
+  tech: [typescript, react, esbuild]
+  problem: >-
+    Knapsack reads a customer's TypeScript to document the props of each component. On a site with
+    84 demos, that step took about 90 seconds.
+  contribution: I found the cause and fixed it.
+  approach: It was parsing the same libraries again and again. Now it parses each one once.
+  outcome:
+    headline: 90 seconds to 5
+    text: That step runs about 18 times faster (my own measurement).
+
+hosting-upgrade:
+  title: An infrastructure upgrade with no code changes
+  job: knapsack
+  roles: [knapsack-forward-deployed]
+  start: 2026
+  end: 2026
+  areas: [performance, architecture]
+  tech: [heroku, node-js, docker]
+  problem: >-
+    Some of the customer sites that Knapsack hosts ran on a version of Heroku that shuts down in
+    April 2027.
+  contribution: I audited the sites, wrote the runbook and did the rebuilds.
+  approach: >-
+    I rebuilt the exact commit each site was already running. Where that could change how a site
+    behaved, I built it on both versions first and compared the files and the API responses.
+  outcome:
+    headline: Five months early
+    text: Every affected site moved within three days, and each one responded as it had before.
+
+enterprise-sales:
+  title: Sales engineering on prospects' own components
+  job: knapsack
+  roles: [knapsack-forward-deployed]
+  start: 2025
+  areas: [leadership, design-systems]
+  tech: [react, web-components, angular, vue, mcp]
+  problem: >-
+    An enterprise team wants to see a design-system platform work with its own components before it
+    buys one.
+  contribution: I'm the technical lead on enterprise sales.
+  approach: >-
+    I build demos and proofs of concept on the team's own components, so their design and
+    engineering leaders can judge the platform on their own work.
+  outcome:
+    headline: Led directly to revenue
+    text: My sales engineering has led directly to revenue for Knapsack.
+
+figma-retokenizer:
+  title: A Figma plugin that updates a brand's variables
+  job: knapsack
+  roles: [knapsack-forward-deployed]
+  client: apparel
+  start: 2025
+  end: 2025
+  areas: [design-systems, full-stack]
+  tech: [figma-plugin-api, figma-variables, typescript, design-tokens]
+  problem: >-
+    The brand was changing how its variables were organized, and its Figma pages still pointed at
+    the old ones.
+  contribution: I was the only builder.
+  approach: >-
+    The plugin lists every variable a page uses, then rewrites the references for fills, strokes,
+    gaps and corner radii. I tested it on their real Figma file, working with their designer every
+    day.
+  steps: [list every variable, map old to new, rewrite references]
+  outcome:
+    headline: Launched successfully
+    text: >-
+      The plugin launched, so code makes the changes that someone would have made by hand, one
+      reference at a time.
+
+pinterest-help-center:
+  title: Search for Pinterest's help center
+  job: phase2
+  roles: [phase2-lead]
+  client: pinterest
+  start: 2018
+  end: 2019
+  areas: [front-end, full-stack]
+  tech: [react, flow, javascript, inbenta, drupal, sass]
+  problem: >-
+    Pinterest's help center was a list of frequently asked questions. People needed to ask in their
+    own words and get to the right article.
+  contribution: >-
+    I was the lead developer, working with an architect at Pinterest. I wrote all the JavaScript and
+    React, did the front-end styling, and integrated the search engine, Inbenta.
+  approach: >-
+    A React front end, typed with Flow, suggests answers from the help center's Drupal content.
+    Inbenta's machine learning matches what people ask to the article that answers it.
+  outcome:
+    headline: Webby nominee for Best Home Page
+    text: >-
+      The site was a 2019 Webby Awards nominee for Best Home Page and an honoree for Best
+      Navigation/Structure.
+
+mac-cosmetics:
+  title: A custom JavaScript framework for M·A·C
+  job: phase2
+  roles: [phase2-senior]
+  client: mac
+  areas: [front-end, architecture]
+  tech: [javascript, sass, lodash, jquery, mustache, drupal]
+  problem: >-
+    The product pages on maccosmetics.com were highly interactive, with complex layouts that had to
+    work on a phone first.
+  contribution: I was the front-end architect, and I wrote the framework out of necessity.
+  outcome:
+    headline: The whole front end was built on it
+    text: The entire front-end application at maccosmetics.com was built on my framework.
+
+jo-malone:
+  title: The Fragrance Combiner for Jo Malone
+  job: phase2
+  roles: [phase2-senior]
+  client: jo-malone
+  areas: [front-end]
+  tech: [javascript, css, drupal]
+  problem: The tool had to work with very limited access to the site's data and tooling.
+  contribution: >-
+    I was a front-end developer on the site. I built the Fragrance Combiner, and refactored a large
+    CSS and JavaScript codebase in a few weeks.
+  outcome:
+    headline: In use for six years
+    text: >-
+      The Fragrance Combiner launched successfully and ran for six years before it was upgraded to
+      React.
+
+estee-lauder:
+  title: A mobile-first rebuild of esteelauder.com
+  job: phase2
+  roles: [phase2-senior]
+  client: estee-lauder
+  areas: [front-end, leadership]
+  tech: [sass, jquery, mustache, grunt, drupal]
+  contribution: I was a senior front-end developer, and I led the front-end team.
+  approach: I brought Atomic Design and modular build practices to the whole process.
+  outcome:
+    headline: Launched, mobile first
+    text: The responsive rebuild launched successfully.
+
+weight-watchers:
+  title: Prototyping and Atomic Design at Weight Watchers
+  job: phase2
+  roles: [phase2-lead, phase2-senior]
+  client: weight-watchers
+  start: 2015
+  end: 2016
+  areas: [front-end, design-systems, leadership]
+  tech: [angular, webpack, sass, pattern-lab, drupal, webdriverio, node-js]
+  contribution: I was the front-end architect, and I led the client's CMS team.
+  approach: >-
+    I wrote code while leading the front-end team, and trained the client's staff in Atomic Design.
+    Editors and visitors got pages made from the same components.
+  outcome:
+    headline: Prototyping became part of their process
+    text: >-
+      Prototyping became a step in how the client delivered work, and their own staff were trained
+      in Atomic Design.
+
+wilson-center:
+  title: A modular front end for the Wilson Center
+  job: phase2
+  roles: [phase2-senior]
+  client: wilson-center
+  areas: [front-end, architecture, leadership]
+  tech: [sass, jquery, grunt, drupal, node-js]
+  contribution: >-
+    I was the front-end architect, and I trained the internal team in front-end practices.
+  approach: >-
+    I worked closely with the back-end team so that all of the markup was modular and easy to keep
+    up in Drupal.
+  outcome:
+    headline: Launched successfully
+    text: The site launched on modular markup, with an internal team trained in how it was built.
+
+particle:
+  title: Particle, an open-source design-system starter
+  job: phase2
+  roles: [phase2-director, phase2-lead]
+  areas: [design-systems, community]
+  tech: [webpack, pattern-lab, twig, sass, tailwind-css, drupal]
+  contribution: I was the top contributor, with more commits than anyone else on the project.
+  approach: >-
+    One starter kit for Drupal, Grav, Pattern Lab and WordPress, so a project could start with its
+    design system instead of adding one later.
+  outcome:
+    headline: 300+ stars on GitHub
+    text: Other people built on it too, including an agency in Europe that ran client sites on it.
+  link:
+    label: github.com/phase2/particle
+    href: https://github.com/phase2/particle
+
+internship-program:
+  title: Phase2's first internship program
+  job: phase2
+  roles: [phase2-lead]
+  areas: [leadership]
+  contribution: I created the program, led it, and taught nearly all of the technical training.
+  approach: Interns learned the same front-end and Drupal tools the company used on client projects.
+  outcome:
+    headline: Ten hires in two rounds
+    text: The first round led to four hires and the second led to six.
+
+sony-music:
+  title: Artist sites for Sony Music
+  job: superstar
+  roles: [superstar-vp]
+  client: sony-music
+  start: 2010
+  end: 2014
+  areas: [front-end, leadership]
+  tech: [drupal, php, javascript, sass, jquery, mysql]
+  contribution: >-
+    I was the main liaison to Sony Music. I also led the theming teams on the larger sites and
+    coordinated quality assurance.
+  approach: >-
+    Each site got its own custom theme, from the HTML, CSS and JavaScript to the PHP templates.
+  outcome:
+    headline: Dozens of artist sites
+    text: >-
+      They include michaeljackson.com, whitneyhouston.com, ozzy.com, kingsofleon.com and
+      avrillavigne.com.
+
+lifebloom-platform:
+  title: Lifebloom, a home for World of Warcraft guilds
+  name: Lifebloom Guild Hosting
+  areas: [full-stack, agents, architecture, community]
+  tech:
+    [
+      react, tanstack-start, effect, elysia, bun, postgresql, playwright, drizzle, tailwind-css,
+      better-auth, discord-api, shadcn-ui, casl, zod, typescript, claude-code, t3-code,
+    ]
+  problem: I wanted one place for everything my guild needs.
+  contribution: I designed the architecture, and I direct the coding agents that build it.
+  approach: >-
+    A guild connects Discord and Battle.net and gets a roster, a raid calendar, loot tracking and
+    recruitment. Every change starts from a written spec, and a second agent reviews each pull
+    request before I merge it.
+  outcome:
+    headline: Live, with many guilds on it
+    text: It hosts many guilds, each with its own permissions and theme, and a lot of people use it.
+  link:
+    label: bloom.rocks
+    href: https://bloom.rocks/
+
+mush-app:
+  title: Mush, group rides for mountain bikers
+  name: Mush
+  start: 2025
+  areas: [full-stack, agents, community]
+  tech:
+    [
+      react, react-native, expo, tanstack-start, xstate, maplibre, elysia, bun, drizzle, postgis,
+      tailwind-css, better-auth, websockets, shadcn-ui, typescript, effect, postgresql, claude-code,
+    ]
+  problem: >-
+    A shuttle ride only works if someone figures out who drives, whose bike goes on which rack, and
+    how many seats are left.
+  contribution: I designed it and built it, by hand at first and then with coding agents.
+  approach: >-
+    Riders add their vehicle, rack and bike once, and Mush works out the shuttle. I rebuilt it in
+    2026 on a new stack. The web app and the native app I'm building share the same logic.
+  outcome:
+    headline: Popular with riders in two states
+    text: Mountain bikers in Washington and Oregon use it to plan their group rides.
+  link:
+    label: mush.bike
+    href: https://mush.bike/
+
+yacolt-burn:
+  title: The site for the Yacolt Burn Experience
+  name: Yacolt Burn Experience
+  client: evergreen
+  start: 2026
+  end: 2026
+  areas: [front-end, community]
+  tech: [astro, netlify, alpine-js, tailwind-css, leaflet]
+  problem: >-
+    A full-day mountain-bike shuttle event needed one place for registration, directions, trails and
+    answers.
+  contribution: I built the site for the Evergreen MTB Alliance's Southwest chapter.
+  approach: >-
+    It's a static site with a live count of the spots claimed and a map of the routes to the
+    trailhead. The background art is by a real artist, Kathryn Jasperson.
+  outcome:
+    headline: More riders than ever before
+    text: We registered more riders through it than the event ever had before.
+  link:
+    label: yacoltburn.bike
+    href: https://yacoltburn.bike/
+
+wow-addons:
+  title: Three World of Warcraft add-ons
+  name: World of Warcraft add-ons
+  start: 2026
+  end: 2026
+  areas: [community]
+  tech: [lua, github-actions]
+  problem: >-
+    In a hard fight, a group needs to know who can protect them, who can get them back up, and
+    whether the healer can heal.
+  contribution: I wrote all three in Lua, my first programming language.
+  approach: >-
+    Each add-on answers one of those questions during the fight. GitHub Actions packages and
+    publishes every release.
+  outcome:
+    headline: Thousands of downloads
+    text: All three are on CurseForge, with thousands of downloads between them.
+  link:
+    label: curseforge.com/members/illepic
+    href: https://www.curseforge.com/members/illepic/projects
+
+downfall-site:
+  title: One guild website, from Drupal 5 to Astro
+  name: Downfall guild site
+  areas: [front-end, community]
+  tech: [drupal, php, alpine-js, astro, netlify]
+  contribution: I've built it and kept it running the whole time.
+  approach: >-
+    It started on Drupal 5, moved to Drupal 6, became a static page with Alpine.js, and is now a
+    static Astro site.
+  outcome:
+    headline: About 17 years online
+    text: The same guild still has its own website, now with almost nothing to maintain.
+  link:
+    label: downfallguild.org
+    href: https://www.downfallguild.org/

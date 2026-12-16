@@ -1,0 +1,58 @@
+# Every title I have held.
+#
+# job    → jobs
+# start  the first year
+# end    the last year; left out while I still hold it
+
+knapsack-forward-deployed:
+  job: knapsack
+  title: Forward-deployed Engineer
+  start: 2025
+
+knapsack-principal:
+  job: knapsack
+  title: Principal Front-end Engineer
+  start: 2021
+  end: 2025
+
+phase2-director:
+  job: phase2
+  title: Director of Engineering, Frontend
+  start: 2018
+  end: 2021
+
+phase2-lead:
+  job: phase2
+  title: Frontend Lead
+  start: 2016
+  end: 2018
+
+phase2-senior:
+  job: phase2
+  title: Senior Developer
+  start: 2014
+  end: 2016
+
+superstar-vp:
+  job: superstar
+  title: VP of Drupal Design and Development
+  start: 2010
+  end: 2014
+
+art-institute-instructor:
+  job: art-institute
+  title: Instructor
+  start: 2011
+  end: 2014
+
+orchestra-director:
+  job: orchestra
+  title: Director of Design and Development
+  start: 2009
+  end: 2010
+
+omega-developer:
+  job: omega
+  title: Web App Developer and Designer
+  start: 2007
+  end: 2008

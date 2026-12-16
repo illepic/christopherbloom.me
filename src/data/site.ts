@@ -193,7 +193,7 @@ export const storybook = {
   cta: 'Open Storybook',
 };
 
-/** The page with every piece of work on it. The pieces are in src/data/library/library.yaml. */
+/** The page with every piece of work on it. The pieces are in src/data/tables/work.yaml. */
 export const workPage = {
   title: 'Work and what came of it',
   text: 'These are features and projects I led or built. Each one starts with its outcome. Pick a subject, a place or a technology to narrow them down, or press a technology on any card.',
@@ -213,13 +213,25 @@ export type CaseStudy = {
   fresh?: boolean;
 };
 
-/** A case study made from a piece of work in the library, so its facts are written once. */
-function caseFrom(id: string): CaseStudy {
+/** A piece of work, by its id. */
+function pieceOf(id: string) {
   const piece = work.find((entry) => entry.id === id);
-  if (!piece) throw new Error(`No piece of work has the id "${id}" (src/data/library/library.yaml)`);
+  if (!piece) throw new Error(`No piece of work has the id "${id}" (src/data/tables/work.yaml)`);
+  return piece;
+}
+
+/** A project's name and link, from its piece of work. */
+const projectFrom = (id: string) => {
+  const { name, link } = pieceOf(id);
+  return { name, link };
+};
+
+/** A case study made from a piece of work, so its facts are written once. */
+function caseFrom(id: string): CaseStudy {
+  const piece = pieceOf(id);
   const rows = [
     { label: 'Constraint', text: piece.problem },
-    { label: 'My role', text: piece.role },
+    { label: 'My role', text: piece.contribution },
     { label: 'Approach', text: piece.approach },
     { label: 'Outcome', text: piece.outcome.text },
   ];
@@ -227,7 +239,7 @@ function caseFrom(id: string): CaseStudy {
     title: piece.title,
     context: [piece.place, piece.period].filter(Boolean).join(' · '),
     rows: rows.filter((row): row is { label: string; text: string } => Boolean(row.text)),
-    flow: piece.flow,
+    flow: piece.steps,
     tags: piece.tech,
   };
 }
@@ -331,9 +343,8 @@ export type SideProject = {
 
 export const sideProjects: SideProject[] = [
   {
-    name: 'Lifebloom Guild Hosting',
+    ...projectFrom('lifebloom-platform'),
     kind: 'A home for World of Warcraft guilds',
-    link: { label: 'bloom.rocks', href: 'https://bloom.rocks/' },
     text: [
       "I wanted one place for everything my guild needs, so I built it. A guild connects its Discord server and Battle.net, and gets a roster that stays current, a raid calendar with sign-ups, raid progress from Warcraft Logs, loot and DKP tracking, recruitment with applications and officer votes, and a Discord bot. It hosts many guilds, each with its own permissions and theme. It's live and a lot of people use it.",
       'The whole thing is one Bun process. TanStack Start renders the React front end, Elysia serves the API with types shared end to end, and all the server logic is written in Effect. The data lives in PostgreSQL through Drizzle. Anything that calls an outside service (Battle.net, Warcraft Logs, Discord) runs in a background job queue.',
@@ -343,9 +354,8 @@ export const sideProjects: SideProject[] = [
     featured: true,
   },
   {
-    name: 'Mush',
+    ...projectFrom('mush-app'),
     kind: 'Group rides and shuttles for mountain bikers',
-    link: { label: 'mush.bike', href: 'https://mush.bike/' },
     text: [
       "Mush is where mountain bikers in Washington and Oregon plan group rides. You add your vehicle, rack and bike once. When you RSVP to a ride, Mush works out the shuttle: who drives, whose bike goes on which rack, and how many seats are left. It's a fully featured web app, with event chat, trail maps and trail work parties.",
       "It started in 2025 as an app called Shuttle, on Next.js, tRPC and Prisma. In 2026 I rebuilt it on Bun, TanStack Start, Elysia, Drizzle and Effect, with PostGIS for the trail maps. XState machines run the chat, RSVP and planning flows. I'm building a native app in Expo too, and it shares those machines with the web app. One package generates the mobile theme from the web stylesheet, so the two stay in step.",
@@ -355,9 +365,8 @@ export const sideProjects: SideProject[] = [
     featured: true,
   },
   {
-    name: 'Yacolt Burn Experience',
+    ...projectFrom('yacolt-burn'),
     kind: 'The site for a mountain-bike shuttle day',
-    link: { label: 'yacoltburn.bike', href: 'https://yacoltburn.bike/' },
     text: [
       "The Yacolt Burn Experience is a full-day shuttle event in Yacolt Burn State Forest, organized by the Evergreen MTB Alliance's Southwest chapter. I built its site. It has everything a rider needs on one page: registration with a live count of spots claimed, pricing, the trails, drive times and directions, the history of the forest, sponsors and an FAQ. We registered more riders through it than the event ever had before.",
       "It's a static Astro site hosted on Netlify. Alpine.js handles the interactive parts, a Leaflet map draws the driving routes to the trailhead, and one Netlify Function keeps the registration count. The background artwork is by a real artist, Kathryn Jasperson.",
@@ -366,9 +375,8 @@ export const sideProjects: SideProject[] = [
     featured: true,
   },
   {
-    name: 'World of Warcraft add-ons',
+    ...projectFrom('wow-addons'),
     kind: 'Three add-ons, written in Lua',
-    link: { label: 'curseforge.com/members/illepic', href: 'https://www.curseforge.com/members/illepic/projects' },
     text: [
       "Lua was my first programming language, and I still write it. EmergencyAnnounce tells your group when you use a protective cooldown. WipeInsurance shows a paladin who can get the group back up after a wipe. CantHealAnnounce tells your party when the healer can't heal, and when they can again.",
       'All three are on CurseForge, with thousands of downloads between them. GitHub Actions packages and publishes each release. I also had a pull request merged into the DaylightUI add-on suite.',
@@ -403,9 +411,8 @@ export const sideProjects: SideProject[] = [
     stack: ['Next.js', 'tRPC', 'Prisma', 'YouTube Data API', 'OpenAI API'],
   },
   {
-    name: 'Downfall guild site',
+    ...projectFrom('downfall-site'),
     kind: 'One guild website, about 17 years',
-    link: { label: 'downfallguild.org', href: 'https://www.downfallguild.org/' },
     text: [
       "I've kept my guild's website running for about 17 years. It started on Drupal 5, moved to Drupal 6, became a static page with Alpine.js, and is now a static Astro site. These days it points to the guild's pages on Lifebloom.",
     ],

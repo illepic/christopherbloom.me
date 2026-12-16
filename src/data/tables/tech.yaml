@@ -1,0 +1,114 @@
+# Every technology and method, written once. The value is how it is spelled everywhere.
+
+agent-skills: Agent skills
+alpine-js: Alpine.js
+angular: Angular
+anthropic-api: Anthropic API
+apollo: Apollo
+astro: Astro
+atomic-design: Atomic Design
+auth0: Auth0
+babel: Babel
+better-auth: Better Auth
+bitbucket: Bitbucket
+build-performance: Build performance
+bun: Bun
+casl: CASL
+chai: Chai
+claude-code: Claude Code
+cloudflare: Cloudflare
+code-connect: Code Connect
+component-libraries: Component libraries
+css: CSS
+css-variables: CSS variables
+cursor: Cursor
+design-tokens: Design tokens
+discord-api: Discord API
+docker: Docker
+drizzle: Drizzle
+drupal: Drupal
+effect: Effect
+elm: Elm
+elysia: Elysia
+embedded-delivery: Embedded delivery
+esbuild: esbuild
+expo: Expo
+figma-mcp: Figma MCP
+figma-plugin-api: Figma Plugin API
+figma-rest-api: Figma REST API
+figma-variables: Figma Variables
+flow: Flow
+git: Git
+github: GitHub
+github-actions: GitHub Actions
+github-enterprise: GitHub Enterprise
+gitlab: GitLab
+graphql: GraphQL
+grunt: Grunt
+gulp: Gulp
+handlebars: Handlebars
+hasura: Hasura
+heroku: Heroku
+html: HTML
+html5: HTML5
+immer: Immer
+inbenta: Inbenta
+javascript: JavaScript
+jev: Jev
+jquery: jQuery
+leaflet: Leaflet
+less: Less
+lodash: Lodash
+lua: Lua
+maplibre: MapLibre
+mcp: MCP
+mocha: Mocha
+multi-brand-theming: Multi-brand theming
+mustache: Mustache
+mysql: MySQL
+netlify: Netlify
+next-js: Next.js
+node-js: Node.js
+npm: npm
+oidc: OIDC
+particle: Particle
+pattern-lab: Pattern Lab
+photoshop: Photoshop
+php: PHP
+playwright: Playwright
+pnpm: pnpm
+postgis: PostGIS
+postgresql: PostgreSQL
+react: React
+react-native: React Native
+redux: Redux
+responsive-design: Responsive design
+rxjs: RxJS
+saml: SAML
+sass: Sass
+shadcn-ui: shadcn/ui
+stacked-pull-requests: Stacked pull requests
+stenciljs: StencilJS
+storybook: Storybook
+style-dictionary: Style Dictionary
+subagents: Subagents
+t3-code: T3 Code
+tailwind-css: Tailwind CSS
+tanstack-start: TanStack Start
+tokens-studio: Tokens Studio
+twig: Twig
+typescript: TypeScript
+vagrant: Vagrant
+vercel: Vercel
+vercel-eve: Vercel eve
+vite: Vite
+vitest: Vitest
+vue: Vue
+w3c-design-tokens: W3C design tokens
+web-components: Web components
+web-standards: Web standards
+webdriverio: WebdriverIO
+webpack: webpack
+websockets: WebSockets
+xstate: XState
+zod: Zod

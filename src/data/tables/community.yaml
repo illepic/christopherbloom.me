@@ -1,0 +1,55 @@
+# Talks, podcasts, writing, mentoring and volunteering.
+
+talks-short:
+  label: Talks
+  text: >-
+    21 conference and meetup talks, including DrupalCon (2016, 2017, 2021), Decoupled Days (2018,
+    2019, 2021) and the Seattle Design Systems Meetup (2024). Since 2021 most of my presenting has
+    been to customers and prospects, in more than 400 meetings.
+
+talks-full:
+  label: Talks
+  text: >-
+    21 conference and meetup talks from 2013 to 2024, including DrupalCon (2016, 2017, 2021),
+    Decoupled Days (2018, 2019, 2021) and the Seattle Design Systems Meetup (2024, design tokens).
+    Since 2021 most of my presenting has been to customers and prospects.
+
+webinars-and-podcast:
+  label: Webinars and podcast
+  text: >-
+    “Systems of Systems and Theming in Design Systems with Brad Frost” (2024), “The Intelligent
+    Product Engine: How MCP Powers Contextual AI Workflows” (2025), “Tokens, Tokens, Tokens” (2026),
+    and host of Design Systems Podcast episode 133.
+
+podcast:
+  label: Podcast
+  text: >-
+    Host of Design Systems Podcast episode 133, on design tokens and governance with a guest from
+    Adobe; guest on episodes 45 and 51.
+
+webinars:
+  label: Webinars
+  text: >-
+    “Accessibility in Design Systems” (2023, organizer and panelist), “Systems of Systems and
+    Theming in Design Systems with Brad Frost” (2024), “The Intelligent Product Engine: How MCP
+    Powers Contextual AI Workflows” (2025) and “Tokens, Tokens, Tokens” (2026).
+
+writing:
+  label: Writing
+  text: “Tokens are the most valuable artifact a design system can provide” (Knapsack blog, 2023).
+
+mentoring-short:
+  label: Mentoring
+  text: >-
+    Volunteer code mentor since 2014: co-organizer of two Portland coding meetups until 2020, then
+    about 300 one-to-one remote sessions.
+
+mentoring-full:
+  label: Mentoring
+  text: >-
+    Volunteer code mentor since 2014. Co-organizer of Mentorship Saturdays (2015 to 2020) and Free
+    Code Camp Portland (2017 to 2020), then about 300 one-to-one remote sessions since 2020.
+
+trail-building:
+  label: Trail building
+  text: Volunteer trail builder in southwest Washington.

@@ -1,0 +1,35 @@
+# Who the work was for, beyond the employer.
+#
+# unnamed  true for one that cannot be named in public; the name then only describes it
+
+pharma:
+  name: A Fortune Global 500 pharmaceutical company
+  unnamed: true
+
+apparel:
+  name: A global apparel brand
+  unnamed: true
+
+pinterest:
+  name: Pinterest
+
+mac:
+  name: M·A·C Cosmetics
+
+jo-malone:
+  name: Jo Malone
+
+estee-lauder:
+  name: Estée Lauder
+
+weight-watchers:
+  name: Weight Watchers
+
+wilson-center:
+  name: Wilson Center
+
+sony-music:
+  name: Sony Music
+
+evergreen:
+  name: Evergreen Mountain Bike Alliance

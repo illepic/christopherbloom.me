@@ -1,9 +1,9 @@
 /**
- * Checks the résumé library, and that nothing private is on its way out.
+ * Checks the site's data, and that nothing private is on its way out.
  *
  *   bun src/data/library/check.ts [built folder…]
  *
- * 1. The library, the public résumé, the example and any private versions all hold together.
+ * 1. The tables, the public résumé, the example and any private versions all hold together.
  * 2. No contact detail, text or id from the private files is in a file git tracks or would add.
  * 3. The same for each built folder named.
  *
@@ -19,15 +19,12 @@ import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { extname, join } from 'node:path';
 import { inflateSync } from 'node:zlib';
 import { parse } from 'yaml';
-import { assemble, assembleHome, buildLibrary } from './assemble';
-import { privateSources, readContact, readVersions } from './versions';
+import { assembleHome, assembleResume, readTables } from './assemble';
+import { homePage, privateSources, publicResume, publicTables, readContact, readVersions } from './versions';
 
-const PUBLIC = 'src/data/library';
 const SKIP = new Set(['.woff', '.woff2', '.ttf', '.otf', '.png', '.jpg', '.jpeg', '.webp', '.avif', '.gif', '.ico']);
 /** Shorter texts, such as "30+" or one word, turn up by chance. */
 const LONG_ENOUGH = 16;
-
-const open = (file: string) => ({ file, text: readFileSync(file, 'utf8') });
 
 /** Undo the ways HTML, scripts and links write a character. */
 const decode = (text: string) =>
@@ -76,7 +73,7 @@ type Secret = { what: string; isIn: (text: string, squashed: string) => boolean 
 
 /** What to look for. */
 function secrets(): Secret[] {
-  const { library, contact, versions } = privateSources();
+  const { tables, contact, versions } = privateSources();
   const found: Secret[] = [];
 
   const details = readContact(contact);
@@ -91,10 +88,9 @@ function secrets(): Secret[] {
     }
   }
 
-  // Versions name public pieces too, so anything the public library says is left out.
-  const isPublic = squash(readdirSync(PUBLIC).filter((file) => file.endsWith('.yaml')).map((file) => open(`${PUBLIC}/${file}`).text).join('\n'));
-  for (const source of [library, ...versions.map((version) => version.source)]) {
-    if (!source) continue;
+  // Versions name public rows too, so anything the public files say is left out.
+  const isPublic = squash([...publicTables(), publicResume('public'), publicResume('example'), homePage()].map(({ text }) => text).join('\n'));
+  for (const source of [...tables, ...versions.map((version) => version.source)]) {
     for (const { at, text } of strings(parse(source.text, { schema: 'failsafe' }))) {
       const squashed = squash(text);
       if (squashed.length < LONG_ENOUGH || isPublic.includes(squashed)) continue;
@@ -120,13 +116,13 @@ const filesIn = (folder: string) =>
     .map((entry) => join(entry.parentPath, entry.name));
 
 try {
-  const library = buildLibrary(open(`${PUBLIC}/library.yaml`));
-  const base = open(`${PUBLIC}/public.yaml`);
-  assemble(library, base);
-  assemble(library, open(`${PUBLIC}/example.yaml`), base);
-  assembleHome(library, open(`${PUBLIC}/home.yaml`));
+  const data = readTables(publicTables());
+  const base = publicResume('public');
+  assembleResume(data, base);
+  assembleResume(data, publicResume('example'), base);
+  assembleHome(data, homePage());
   const versions = readVersions();
-  console.log(`pass  the library, the public résumé, the example and ${versions.length} private version${versions.length === 1 ? '' : 's'}`);
+  console.log(`pass  the tables, the public résumé, the example and ${versions.length} private version${versions.length === 1 ? '' : 's'}`);
 
   const wanted = secrets();
   const places: [string, string[]][] = process.argv.slice(2).map((folder) => [folder, filesIn(folder)]);

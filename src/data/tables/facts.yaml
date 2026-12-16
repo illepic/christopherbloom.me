@@ -1,0 +1,34 @@
+# Numbers worth showing.
+#
+# work  → work, the piece the number comes from
+
+phase2-engineers:
+  value: 20+
+  text: engineers in the group I led at Phase2
+
+internship-hires:
+  value: 10
+  text: hires from the internship program I created
+  work: internship-program
+
+talks:
+  value: 21
+  text: conference and meetup talks
+
+colleague-reviews:
+  value: 1,000+
+  text: pull requests reviewed for my colleagues
+
+type-errors:
+  value: 2,263 to 0
+  text: type errors in the Knapsack application
+  work: strict-typescript
+
+build-time:
+  value: 240 s to 5 s
+  text: build time for a Global 500 customer
+  work: build-speed
+
+years-building:
+  value: ~20
+  text: years building for the web

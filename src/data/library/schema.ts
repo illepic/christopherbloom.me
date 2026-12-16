@@ -1,131 +1,97 @@
 /**
- * The shapes of the YAML files in the résumé library.
- * Objects are strict, so a misspelled field is reported instead of ignored.
+ * The shape of a row in each table, the links between tables, and the shape of the files that pick
+ * rows to show. Objects are strict, so a misspelled field is reported instead of ignored.
  */
 import { z } from 'astro/zod';
 
-const ID = '[a-z][a-z0-9]*(?:-[a-z0-9]+)*';
+const text = z.string().min(1, 'is empty');
+const texts = z.array(text).min(1, 'is empty');
+/** An id, and the key of every row. */
+export const id = z.string().regex(/^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/, 'an id is lower-case words joined by hyphens, starting with a letter');
+const ids = z.array(id).min(1, 'is empty');
+const year = z.string().regex(/^\d{4}$/, 'a year has four digits');
+const link = z.strictObject({ label: text, href: z.url() });
 
-const id = z.string().regex(new RegExp(`^${ID}$`), 'an id is lower-case words joined by hyphens, starting with a letter');
+/** One row of each table. A table is `src/data/tables/<name>.yaml`: rows by id. */
+export const rows = {
+  links: link,
+  jobs: z.strictObject({ org: text, place: text.optional(), about: text.optional(), summary: text.optional() }),
+  roles: z.strictObject({ job: id, title: text, start: year, end: year.optional() }),
+  clients: z.strictObject({ name: text, unnamed: z.literal('true').optional() }),
+  areas: text,
+  tech: text,
+  work: z.strictObject({
+    title: text,
+    name: text.optional(),
+    job: id.optional(),
+    roles: ids.optional(),
+    client: id.optional(),
+    start: year.optional(),
+    end: year.optional(),
+    areas: ids,
+    tech: ids.optional(),
+    problem: text.optional(),
+    contribution: text,
+    approach: text.optional(),
+    steps: texts.optional(),
+    outcome: z.strictObject({ headline: text, text }),
+    link: link.optional(),
+  }),
+  duties: z.strictObject({ job: id.optional(), work: ids.optional(), text }),
+  facts: z.strictObject({ value: text, text, work: id.optional() }),
+  summaries: text,
+  strengths: text,
+  community: z.strictObject({ label: text, text }),
+  education: z.strictObject({ degree: text, school: text }),
+  nonprofit: z.strictObject({ role: text, org: text }),
+};
+export type TableName = keyof typeof rows;
+export type Row<Name extends TableName> = z.output<(typeof rows)[Name]>;
 
-/** An id, or `id/wording` for one wording of a text that has several. */
-const ref = z
-  .string()
-  .regex(
-    new RegExp(`^${ID}(?:/${ID})?$`),
-    'expected an id (lower-case words joined by hyphens), or `id/wording`. To write a new text, put it after an id',
-  );
+/** Every field that holds ids, and the table they are in. */
+export const references: { table: TableName; field: string; to: TableName }[] = [
+  { table: 'roles', field: 'job', to: 'jobs' },
+  { table: 'work', field: 'job', to: 'jobs' },
+  { table: 'work', field: 'roles', to: 'roles' },
+  { table: 'work', field: 'client', to: 'clients' },
+  { table: 'work', field: 'areas', to: 'areas' },
+  { table: 'work', field: 'tech', to: 'tech' },
+  { table: 'duties', field: 'job', to: 'jobs' },
+  { table: 'duties', field: 'work', to: 'work' },
+  { table: 'facts', field: 'work', to: 'work' },
+];
 
-const line = z.string().min(1, 'is empty');
-const lines = z.array(line).min(1, 'is empty');
+/** The one file that is not a table. */
+export const personSchema = z.strictObject({ name: text, location: text });
 
-/** One text, or several named wordings of it. The first is the one used unless another is asked for. */
-const wordings = z.union([
-  line,
-  z.record(id, line).refine((named) => Object.keys(named).length > 0, 'needs at least one wording'),
-]);
-
-/** A list item or value that writes one piece down under its id. */
-const defines = <Value extends z.ZodType>(key: typeof id, value: Value) =>
-  z
-    .record(key, value)
-    .refine((entry) => Object.keys(entry).length === 1, 'one id here; is the indentation right, or a list dash missing?');
-
-const link = z.strictObject({ label: line, href: z.url() });
-
-/** The public library and the private one have this same shape, and either can leave sections out. */
-export const librarySchema = z
-  .strictObject({
-    person: z.strictObject({ name: line, location: line }),
-    links: z.record(id, link),
-    summary: z.record(ref, wordings),
-    strengths: z.record(id, line),
-    facts: z.record(id, z.strictObject({ value: line, text: line })),
-    jobs: z.record(
-      id,
-      z.strictObject({
-        org: line,
-        place: line.optional(),
-        period: line,
-        about: line.optional(),
-        roles: z.array(z.strictObject({ title: line, period: line.optional() })).min(1, 'is empty'),
-      }),
-    ),
-    areas: z.record(id, line),
-    /** Features and projects. None gets in without its outcome. */
-    work: z.record(
-      id,
-      z.strictObject({
-        title: line,
-        // Left out for a project of my own.
-        job: id.optional(),
-        // Shown instead of the employer's name.
-        place: line.optional(),
-        period: line.optional(),
-        areas: z.array(id).min(1, 'is empty'),
-        line: wordings.optional(),
-        problem: line.optional(),
-        role: line,
-        approach: line.optional(),
-        outcome: z.strictObject({ headline: line, text: line }),
-        flow: lines.optional(),
-        tech: lines.optional(),
-        link: link.optional(),
-      }),
-    ),
-    blocks: z.record(
-      id,
-      z.strictObject({
-        job: id,
-        title: line.optional(),
-        duties: z.array(z.union([ref, defines(ref, wordings)])).min(1, 'is empty'),
-        // An id of a list written elsewhere, a list, or a list with an id so others can use it.
-        tech: z.union([id, lines, defines(id, lines)]),
-      }),
-    ),
-    // In these two, `id/wording: text` adds a wording to a piece written elsewhere.
-    projects: z.record(
-      ref,
-      z.union([line, z.strictObject({ name: line, link: link.optional(), text: wordings, tech: lines })]),
-    ),
-    community: z.record(ref, z.union([line, z.strictObject({ label: line, text: wordings })])),
-    earlier: z.record(id, z.strictObject({ org: line, title: line, period: line, note: line.optional() })),
-    education: z.record(id, line),
-    nonprofit: z.record(id, line),
-  })
-  .partial();
-
-/** A version of the résumé: the words only it has, and ordered lists of ids. */
-export const versionSchema = z.strictObject({
-  headline: line,
-  tagline: line,
-  links: z.array(id).min(1, 'is empty').optional(),
-  summary: z.array(ref).optional(),
+/** A version of the résumé: its headline, and the ids to show, in order. */
+export const resumeSchema = z.strictObject({
+  headline: text,
+  tagline: text,
+  links: ids.optional(),
+  summaries: z.array(id).optional(),
   strengths: z.array(id).optional(),
   facts: z.array(id).optional(),
-  blocks: z
+  /** Jobs in full. */
+  jobs: z
     .array(
-      z.union([
-        id,
-        z.strictObject({
-          block: id,
-          title: line.optional(),
-          duties: z.array(ref).min(1, 'is empty').optional(),
-          tech: z.union([id, lines]).optional(),
-        }),
-      ]),
+      z.strictObject({
+        job: id,
+        sections: z.array(z.strictObject({ title: text.optional(), duties: ids, tech: ids })).min(1, 'is empty'),
+      }),
     )
     .optional(),
+  /** Jobs on one line each. */
   earlier: z.array(id).optional(),
-  projects: z.array(ref).optional(),
-  community: z.array(ref).optional(),
+  projects: z.array(z.strictObject({ duty: id, tech: ids })).optional(),
+  community: z.array(id).optional(),
   education: z.array(id).optional(),
   nonprofit: z.array(id).optional(),
   pages: z.coerce.number().int().min(1).optional(),
 });
 
 /** What the home page picks for itself. */
-export const homeSchema = z.strictObject({ facts: z.array(id), community: z.array(ref) });
+export const homeSchema = z.strictObject({ facts: z.array(id), community: z.array(id) });
 
 /** The private contact details. */
-export const contactSchema = z.strictObject({ email: z.email(), phone: line.optional() });
+export const contactSchema = z.strictObject({ email: z.email(), phone: text.optional() });

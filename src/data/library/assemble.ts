@@ -1,87 +1,33 @@
 /**
- * Turns the YAML library into résumés. Everything here takes text and returns data, with no
- * file access, because Storybook also runs it in the browser.
+ * Joins the tables into what the résumés and pages show. Everything here takes text and returns
+ * data, with no file access, because Storybook also runs it in the browser.
  *
- * A mistake in the YAML stops the build with the file and the id. Each step collects all of
- * its problems first, so one run shows them together.
+ * A mistake in the YAML stops the build with the file and the id. Each step collects all of its
+ * problems first, so one run shows them together.
  */
 import { parseDocument } from 'yaml';
-import type { z } from 'astro/zod';
-import type { Resume, Work, WorkPiece } from '../resume';
-import { homeSchema, librarySchema, versionSchema } from './schema';
+import { z } from 'astro/zod';
+import type { Job, Resume, WorkPiece } from '../resume';
+import { homeSchema, id, personSchema, references, resumeSchema, rows, type Row, type TableName } from './schema';
 
 /** A YAML file: its path, for messages, and what is in it. */
 export type Source = { file: string; text: string };
 
-type LibraryFile = z.output<typeof librarySchema>;
-type Piece<Section extends Exclude<keyof LibraryFile, 'person'>> = NonNullable<LibraryFile[Section]>[string];
-
-/** The texts that can have several wordings. */
-type Texts = Map<string, Map<string, string>>;
-
-/** What messages call one item of each kind. */
-const NOUN = {
-  links: 'link',
-  summary: 'summary paragraph',
-  strengths: 'strength',
-  facts: 'fact',
-  jobs: 'job',
-  areas: 'area',
-  work: 'piece of work',
-  blocks: 'block',
-  duties: 'duty',
-  tech: 'technology list',
-  projects: 'project',
-  community: 'community row',
-  earlier: 'earlier job',
-  education: 'education line',
-  nonprofit: 'nonprofit line',
-};
-type Kind = keyof typeof NOUN;
-
-export type Library = {
-  person: { name: string; location: string };
-  links: Map<string, Piece<'links'>>;
-  strengths: Map<string, string>;
-  facts: Map<string, Piece<'facts'>>;
-  jobs: Map<string, Piece<'jobs'>>;
-  areas: Map<string, string>;
-  work: Map<string, Piece<'work'>>;
-  /** Duties as references; technologies as a list, or the id of one. */
-  blocks: Map<string, { job: string; title?: string; duties: string[]; tech: string | string[] }>;
-  tech: Map<string, string[]>;
-  projects: Map<string, Omit<Resume['projects'][number], 'text'>>;
-  community: Map<string, { label: string }>;
-  earlier: Map<string, Piece<'earlier'>>;
-  education: Map<string, string>;
-  nonprofit: Map<string, string>;
-  texts: Record<'summary' | 'duties' | 'projects' | 'community', Texts>;
-};
+export type Tables = { [Name in TableName]: Map<string, Row<Name>> };
+export type Data = { person: z.output<typeof personSchema>; tables: Tables };
 
 function stopOn(problems: string[]) {
-  if (problems.length > 0) throw new Error(`Résumé library\n${problems.map((problem) => `  - ${problem}`).join('\n')}`);
+  if (problems.length > 0) throw new Error(`Site data\n${problems.map((problem) => `  - ${problem}`).join('\n')}`);
 }
 
 /** Schema problems in plain words. Values are never repeated, because some of these files are private. */
-function explain(issues: readonly z.core.$ZodIssue[], path: PropertyKey[] = []): string[] {
-  return issues.flatMap((issue) => {
-    const at = [...path, ...issue.path];
-    const say = (text: string) => [[...at.map((key) => (typeof key === 'number' ? `item ${key + 1}` : String(key))), text].join(': ')];
-
-    if (issue.code === 'unrecognized_keys') {
-      return say(`no field is called ${issue.keys.map((key) => `"${key}"`).join(' or ')} here`);
-    }
-    if (issue.code === 'invalid_key') return say(issue.issues[0]?.message ?? issue.message);
-    if (issue.code === 'invalid_union') {
-      // Report on the alternative that has the right type, if one does.
-      const close = issue.errors.find((errors) => !errors.some((error) => error.code === 'invalid_type' && error.path.length === 0));
-      if (close) return explain(close, at);
-      const missing = issue.errors.flat().some((error) => error.message.endsWith('received undefined'));
-      return say(missing ? 'missing' : 'this is not a shape that fits here (see the README in src/data/library)');
-    }
-    return say(issue.message.endsWith('received undefined') ? 'missing' : issue.message);
+const explain = (issues: readonly z.core.$ZodIssue[]): string[] =>
+  issues.map((issue) => {
+    let say = issue.message.endsWith('received undefined') ? 'missing' : issue.message;
+    if (issue.code === 'unrecognized_keys') say = `no field is called ${issue.keys.map((key) => `"${key}"`).join(' or ')} here`;
+    if (issue.code === 'invalid_key') say = issue.issues[0]?.message ?? issue.message;
+    return [...issue.path.map((key) => (typeof key === 'number' ? `item ${key + 1}` : String(key))), say].join(': ');
   });
-}
 
 /**
  * Parse one file and check its shape. `secret` keeps the file's text out of syntax errors,
@@ -102,230 +48,174 @@ export function read<Schema extends z.ZodType>({ file, text }: Source, schema: S
   return result.data as z.output<Schema>;
 }
 
-/** Look an id up, or note that it does not exist and which ones do. */
-function find<Value>(from: Map<string, Value>, id: string, kind: Kind, where: string, problems: string[]): Value | undefined {
-  const found = from.get(id);
-  if (found === undefined) {
-    problems.push(`${where}: no ${NOUN[kind]} has the id "${id}". There is: ${[...from.keys()].join(', ')}`);
-  }
-  return found;
-}
-
-/** The same for a text, where `ref` is `id` or `id/wording`. */
-function findText(texts: Texts, ref: string, kind: Kind, where: string, problems: string[]): string {
-  const [id, name] = ref.split('/');
-  const named = find(texts, id, kind, where, problems);
-  if (!named) return '';
-  const text = name ? named.get(name) : [...named.values()][0];
-  if (text === undefined) {
-    problems.push(`${where}: the ${NOUN[kind]} "${id}" has no wording "${name}". There is: ${[...named.keys()].join(', ')}`);
-  }
-  return text ?? '';
-}
+const nameOf = (file: string) => file.replace(/^.*\//, '').replace(/\.ya?ml$/, '');
+const list = (value: unknown) => (value === undefined ? [] : [value].flat()) as string[];
 
 /**
- * Read one or more library files as one library. A second file can add pieces, and add wordings
- * to the pieces of the first, but it cannot replace anything.
+ * Read the table files and check every link between them. Two files can have the same name, one
+ * public and one private: their rows go in one table, and neither can replace a row of the other.
  */
-export function buildLibrary(...sources: Source[]): Library {
+export function readTables(sources: Source[]): Data {
   const problems: string[] = [];
-  const definedAt = new Map<string, string>();
-  const laterWordings: (() => void)[] = [];
-  let person: Library['person'] | undefined;
-
-  const library: Omit<Library, 'person'> = {
-    links: new Map(),
-    strengths: new Map(),
-    facts: new Map(),
-    jobs: new Map(),
-    areas: new Map(),
-    work: new Map(),
-    blocks: new Map(),
-    tech: new Map(),
-    projects: new Map(),
-    community: new Map(),
-    earlier: new Map(),
-    education: new Map(),
-    nonprofit: new Map(),
-    texts: { summary: new Map(), duties: new Map(), projects: new Map(), community: new Map() },
-  };
-
-  /** Ids are unique within their kind, across all files. */
-  const isNew = (kind: Kind, id: string, where: string) => {
-    const first = definedAt.get(`${kind} ${id}`);
-    if (first) problems.push(`${where}: the ${NOUN[kind]} "${id}" is already written in ${first}`);
-    else definedAt.set(`${kind} ${id}`, where);
-    return !first;
-  };
-
-  const add = <Value>(into: Map<string, Value>, kind: Kind, id: string, value: Value, where: string) => {
-    if (isNew(kind, id, where)) into.set(id, value);
-  };
-
-  const addText = (kind: keyof Library['texts'], ref: string, text: string | Record<string, string>, where: string) => {
-    const texts = library.texts[kind];
-    if (!ref.includes('/')) {
-      add(texts, kind, ref, new Map(Object.entries(typeof text === 'string' ? { main: text } : text)), where);
-      return;
-    }
-    const [id, name] = ref.split('/');
-    if (typeof text !== 'string') {
-      problems.push(`${where}: "${ref}" is one wording, so it takes one text`);
-      return;
-    }
-    // The piece itself may come later in the file, so wordings wait until every piece is in.
-    laterWordings.push(() => {
-      const named = find(texts, id, kind, where, problems);
-      if (named?.has(name)) problems.push(`${where}: the ${NOUN[kind]} "${id}" already has a wording "${name}"`);
-      else named?.set(name, text);
-    });
-  };
+  const writtenIn = new Map<string, string>();
+  const tables = Object.fromEntries(Object.keys(rows).map((name) => [name, new Map()])) as unknown as Tables;
+  let person: Data['person'] | undefined;
 
   for (const source of sources) {
-    const { file } = source;
-    const data = read(source, librarySchema);
-
-    if (data.person && person) problems.push(`${file}: person: already written in ${sources[0].file}`);
-    person ??= data.person;
-
-    for (const kind of ['strengths', 'education', 'nonprofit'] as const) {
-      for (const [id, value] of Object.entries(data[kind] ?? {})) add(library[kind], kind, id, value, `${file}: ${kind}`);
+    const name = nameOf(source.file);
+    if (name === 'person') {
+      person = read(source, personSchema);
+      continue;
     }
-    for (const [id, value] of Object.entries(data.links ?? {})) add(library.links, 'links', id, value, `${file}: links`);
-    for (const [id, value] of Object.entries(data.facts ?? {})) add(library.facts, 'facts', id, value, `${file}: facts`);
-    for (const [id, value] of Object.entries(data.jobs ?? {})) add(library.jobs, 'jobs', id, value, `${file}: jobs`);
-    for (const [id, value] of Object.entries(data.areas ?? {})) add(library.areas, 'areas', id, value, `${file}: areas`);
-    for (const [id, piece] of Object.entries(data.work ?? {})) {
-      const where = `${file}: work`;
-      add(library.work, 'work', id, piece, where);
-      // Its line is a duty, so a block or a version of the résumé can list the piece by its id.
-      if (piece.line) addText('duties', id, piece.line, where);
-      else if (piece.job) problems.push(`${where}: ${id}: needs a \`line\`, so the résumé can use it`);
+    if (!(name in rows)) {
+      problems.push(`${source.file}: no table is called "${name}". There is: ${Object.keys(rows).join(', ')}`);
+      continue;
     }
-    for (const [id, value] of Object.entries(data.earlier ?? {})) add(library.earlier, 'earlier', id, value, `${file}: earlier`);
-    for (const [ref, text] of Object.entries(data.summary ?? {})) addText('summary', ref, text, `${file}: summary`);
-
-    for (const kind of ['projects', 'community'] as const) {
-      const where = `${file}: ${kind}`;
-      for (const [ref, piece] of Object.entries(data[kind] ?? {})) {
-        if (typeof piece === 'string') {
-          if (ref.includes('/')) addText(kind, ref, piece, where);
-          else problems.push(`${where}: ${ref}: needs its fields, not only a text`);
-        } else if (ref.includes('/')) {
-          problems.push(`${where}: "${ref}" is one wording, so it takes one text`);
-        } else {
-          const { text, ...rest } = piece;
-          if (!isNew(kind, ref, where)) continue;
-          (library[kind] as Map<string, typeof rest>).set(ref, rest);
-          library.texts[kind].set(ref, new Map(Object.entries(typeof text === 'string' ? { main: text } : text)));
-        }
-      }
+    for (const [key, row] of Object.entries(read(source, z.record(id, rows[name as TableName])))) {
+      const first = writtenIn.get(`${name} ${key}`);
+      if (first) problems.push(`${source.file}: "${key}" is already in ${first}`);
+      else (tables[name as TableName] as Map<string, unknown>).set(key, row);
+      writtenIn.set(`${name} ${key}`, source.file);
     }
+  }
+  const at = (table: TableName, id: string) => `${writtenIn.get(`${table} ${id}`)}: ${id}`;
 
-    for (const [id, block] of Object.entries(data.blocks ?? {})) {
-      const where = `${file}: blocks: ${id}`;
-      const duties = block.duties.map((duty) => {
-        if (typeof duty === 'string') return duty;
-        const [ref, text] = Object.entries(duty)[0];
-        addText('duties', ref, text, where);
-        return ref;
-      });
-      let { tech } = block;
-      if (typeof tech !== 'string' && !Array.isArray(tech)) {
-        const [techId, items] = Object.entries(tech)[0];
-        add(library.tech, 'tech', techId, items, where);
-        tech = techId;
-      }
-      add(library.blocks, 'blocks', id, { ...block, duties, tech }, `${file}: blocks`);
+  for (const { table, field, to } of references) {
+    for (const [id, row] of tables[table]) {
+      for (const ref of list((row as Record<string, unknown>)[field])) find(tables, to, ref, `${at(table, id)}: ${field}`, problems);
     }
   }
 
-  for (const addWording of laterWordings) addWording();
-
-  for (const [id, piece] of library.work) {
-    const where = `${definedAt.get(`work ${id}`)}: ${id}`;
-    if (piece.job) find(library.jobs, piece.job, 'jobs', `${where}: job`, problems);
-    for (const area of piece.areas) find(library.areas, area, 'areas', `${where}: areas`, problems);
+  for (const table of ['roles', 'work'] as const) {
+    for (const [id, { start, end }] of tables[table]) {
+      if (end && !start) problems.push(`${at(table, id)}: has an \`end\` and no \`start\``);
+      if (end && start && end < start) problems.push(`${at(table, id)}: ends before it starts`);
+    }
+  }
+  for (const id of tables.jobs.keys()) {
+    if (rolesAt(tables, id).length === 0) problems.push(`${at('jobs', id)}: no row in roles has this job`);
+  }
+  for (const [id, { job, roles = [] }] of tables.work) {
+    for (const role of roles) {
+      const held = tables.roles.get(role);
+      if (held && held.job !== job) problems.push(`${at('work', id)}: roles: "${role}" is a role at ${held.job}, and this work has ${job ? `the job ${job}` : 'no job'}`);
+    }
+  }
+  for (const [id, duty] of tables.duties) {
+    if (!duty.job && !duty.work) problems.push(`${at('duties', id)}: needs a \`job\` or \`work\``);
+    if (new Set(jobsOf(tables, duty)).size > 1) problems.push(`${at('duties', id)}: its links lead to different jobs`);
   }
 
-  // Every block has to hold together, whether or not a version uses it.
-  for (const [id, block] of library.blocks) {
-    const where = `${definedAt.get(`blocks ${id}`)}: ${id}`;
-    find(library.jobs, block.job, 'jobs', `${where}: job`, problems);
-    for (const ref of block.duties) findText(library.texts.duties, ref, 'duties', `${where}: duties`, problems);
-    if (typeof block.tech === 'string') find(library.tech, block.tech, 'tech', `${where}: tech`, problems);
-  }
-
-  if (!person) problems.push(`${sources.map(({ file }) => file).join(', ')}: person: missing`);
+  if (!person) problems.push('person.yaml: missing');
   stopOn(problems);
-  return { person: person!, ...library };
+  return { person: person!, tables };
 }
 
-/** Put a version together. Sections it leaves out come from `fallback`, the public résumé. */
-export function assemble(library: Library, source: Source, fallback?: Source): Resume {
+/** Look a row up, or note that it does not exist and which ones do. */
+function find<Name extends TableName>(tables: Tables, table: Name, id: string, where: string, problems: string[]) {
+  const row = tables[table].get(id) as Row<Name> | undefined;
+  if (row === undefined) problems.push(`${where}: "${id}" is not in ${table}. There is: ${[...tables[table].keys()].join(', ')}`);
+  return row;
+}
+
+/** The titles held at a job, newest first. */
+const rolesAt = (tables: Tables, job: string) =>
+  [...tables.roles.values()].filter((role) => role.job === job).sort((a, b) => Number(b.start) - Number(a.start));
+
+/** The jobs a duty's links lead to. Work of my own has none. */
+const jobsOf = (tables: Tables, duty: Row<'duties'>) => [...list(duty.job), ...(duty.work ?? []).map((id) => tables.work.get(id)?.job)];
+
+const years = (start: string, end?: string) => (end === start ? start : `${start} to ${end ?? 'present'}`);
+
+/** A job's years run from its first role to its last. */
+function jobYears(roles: Row<'roles'>[]) {
+  const ends = roles.flatMap(({ end }) => end ?? []).sort();
+  return years(roles.at(-1)!.start, ends.length < roles.length ? undefined : ends.at(-1));
+}
+
+/** Put a version of the résumé together. Sections it leaves out come from `fallback`, the public one. */
+export function assembleResume({ person, tables }: Data, source: Source, fallback?: Source): Resume {
   const { file } = source;
-  const version = { ...(fallback && read(fallback, versionSchema)), ...read(source, versionSchema) };
+  const version = { ...(fallback && read(fallback, resumeSchema)), ...read(source, resumeSchema) };
   const problems: string[] = [];
 
-  /** The pieces a section lists, in its order. */
-  const pick = <Item>(section: Exclude<keyof typeof version, 'headline' | 'tagline' | 'pages' | 'blocks'>, get: (ref: string, where: string) => Item) => {
-    const refs = version[section];
-    const where = `${file}: ${section}`;
-    if (!refs) problems.push(`${where}: missing`);
-    const listed = new Set<string>();
-    return (refs ?? []).map((ref) => {
-      if (listed.has(ref)) problems.push(`${where}: "${ref}" is listed twice`);
-      listed.add(ref);
-      return get(ref, where);
-    });
+  /** What a section lists. */
+  const listed = <Section extends 'links' | 'summaries' | 'strengths' | 'facts' | 'jobs' | 'earlier' | 'projects' | 'community' | 'education' | 'nonprofit'>(
+    section: Section,
+  ) => {
+    const items = version[section];
+    if (!items) problems.push(`${file}: ${section}: missing`);
+    const keys = (items ?? []).map((item) => (typeof item === 'string' ? item : 'job' in item ? item.job : item.duty));
+    for (const key of keys.filter((key, index) => keys.indexOf(key) !== index)) problems.push(`${file}: ${section}: "${key}" is listed twice`);
+    return (items ?? []) as NonNullable<(typeof version)[Section]>;
   };
-  const from = <Value>(pieces: Map<string, Value>, kind: Kind) => (id: string, where: string) =>
-    find(pieces, id, kind, where, problems) as Value;
+  /** The rows a section lists, from the table with the same name. */
+  const pick = <Name extends 'links' | 'summaries' | 'strengths' | 'facts' | 'community' | 'education' | 'nonprofit'>(name: Name) =>
+    listed(name).flatMap((id) => find(tables, name, id, `${file}: ${name}`, problems) ?? []) as Row<Name>[];
+  const techNames = (ids: string[], where: string) => ids.flatMap((id) => find(tables, 'tech', id, `${where}: tech`, problems) ?? []);
 
-  const experience = new Map<string, Resume['experience'][number]>();
-  const usedBlocks = new Set<string>();
-  if (!version.blocks) problems.push(`${file}: blocks: missing`);
-  for (const item of version.blocks ?? []) {
-    const changes = typeof item === 'string' ? { block: item } : item;
-    const where = `${file}: blocks`;
-    const block = find(library.blocks, changes.block, 'blocks', where, problems);
-    if (!block) continue;
-    if (usedBlocks.has(changes.block)) problems.push(`${where}: "${changes.block}" is listed twice`);
-    usedBlocks.add(changes.block);
+  const experience = listed('jobs').flatMap(({ job: id, sections }): Job[] => {
+    const where = `${file}: jobs: ${id}`;
+    const job = find(tables, 'jobs', id, where, problems);
+    if (!job) return [];
+    const roles = rolesAt(tables, id);
+    return [
+      {
+        org: job.org,
+        place: job.place,
+        about: job.about,
+        period: jobYears(roles),
+        // One role has the same years as the job.
+        roles: roles.map(({ title, start, end }) => ({ title, period: roles.length > 1 ? years(start, end) : undefined })),
+        work: sections.map(({ title, duties, tech }) => ({
+          label: title,
+          bullets: duties.flatMap((ref) => {
+            const duty = find(tables, 'duties', ref, `${where}: duties`, problems);
+            if (duty && !jobsOf(tables, duty).includes(id)) problems.push(`${where}: duties: "${ref}" belongs to another job`);
+            return duty?.text ?? [];
+          }),
+          tech: techNames(tech, where),
+        })),
+      },
+    ];
+  });
 
-    const { title, duties, tech } = { ...block, ...changes };
-    const at = `${where}: ${changes.block}`;
-    const work: Work = {
-      label: title,
-      bullets: duties.map((ref) => findText(library.texts.duties, ref, 'duties', `${at}: duties`, problems)),
-      tech: typeof tech === 'string' ? (find(library.tech, tech, 'tech', `${at}: tech`, problems) ?? []) : tech,
-    };
-    // A job comes where its first block is listed, and holds all of its blocks.
-    const job = experience.get(block.job);
-    if (job) job.work.push(work);
-    else experience.set(block.job, { ...library.jobs.get(block.job)!, work: [work] });
-  }
+  const inFull = new Set(version.jobs?.map(({ job }) => job));
+  const earlier = listed('earlier').flatMap((id) => {
+    const where = `${file}: earlier`;
+    if (inFull.has(id)) problems.push(`${where}: "${id}" is already under jobs`);
+    const job = find(tables, 'jobs', id, where, problems);
+    if (!job) return [];
+    const roles = rolesAt(tables, id);
+    return { org: job.org, title: roles.map(({ title }) => title).join(', '), period: jobYears(roles), note: job.summary };
+  });
+
+  const projects = listed('projects').flatMap(({ duty: ref, tech }) => {
+    const where = `${file}: projects`;
+    const duty = find(tables, 'duties', ref, where, problems);
+    if (!duty) return [];
+    if (duty.work?.length !== 1) {
+      problems.push(`${where}: "${ref}" has to be about one piece of work`);
+      return [];
+    }
+    const { name, title, link } = tables.work.get(duty.work[0])!;
+    return { name: name ?? title, link, text: duty.text, tech: techNames(tech, where) };
+  });
 
   const resume: Resume = {
-    ...library.person,
+    ...person,
     headline: version.headline,
     tagline: version.tagline,
-    links: pick('links', from(library.links, 'links')),
-    summary: pick('summary', (ref, where) => findText(library.texts.summary, ref, 'summary', where, problems)),
-    strengths: pick('strengths', from(library.strengths, 'strengths')),
-    highlights: pick('facts', (id, where) => {
-      const fact = find(library.facts, id, 'facts', where, problems);
-      return { value: fact?.value ?? '', text: fact?.text ?? '' };
-    }),
-    experience: [...experience.values()],
-    earlier: pick('earlier', from(library.earlier, 'earlier')),
-    projects: pick('projects', (ref, where) => ({
-      ...library.projects.get(ref.split('/')[0])!,
-      text: findText(library.texts.projects, ref, 'projects', where, problems),
-    })),
-    community: pick('community', (ref, where) => communityRow(library, ref, where, problems)),
-    education: pick('education', from(library.education, 'education')),
-    nonprofit: pick('nonprofit', from(library.nonprofit, 'nonprofit')),
+    links: pick('links'),
+    summary: pick('summaries'),
+    strengths: pick('strengths'),
+    highlights: pick('facts'),
+    experience,
+    earlier,
+    projects,
+    community: pick('community'),
+    education: pick('education').map(({ degree, school }) => `${degree}, ${school}`),
+    nonprofit: pick('nonprofit').map(({ role, org }) => `${role}, ${org}`),
     ...(version.pages && { pages: version.pages }),
   };
   stopOn(problems);
@@ -335,32 +225,38 @@ export function assemble(library: Library, source: Source, fallback?: Source): R
 /** Where a project of my own belongs, next to the employers. */
 const OWN = { id: 'own', label: 'My own projects' };
 
-/** Every piece of work, in the order it is written, with the names its ids stand for. */
-export const assembleWork = (library: Library): WorkPiece[] =>
-  [...library.work].map(([id, { job, place, areas, tech = [], line: _, ...piece }]) => {
-    const where = job ? { id: job, label: library.jobs.get(job)!.org } : OWN;
+/** Every piece of work, in the order of the table, with the names its ids stand for. */
+export const assembleWork = ({ tables }: Data): WorkPiece[] =>
+  [...tables.work].map(([id, row]) => {
+    const { title, name, problem, contribution, approach, steps, outcome, link } = row;
+    const where = row.job ? { id: row.job, label: tables.jobs.get(row.job)!.org } : OWN;
+    const client = row.client ? tables.clients.get(row.client) : undefined;
     return {
-      ...piece,
       id,
+      title,
+      name: name ?? title,
       where,
-      place: place ?? where.label,
-      areas: areas.map((area) => ({ id: area, label: library.areas.get(area)! })),
-      tech,
+      // The title names a client who can be named. The card has to say what the others are.
+      place: client?.unnamed ? client.name : where.label,
+      period: row.start && years(row.start, row.end),
+      areas: row.areas.map((area) => ({ id: area, label: tables.areas.get(area)! })),
+      tech: (row.tech ?? []).map((tech) => tables.tech.get(tech)!),
+      problem,
+      contribution,
+      approach,
+      steps,
+      outcome,
+      link,
     };
   });
 
-function communityRow(library: Library, ref: string, where: string, problems: string[]): Resume['community'][number] {
-  const text = findText(library.texts.community, ref, 'community', where, problems);
-  return { label: library.community.get(ref.split('/')[0])?.label ?? '', text };
-}
-
-/** The pieces the home page picks for itself. */
-export function assembleHome(library: Library, source: Source) {
+/** The rows the home page picks for itself. */
+export function assembleHome({ tables }: Data, source: Source) {
   const { file } = source;
   const picks = read(source, homeSchema);
   const problems: string[] = [];
-  const community = picks.community.map((ref) => communityRow(library, ref, `${file}: community`, problems));
-  const facts = picks.facts.map((id) => find(library.facts, id, 'facts', `${file}: facts`, problems)!);
+  const community = picks.community.flatMap((id) => find(tables, 'community', id, `${file}: community`, problems) ?? []);
+  const facts = picks.facts.flatMap((id) => find(tables, 'facts', id, `${file}: facts`, problems) ?? []);
   stopOn(problems);
   return { community, facts };
 }

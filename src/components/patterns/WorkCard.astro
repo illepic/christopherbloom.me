@@ -40,7 +40,7 @@ const more = [
         <Heading level={2} size="h3" id={`${piece.id}-title`}>{piece.title}</Heading>
       </Stack>
       <Outcome {...piece.outcome} tone={tone} />
-      <Text>{piece.role}</Text>
+      <Text>{piece.contribution}</Text>
       {
         more.length > 0 && (
           <Disclosure label="How it went" description={`How it went: ${piece.title}`}>
@@ -51,7 +51,7 @@ const more = [
                   <Text>{part.text}</Text>
                 </Stack>
               ))}
-              {piece.flow && <Flow steps={piece.flow} />}
+              {piece.steps && <Flow steps={piece.steps} />}
             </Stack>
           </Disclosure>
         )
