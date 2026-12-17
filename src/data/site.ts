@@ -8,7 +8,7 @@ export const hero = {
   eyebrow: 'Portland, Oregon · Forward-deployed Engineer at Knapsack',
   // The words inside [brackets] are set in the brush script.
   title: 'I build design systems and the tools that [put them to work.]',
-  lede: "I've been building for the web since 2007: storefronts for M·A·C, Estée Lauder and Jo Malone, and most of Knapsack's design-token engine, which Fortune 500 teams run in production. I start with a prototype people can click. I've directed a group of more than 20 engineers, and today I direct coding agents, with a separate agent reviewing their work before it merges.",
+  lede: "I've been building for the web since 2007. At Phase2 I directed a group of more than 20 engineers. At Knapsack I built most of the design-token engine that Fortune 500 teams run in production, and led single sign-on for our enterprise customers. I work agent-first: I write the spec, run many coding agents in parallel, and have a separate agent review their work before it merges.",
 };
 
 export const now = {
@@ -269,14 +269,14 @@ export const cases: CaseStudy[] = [
         alt: 'Storybook showing the top of this page in light mode, beside the list of components, with no accessibility violations found',
         caption: 'The top of this page in Storybook, with its accessibility results below it.',
         width: 1600,
-        height: 1129,
+        height: 1200,
       },
       {
         name: 'storybook-dark',
         alt: 'The top of this page in Storybook in dark mode, with its colors changed by the tokens',
         caption: 'The same component in dark mode. Only the token values change.',
         width: 1600,
-        height: 1129,
+        height: 1200,
       },
     ],
     links: [
