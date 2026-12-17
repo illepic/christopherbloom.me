@@ -7,7 +7,6 @@ anthropic-api: Anthropic API
 apollo: Apollo
 astro: Astro
 atomic-design: Atomic Design
-auth0: Auth0
 babel: Babel
 battle-net-api: Battle.net API
 better-auth: Better Auth
@@ -38,6 +37,7 @@ figma-mcp: Figma MCP
 figma-plugin-api: Figma Plugin API
 figma-rest-api: Figma REST API
 figma-variables: Figma Variables
+firebase: Firebase
 flow: Flow
 git: Git
 github: GitHub

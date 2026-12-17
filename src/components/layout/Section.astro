@@ -1,5 +1,8 @@
 ---
-/** A numbered part of the page: a neon number, a heading, a strip of hatching, then the content. */
+/**
+ * A numbered part of the page: a neon number, a heading, a strip of hatching, then the content.
+ * The `action` slot holds a button at the end of the heading's line, or under it where there is no room.
+ */
 import Heading from '../text/Heading.astro';
 import Stripes from '../display/Stripes.astro';
 import Stack from './Stack.astro';
@@ -20,8 +23,11 @@ const { number, title, id, gap = '5' } = Astro.props;
 
 <section class="section" id={id} aria-labelledby={`${id}-title`}>
   <div class="section-head">
-    <span class="section-number" aria-hidden="true">{number}</span>
-    <Heading level={2} id={`${id}-title`}>{title}</Heading>
+    <div class="section-title">
+      <span class="section-number" aria-hidden="true">{number}</span>
+      <Heading level={2} id={`${id}-title`}>{title}</Heading>
+    </div>
+    <slot name="action" />
   </div>
   <div class="section-rule"><Stripes /></div>
   <Stack gap={gap}><slot /></Stack>
@@ -33,6 +39,14 @@ const { number, title, id, gap = '5' } = Astro.props;
   }
 
   .section-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+  }
+
+  .section-title {
     display: flex;
     align-items: center;
     gap: var(--space-3);
@@ -54,7 +68,8 @@ const { number, title, id, gap = '5' } = Astro.props;
       padding-block: var(--space-8);
     }
 
-    .section-head {
+    .section-head,
+    .section-title {
       gap: var(--space-4);
     }
 

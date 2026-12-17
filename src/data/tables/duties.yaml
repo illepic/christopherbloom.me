@@ -27,8 +27,8 @@ read-only-deploys:
 single-sign-on:
   work: [single-sign-on]
   text: >-
-    Led the move of every Knapsack user to Auth0, then single sign-on (SAML, OIDC) with every
-    enterprise customer's identity team.
+    Led the move of the entire sign-in system from Firebase Auth to a top enterprise authentication
+    platform, then built single sign-on (SAML, OIDC) on it for every enterprise customer.
 
 build-speed:
   work: [build-speed]

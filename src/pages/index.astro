@@ -79,7 +79,7 @@ const profiles = resume.links.filter((link) => !link.href.includes('christopherb
       </Section>
 
       <Section number="03" title="Selected work" id="work">
-        <Cluster><Button href="/work/" tone="teal">{workPage.cta}</Button></Cluster>
+        <Button slot="action" href="/work/" tone="teal">{workPage.cta}</Button>
         <Stack gap="6" gapWide="7">
           {
             cases.map((study, index) => (

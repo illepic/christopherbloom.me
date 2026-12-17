@@ -8,7 +8,7 @@ export const hero = {
   eyebrow: 'Portland, Oregon · Forward-deployed Engineer at Knapsack',
   // The words inside [brackets] are set in the brush script.
   title: 'I build design systems and the tools that [put them to work.]',
-  lede: "I've been building for the web since 2007. At Phase2 I directed a group of more than 20 engineers. At Knapsack I built most of the design-token engine that Fortune 500 teams run in production, and led single sign-on for our enterprise customers. I work agent-first: I write the spec, run many coding agents in parallel, and have a separate agent review their work before it merges.",
+  lede: "I've been building for the web since 2007. At Phase2 I directed a group of more than 20 engineers. At Knapsack I built most of the design-token engine that Fortune 500 teams run in production, and led our move to a new authentication platform and enterprise single sign-on. I work agent-first: I write the spec, run many coding agents in parallel, and have a separate agent review their work before it merges.",
 };
 
 export const now = {
@@ -160,6 +160,16 @@ export const disciplines: ComponentProps<typeof IconCard>[] = [
     text: "I built most of Knapsack's design-token engine. I work on component libraries and multi-brand theming in React, web components, Vue and Angular. This site has its own library, and you can open it in Storybook.",
   },
   {
+    icon: 'leadership',
+    title: 'Engineering leadership',
+    text: "I directed a group of more than 20 engineers at Phase2 and created the company's first internship program. At Knapsack I've reviewed more than 1,000 of my colleagues' pull requests, and interviewed, onboarded and mentored new engineers.",
+  },
+  {
+    icon: 'agents',
+    title: 'Agent-first engineering',
+    text: 'I write the spec, run many Claude Code agents in parallel, and have a separate agent review their work before it merges. The results are accurate and production-quality because I wrote this kind of code by hand for two decades.',
+  },
+  {
     icon: 'design-to-code',
     title: 'Design to code, and prototypes',
     text: "I use Figma Variables, the plugin API and the REST API to get what designers define into code without anyone retyping it. At Weight Watchers and Estée Lauder we worked designs out in prototypes long before they went into Drupal.",
@@ -170,19 +180,9 @@ export const disciplines: ComponentProps<typeof IconCard>[] = [
     text: 'I work in strict TypeScript on both sides: React, TanStack Start and Next.js in the browser, and Effect, Elysia, Bun, Drizzle and PostgreSQL on the server.',
   },
   {
-    icon: 'agents',
-    title: 'Agent-first engineering',
-    text: 'I write the spec, run many Claude Code agents in parallel, and have a separate agent review their work before it merges. The results are accurate and production-quality because I wrote this kind of code by hand for two decades.',
-  },
-  {
     icon: 'architecture',
     title: 'Software architecture',
-    text: "I was the front-end architect on maccosmetics.com, a full e-commerce storefront, and on weightwatchers.com. At Knapsack I designed read-only deploys, so one workspace can serve several fixed versions of a site, even behind a customer's firewall.",
-  },
-  {
-    icon: 'leadership',
-    title: 'Engineering leadership',
-    text: "I directed a group of more than 20 engineers at Phase2 and created the company's first internship program. At Knapsack I've reviewed more than 1,000 of my colleagues' pull requests, and interviewed, onboarded and mentored new engineers.",
+    text: "At Knapsack I designed read-only deploys, so one workspace can serve several fixed versions of a site, even behind a customer's firewall. Before that I was the front-end architect on maccosmetics.com, a full e-commerce storefront, and on weightwatchers.com.",
   },
 ];
 
@@ -312,6 +312,45 @@ export const cases: CaseStudy[] = [
     ],
   }),
   caseFrom('figma-retokenizer'),
+  {
+    title: 'How I build with AI coding agents',
+    context: 'Knapsack and my own products · 2026',
+    rows: [
+      {
+        label: 'Constraint',
+        text: 'AI coding agents write a lot of code fast, and some of it is wrong. Someone has to catch that before it merges.',
+      },
+      {
+        label: 'My role',
+        text: "I write the spec, review the agent's plan, and decide what gets merged.",
+      },
+      {
+        label: 'Approach',
+        text: "I start from a written spec and plan, run many agents in parallel, and have a second agent review the first one's work. Strict types, tests and lint rules catch what review misses.",
+      },
+      {
+        label: 'Outcome',
+        text: "At Knapsack, I took the whole application UI from 2,263 type errors to zero under strict TypeScript, in 18 stacked pull requests. I introduced that workflow to the team. On Lifebloom, a product of my own, more than 200 pull requests merged and 387 test files were written in 40 days.",
+      },
+    ],
+    flow: ['spec', 'plan', 'parallel agents', 'agent review', 'merge'],
+    tags: ['Claude Code', 'T3 Code', 'Cursor', 'MCP', 'Strict TypeScript', 'Stacked pull requests'],
+  },
+  caseFrom('particle', {
+    pictures: [
+      {
+        name: 'particle',
+        alt: 'The title slide of my talk on Particle: a purple goat in a space helmet in front of a galaxy, and the words Opinionated tools to build Design Systems',
+        caption: 'The title slide of my talk on Particle',
+        width: 1600,
+        height: 956,
+      },
+    ],
+    links: [
+      { label: 'My slides', href: 'https://slides.com/illepic/particle' },
+      { label: 'Source on GitHub', href: 'https://github.com/phase2/particle' },
+    ],
+  }),
   caseFrom('mac-cosmetics', {
     pictures: [
       {
@@ -345,45 +384,6 @@ export const cases: CaseStudy[] = [
       },
     ],
   }),
-  {
-    title: 'How I build with AI coding agents',
-    context: 'Knapsack and my own products · 2026',
-    rows: [
-      {
-        label: 'Constraint',
-        text: 'AI coding agents write a lot of code fast, and some of it is wrong. Someone has to catch that before it merges.',
-      },
-      {
-        label: 'My role',
-        text: "I write the spec, review the agent's plan, and decide what gets merged.",
-      },
-      {
-        label: 'Approach',
-        text: "I start from a written spec and plan, run many agents in parallel, and have a second agent review the first one's work. Strict types, tests and lint rules catch what review misses.",
-      },
-      {
-        label: 'Outcome',
-        text: "At Knapsack, I took the whole application UI from 2,263 type errors to zero under strict TypeScript, in 18 stacked pull requests. I introduced that workflow to the team. On a product of my own, 264 pull requests merged and 387 test files were written in 40 days.",
-      },
-    ],
-    flow: ['spec', 'plan', 'parallel agents', 'agent review', 'merge'],
-    tags: ['Claude Code', 'T3 Code', 'Cursor', 'MCP', 'Strict TypeScript', 'Stacked pull requests'],
-  },
-  caseFrom('particle', {
-    pictures: [
-      {
-        name: 'particle',
-        alt: 'The title slide of my talk on Particle: a purple goat in a space helmet in front of a galaxy, and the words Opinionated tools to build Design Systems',
-        caption: 'The title slide of my talk on Particle',
-        width: 1600,
-        height: 956,
-      },
-    ],
-    links: [
-      { label: 'My slides', href: 'https://slides.com/illepic/particle' },
-      { label: 'Source on GitHub', href: 'https://github.com/phase2/particle' },
-    ],
-  }),
 ];
 
 export type SideProject = {
@@ -394,7 +394,7 @@ export type SideProject = {
   link?: { label: string; href: string };
   text: string[];
   stack: string[];
-  picture?: Picture;
+  pictures?: Picture[];
   /** The larger projects get a full-width window. */
   featured?: boolean;
 };
@@ -409,12 +409,14 @@ export const sideProjects: SideProject[] = [
       'I build it with coding agents. Every change starts from a written spec and plan, and a second agent reviews each pull request before I merge it.',
     ],
     stack: ['TanStack Start', 'Effect', 'Elysia', 'Bun', 'React', 'Drizzle', 'PostgreSQL', 'Better Auth', 'Discord API', 'Tailwind CSS'],
-    picture: {
-      name: 'lifebloom',
-      alt: "The Lifebloom home page in dark mode: a purple flower in a wreath of leaves, vines down the page, and the headline Your guild gathers in Discord. Here's where it grows.",
-      width: 1600,
-      height: 1000,
-    },
+    pictures: [
+      {
+        name: 'lifebloom',
+        alt: "The Lifebloom home page in dark mode: a purple flower in a wreath of leaves, vines down the page, and the headline Your guild gathers in Discord. Here's where it grows.",
+        width: 1600,
+        height: 1000,
+      },
+    ],
     featured: true,
   },
   {
@@ -426,13 +428,22 @@ export const sideProjects: SideProject[] = [
       'I wrote most of the first month of the rebuild by hand. By July, coding agents were writing nearly all of it under my direction.',
     ],
     stack: ['TanStack Start', 'Elysia', 'Effect', 'Bun', 'Drizzle', 'PostGIS', 'XState', 'Expo', 'React Native', 'MapLibre'],
-    picture: {
-      name: 'mush',
-      alt: "A ride's shuttle plan in Mush: two vehicles side by side, each with its driver, its passengers, the bikes on its rack and the empty places left",
-      caption: 'A shuttle plan. The names are made up.',
-      width: 1600,
-      height: 1304,
-    },
+    pictures: [
+      {
+        name: 'mush',
+        alt: 'The Post Canyon page in Mush, in dark mode: a relief map with green, blue and black trails winding through the hills, and markers for each parking area',
+        caption: 'The trails at Post Canyon, near Hood River, and where to park.',
+        width: 1600,
+        height: 990,
+      },
+      {
+        name: 'mush-dashboard',
+        alt: 'The Mush dashboard in dark mode: a greeting, the next rides, recent activity, a count of bikes, vehicles and racks, and a list of riding friends',
+        caption: 'The dashboard: your next rides, your gear and your crew. The names of the crew are made up.',
+        width: 1600,
+        height: 990,
+      },
+    ],
     featured: true,
   },
   {
@@ -443,12 +454,14 @@ export const sideProjects: SideProject[] = [
       "It's a static Astro site hosted on Netlify. Alpine.js handles the interactive parts, a Leaflet map draws the driving routes to the trailhead, and one Netlify Function keeps the registration count. The background artwork is by a real artist, Kathryn Jasperson.",
     ],
     stack: ['Astro', 'Netlify', 'Alpine.js', 'Tailwind CSS', 'Leaflet', 'Netlify Functions'],
-    picture: {
-      name: 'yacolt-burn',
-      alt: "The Yacolt Burn Experience home page: the name in large rainbow letters over a line drawing of a mountain and forest",
-      width: 1600,
-      height: 1000,
-    },
+    pictures: [
+      {
+        name: 'yacolt-burn',
+        alt: "The Yacolt Burn Experience home page: the name in large rainbow letters over a line drawing of a mountain and forest",
+        width: 1600,
+        height: 1000,
+      },
+    ],
     featured: true,
   },
   {

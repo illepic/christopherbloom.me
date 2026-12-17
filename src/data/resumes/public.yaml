@@ -34,7 +34,7 @@ jobs:
         tech:
           [
             typescript, javascript, react, next-js, node-js, graphql, xstate, postgresql, vitest,
-            playwright, hasura, auth0, apollo, saml, oidc, zod, pnpm, vite,
+            playwright, hasura, apollo, saml, oidc, zod, pnpm, vite,
           ]
 
       - title: Agent-first engineering

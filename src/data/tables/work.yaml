@@ -86,28 +86,31 @@ read-only-deploys:
       Knapsack on their own servers, inside their own network.
 
 single-sign-on:
-  title: Single sign-on for enterprise customers
+  title: A new authentication platform, then enterprise single sign-on
   job: knapsack
   roles: [knapsack-forward-deployed, knapsack-principal]
   start: 2021
-  areas: [architecture, full-stack]
-  tech: [auth0, saml, oidc, typescript, xstate, postgresql]
+  areas: [architecture, full-stack, leadership]
+  tech: [firebase, saml, oidc, typescript, react, xstate, graphql, hasura, postgresql]
   problem: >-
-    Enterprise customers need their people to sign in through the company's own identity provider.
-    Knapsack's first login system had no support for SAML.
+    Enterprise customers need their people to sign in through the company's own identity provider,
+    over SAML or OIDC. Knapsack's sign-in ran on Firebase Auth, which couldn't give us that. The
+    whole platform under it had to change first.
   contribution: >-
-    I was Knapsack's main developer on single sign-on. I led the move of every user to Auth0, then
-    set up sign-in with every enterprise customer's identity team.
+    I was the lead on both parts. I led the move of our entire sign-in system from Firebase Auth
+    to a top enterprise authentication platform. Then I was responsible for building single sign-on
+    on top of it.
   approach: >-
     I compared SAML and OIDC, built a working prototype, and wrote the migration plan before we
-    moved anyone. People type their email first, and the login page sends them to the right identity
-    provider.
-  steps: [email, customer's identity provider, Auth0, workspace]
+    moved anyone. With every user on the new platform, I built single sign-on. People type their
+    email first, and the login page sends them to their own company's identity provider. Then I set
+    it up with each customer's identity team.
+  steps: [Firebase Auth, enterprise platform, SAML + OIDC, customer by customer]
   outcome:
     headline: Every enterprise customer uses it
     text: >-
-      All of Knapsack's users moved to Auth0 in one night, and every enterprise customer now signs
-      in with single sign-on.
+      Every Knapsack user is on the new platform, and every enterprise customer signs in with single
+      sign-on.
 
 build-speed:
   title: A customer's build, from 240 seconds to 5
@@ -141,7 +144,7 @@ ai-engagement:
   start: 2026
   end: 2026
   areas: [agents, design-systems, leadership]
-  tech: [mcp, auth0, design-tokens]
+  tech: [mcp, design-tokens]
   problem: >-
     The customer was building a design system for AI across the whole company. Its AI tools had to
     read the real components and tokens from Knapsack, over MCP. Every connection had to pass
@@ -151,10 +154,10 @@ ai-engagement:
     customer. Colleagues built the MCP server itself.
   approach: >-
     I worked out the sign-in approach with the engineer who runs the customer's gateway. I set up
-    the machine-to-machine access in Auth0 and wrote the guide for connecting through the gateway. I
-    also wrote the script that moved their content out of Figma, and ran working sessions with their
-    developers and their agency to get the first patterns live.
-  steps: [AI tool, customer's gateway, Auth0, Knapsack MCP server, design system]
+    the machine-to-machine access in our enterprise authentication platform and wrote the guide for
+    connecting through the gateway. I also wrote the script that moved their content out of Figma,
+    and ran working sessions with their developers and their agency to get the first patterns live.
+  steps: [AI tool, customer's gateway, authentication platform, Knapsack MCP server, design system]
   outcome:
     headline: Accepted as complete
     text: >-

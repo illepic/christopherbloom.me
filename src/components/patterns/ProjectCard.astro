@@ -1,6 +1,6 @@
 ---
 /**
- * A side project in a window: what it is, where to see it, a picture, a few
+ * A side project in a window: what it is, where to see it, pictures, a few
  * paragraphs and the stack. A featured one fills its row and moves the stack beside the text.
  * On a phone, everything after the first paragraph waits behind a button.
  */
@@ -38,7 +38,7 @@ const [first, ...rest] = project.text;
           <Heading level={3}>{project.name}</Heading>
         </Stack>
         {project.link && <AddressBar href={project.link.href} label={project.link.label} />}
-        {project.picture && <Screenshot picture={project.picture} fit="part" />}
+        {project.pictures?.map((picture) => <Screenshot picture={picture} fit="part" />)}
         <Stack gap="3">
           <Text>{first}</Text>
           {
