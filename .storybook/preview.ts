@@ -1,12 +1,5 @@
 import type { Preview } from '@storybook-astro/framework';
-import '@fontsource/dela-gothic-one/latin-400.css';
-import '@fontsource/knewave/latin-400.css';
-import '@fontsource/monoton/latin-400.css';
-import '@fontsource/silkscreen/latin-400.css';
-import '@fontsource/silkscreen/latin-700.css';
-import '@fontsource-variable/space-grotesk';
-import '@fontsource/space-mono/latin-400.css';
-import '@fontsource/space-mono/latin-700.css';
+import '../src/styles/fonts.css';
 import '../src/styles/global.css';
 import { tokensCss } from '../src/tokens/css';
 

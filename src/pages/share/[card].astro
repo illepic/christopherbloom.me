@@ -1,0 +1,13 @@
+---
+/** The share picture as a page of its own, for `bun run share` to photograph. It is built only when SHARE_CARD=1, so the site never contains it. */
+import type { GetStaticPaths } from 'astro';
+import ShareCard from '../../components/patterns/ShareCard.astro';
+import { shareCard } from '../../data/site';
+import Base from '../../layouts/Base.astro';
+
+export const getStaticPaths = (() => (process.env.SHARE_CARD ? [{ params: { card: 'card' } }] : [])) satisfies GetStaticPaths;
+---
+
+<Base title="Share picture" description="The picture that goes with a link to this site." noindex>
+  <ShareCard {...shareCard} />
+</Base>

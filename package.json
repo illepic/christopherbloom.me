@@ -21,6 +21,7 @@
     "pdf:build": "RESUME_VARIANTS=1 astro build --outDir .pdf-build",
     "pdf:print": "bun scripts/pdf.ts",
     "screens": "bun run build && bun scripts/screenshot.ts",
+    "share": "SHARE_CARD=1 astro build --outDir .share-build && bun scripts/share.ts",
     "pictures": "bun scripts/pictures.ts",
     "browser": "playwright-core install chromium",
     "astro": "astro"

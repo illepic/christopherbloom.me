@@ -12,6 +12,8 @@ One set of content and one set of design tokens produce four things: the home pa
 | Tokens turned into CSS custom properties, with light, dark and print values | `src/tokens/css.ts` |
 | Résumé content and every piece of work with its outcome, in linked tables that every page and version picks from | `src/data/` |
 | Home page content (hero, disciplines, case studies, about) | `src/data/site.ts` |
+| The web fonts, each with a stand-in of the same width so that nothing moves when it arrives | `src/styles/fonts.css` |
+| How long browsers keep each kind of file | `public/_headers` |
 | Components, each with its stories beside it | `src/components/`, one folder per kind |
 | The rules for components, as a script | `scripts/check-components.ts` |
 | Token pages and the welcome page shown in Storybook | `src/stories/` |
@@ -49,6 +51,7 @@ bun run pdf          # build and print every résumé PDF
 bun run check        # types, and the rules for components
 bun run test         # tests for the contact form's server code
 bun run pictures <file> <name>   # the sizes of a screenshot that the site loads
+bun run share        # the picture that goes with a link to the site, public/share.png
 bun run screens      # build, then save screenshots to .screens/ for design review
 ```
 

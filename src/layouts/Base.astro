@@ -1,12 +1,7 @@
 ---
-import '@fontsource/dela-gothic-one/latin-400.css';
-import '@fontsource/knewave/latin-400.css';
-import '@fontsource/monoton/latin-400.css';
-import '@fontsource/silkscreen/latin-400.css';
-import '@fontsource/silkscreen/latin-700.css';
-import '@fontsource-variable/space-grotesk';
-import '@fontsource/space-mono/latin-400.css';
-import '@fontsource/space-mono/latin-700.css';
+import bodyFont from '@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2?url';
+import displayFont from '@fontsource/dela-gothic-one/files/dela-gothic-one-latin-400-normal.woff2?url';
+import '../styles/fonts.css';
 import '../styles/global.css';
 import { tokensCss } from '../tokens/css';
 
@@ -18,6 +13,13 @@ interface Props {
 }
 
 const { title, description, noindex = false } = Astro.props;
+
+// What a link to this page looks like in a message or a post. `bun run share` draws the picture.
+const address = new URL(Astro.url.pathname, Astro.site).href;
+const picture = {
+  url: new URL('/share.png', Astro.site).href,
+  alt: 'A window from a 1990s desktop. Christopher Bloom: I build design systems and the tools that put them to work. Beside it, a striped sun over a grid',
+};
 ---
 
 <!doctype html>
@@ -28,7 +30,28 @@ const { title, description, noindex = false } = Astro.props;
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="author" content="Christopher Bloom" />
-    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    {
+      noindex ? (
+        <meta name="robots" content="noindex, nofollow" />
+      ) : (
+        <Fragment>
+          <link rel="canonical" href={address} />
+          <meta property="og:type" content="website" />
+          <meta property="og:site_name" content="Christopher Bloom" />
+          <meta property="og:title" content={title} />
+          <meta property="og:description" content={description} />
+          <meta property="og:url" content={address} />
+          <meta property="og:image" content={picture.url} />
+          <meta property="og:image:type" content="image/png" />
+          <meta property="og:image:width" content="1200" />
+          <meta property="og:image:height" content="630" />
+          <meta property="og:image:alt" content={picture.alt} />
+          <meta name="twitter:card" content="summary_large_image" />
+        </Fragment>
+      )
+    }
+    <!-- The two faces most of the page is set in, fetched along with the styles instead of after them. -->
+    {[bodyFont, displayFont].map((font) => <link rel="preload" href={font} as="font" type="font/woff2" crossorigin />)}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="generator" content={Astro.generator} />
     <style is:inline set:html={tokensCss}></style>

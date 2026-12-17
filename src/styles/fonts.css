@@ -1,0 +1,65 @@
+/*
+ * The web fonts, for the site and for Storybook.
+ *
+ * Each has a stand-in: a font the visitor already has, stretched to the same width and
+ * height. Text is drawn in the stand-in until the web font arrives, and because both take
+ * the same room, nothing on the page moves when they change places. The families in
+ * `font.family` name the stand-in after the web font.
+ *
+ * The figures are measured on this site's own words: the width of the web font divided by
+ * the width of the stand-in, then the web font's ascent and descent divided by that.
+ */
+@import '@fontsource/dela-gothic-one/latin-400.css';
+@import '@fontsource/knewave/latin-400.css';
+@import '@fontsource/monoton/latin-400.css';
+@import '@fontsource/silkscreen/latin-400.css';
+@import '@fontsource/silkscreen/latin-700.css';
+@import '@fontsource-variable/space-grotesk';
+@import '@fontsource/space-mono/latin-400.css';
+@import '@fontsource/space-mono/latin-700.css';
+
+@font-face {
+  font-family: 'Space Grotesk Fallback';
+  font-weight: 300 700;
+  src: local('Arial'), local('Liberation Sans'), local('Helvetica Neue'), local('Helvetica'), local('Roboto');
+  size-adjust: 109.8%;
+  ascent-override: 89.6%;
+  descent-override: 26.6%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Dela Gothic Fallback';
+  src: local('Arial Bold'), local('Liberation Sans Bold'), local('Helvetica Neue Bold'), local('Helvetica Bold'), local('Roboto Bold');
+  size-adjust: 122.6%;
+  ascent-override: 94.6%;
+  descent-override: 23.5%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Knewave Fallback';
+  src: local('Arial Bold'), local('Liberation Sans Bold'), local('Helvetica Neue Bold'), local('Helvetica Bold'), local('Roboto Bold');
+  size-adjust: 95.1%;
+  ascent-override: 122.9%;
+  descent-override: 40.5%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Silkscreen Fallback';
+  src: local('Courier New'), local('Liberation Mono'), local('Courier'), local('Cousine');
+  size-adjust: 114.7%;
+  ascent-override: 89.8%;
+  descent-override: 21.8%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Space Mono Fallback';
+  src: local('Courier New'), local('Liberation Mono'), local('Courier'), local('Cousine');
+  size-adjust: 102%;
+  ascent-override: 109.8%;
+  descent-override: 35.4%;
+  line-gap-override: 0%;
+}

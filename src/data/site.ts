@@ -11,6 +11,14 @@ export const hero = {
   lede: "I've been building for the web since 2007. At Phase2 I directed a group of more than 20 engineers. At Knapsack I built most of the design-token engine that Fortune 500 teams run in production, and led our move to a new authentication platform and enterprise single sign-on. I work agent-first: I write the spec, run many coding agents in parallel, and have a separate agent review their work before it merges.",
 };
 
+/** The picture that goes with a link to the site. */
+export const shareCard = {
+  name: 'Christopher Bloom',
+  title: hero.title,
+  subject: 'Design systems · Technology leadership',
+  address: 'christopherbloom.me',
+};
+
 export const now = {
   text: "At Knapsack I'm the technical lead on enterprise sales, I lead customer experience and services, and I ship product code. In a given week I build demos on a prospect's own components, work in customers' repositories to get their components, tokens and AI tools into production, and merge features into our own platform. I build nearly all of it with AI coding agents.",
 };

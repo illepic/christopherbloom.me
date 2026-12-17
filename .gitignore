@@ -28,6 +28,9 @@ pnpm-debug.log*
 .pdf-build/
 private/
 
+# local build of the picture that goes with a link to the site
+.share-build/
+
 # local runs of the Worker, and its local secrets
 .wrangler/
 .dev.vars*

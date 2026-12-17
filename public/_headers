@@ -1,0 +1,9 @@
+# How long a browser may keep a file before it asks again. Cloudflare reads this file and does not publish it.
+
+# The name of each of these has a hash of its content in it, so a file never changes under the same name.
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# A new picture gets a new name. One that is replaced under the same name is seen everywhere within a day.
+/pictures/*
+  Cache-Control: public, max-age=86400

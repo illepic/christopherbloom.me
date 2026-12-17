@@ -1,0 +1,58 @@
+---
+/**
+ * The picture that goes with a link to the site in a message or a post: the mark, my name, the
+ * headline and the hero illustration, in a window that fills the frame. `bun run share` saves it.
+ */
+import Logo from '../display/Logo.astro';
+import Cluster from '../layout/Cluster.astro';
+import Stack from '../layout/Stack.astro';
+import Heading from '../text/Heading.astro';
+import Label from '../text/Label.astro';
+import WordArt from '../text/WordArt.astro';
+import Window from '../window/Window.astro';
+import HeroArt from './HeroArt.astro';
+
+interface Props {
+  name: string;
+  /** Words inside [brackets] are set as word art. */
+  title: string;
+  /** The line under the headline. */
+  subject: string;
+  /** Goes in the title bar. */
+  address: string;
+}
+
+const { name, title, subject, address } = Astro.props;
+const parts = title.split(/\[(.+?)\]/);
+---
+
+<div class="share-card">
+  <Window title={address}>
+    <div class="content">
+      <Stack gap="4">
+        <Cluster gap="2"><Logo /><Heading level={2} size="h3">{name}</Heading></Cluster>
+        <Heading level={1}>{parts.map((part, index) => (index % 2 === 1 ? <WordArt text={part} /> : part))}</Heading>
+        <Label as="p" tone="accent">{subject}</Label>
+      </Stack>
+      <HeroArt />
+    </div>
+  </Window>
+</div>
+
+<style>
+  .share-card {
+    display: grid;
+    align-content: center;
+    min-height: 100vh;
+    padding: var(--space-5);
+    /* The gaps in the sun are the colour of the page. */
+    --window-fill: var(--color-paper);
+  }
+
+  .content {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    align-items: center;
+    gap: var(--space-5);
+  }
+</style>
