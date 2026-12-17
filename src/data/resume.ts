@@ -47,6 +47,8 @@ export type WorkPiece = {
   approach?: string;
   /** A left-to-right flow, drawn as chips. */
   steps?: string[];
+  /** The addresses of the sites, when the work was many of them. */
+  sites?: string[];
   tech: string[];
   link?: Link;
 };

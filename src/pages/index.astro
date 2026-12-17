@@ -10,7 +10,6 @@ import Grid from '../components/layout/Grid.astro';
 import Page from '../components/layout/Page.astro';
 import Section from '../components/layout/Section.astro';
 import Stack from '../components/layout/Stack.astro';
-import Callout from '../components/patterns/Callout.astro';
 import CaseStudy from '../components/patterns/CaseStudy.astro';
 import Hero from '../components/patterns/Hero.astro';
 import IconCards from '../components/patterns/IconCards.astro';
@@ -60,6 +59,7 @@ const profiles = resume.links.filter((link) => !link.href.includes('christopherb
         <Hero {...hero}>
           <Button href="#work" tone="teal">See the work</Button>
           <Button href="/resume/">Résumé</Button>
+          <Button href={storybook.href}>Storybook</Button>
         </Hero>
         <Stats items={facts} />
       </Stack>
@@ -76,10 +76,10 @@ const profiles = resume.links.filter((link) => !link.href.includes('christopherb
 
       <Section number="02" title="What I do" id="what">
         <IconCards items={disciplines} />
-        <Callout {...storybook} file="storybook.exe" />
       </Section>
 
       <Section number="03" title="Selected work" id="work">
+        <Cluster><Button href="/work/" tone="teal">{workPage.cta}</Button></Cluster>
         <Stack gap="6" gapWide="7">
           {
             cases.map((study, index) => (

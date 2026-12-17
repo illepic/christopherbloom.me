@@ -228,7 +228,7 @@ const OWN = { id: 'own', label: 'My own projects' };
 /** Every piece of work, in the order of the table, with the names its ids stand for. */
 export const assembleWork = ({ tables }: Data): WorkPiece[] =>
   [...tables.work].map(([id, row]) => {
-    const { title, name, problem, contribution, approach, steps, outcome, link } = row;
+    const { title, name, problem, contribution, approach, steps, sites, outcome, link } = row;
     const where = row.job ? { id: row.job, label: tables.jobs.get(row.job)!.org } : OWN;
     const client = row.client ? tables.clients.get(row.client) : undefined;
     return {
@@ -245,6 +245,7 @@ export const assembleWork = ({ tables }: Data): WorkPiece[] =>
       contribution,
       approach,
       steps,
+      sites,
       outcome,
       link,
     };

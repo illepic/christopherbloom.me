@@ -1,0 +1,52 @@
+---
+/** A picture of a piece of work in a sunken frame, with an optional line under it. `bun run pictures` makes the two sizes it loads. */
+import Text from '../text/Text.astro';
+import type { Picture } from '../../data/site';
+
+interface Props {
+  picture: Picture;
+  /** How wide it gets on a desktop, for the browser's choice of size: the whole window, or part of it. */
+  fit?: 'window' | 'part';
+}
+
+const { picture, fit = 'window' } = Astro.props;
+const { name, alt, caption, width, height } = picture;
+const src = (size: number) => `/pictures/${name}-${size}.webp`;
+const sizes = { window: '(min-width: 70rem) 65rem, 92vw', part: '(min-width: 60rem) 42rem, 92vw' };
+---
+
+<figure>
+  <img
+    src={src(800)}
+    srcset={`${src(800)} 800w, ${src(1600)} 1600w`}
+    sizes={sizes[fit]}
+    alt={alt}
+    width={width}
+    height={height}
+    loading="lazy"
+    decoding="async"
+  />
+  {caption && <figcaption><Text size="small">{caption}</Text></figcaption>}
+</figure>
+
+<style>
+  figure {
+    display: grid;
+    gap: var(--space-2);
+    margin: 0;
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: var(--color-accent-soft);
+    border: var(--border-thin) solid var(--color-line);
+  }
+
+  @media print {
+    figure {
+      display: none;
+    }
+  }
+</style>

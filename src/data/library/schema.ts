@@ -34,6 +34,7 @@ export const rows = {
     contribution: text,
     approach: text.optional(),
     steps: texts.optional(),
+    sites: texts.optional(),
     outcome: z.strictObject({ headline: text, text }),
     link: link.optional(),
   }),

@@ -9,6 +9,7 @@ astro: Astro
 atomic-design: Atomic Design
 auth0: Auth0
 babel: Babel
+battle-net-api: Battle.net API
 better-auth: Better Auth
 bitbucket: Bitbucket
 build-performance: Build performance
@@ -71,6 +72,7 @@ next-js: Next.js
 node-js: Node.js
 npm: npm
 oidc: OIDC
+optimizely: Optimizely
 particle: Particle
 pattern-lab: Pattern Lab
 photoshop: Photoshop
@@ -79,9 +81,11 @@ playwright: Playwright
 pnpm: pnpm
 postgis: PostGIS
 postgresql: PostgreSQL
+qwen: Qwen
 react: React
 react-native: React Native
 redux: Redux
+render: Render
 responsive-design: Responsive design
 rxjs: RxJS
 saml: SAML

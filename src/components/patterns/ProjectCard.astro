@@ -1,12 +1,13 @@
 ---
 /**
- * A side project in a window: what it is, where to see it, a few paragraphs and
- * the stack. A featured one fills its row and moves the stack beside the text.
+ * A side project in a window: what it is, where to see it, a picture, a few
+ * paragraphs and the stack. A featured one fills its row and moves the stack beside the text.
  * On a phone, everything after the first paragraph waits behind a button.
  */
 import Disclosure from '../controls/Disclosure.astro';
 import AddressBar from '../display/AddressBar.astro';
 import Chips from '../display/Chips.astro';
+import Screenshot from '../display/Screenshot.astro';
 import Sidebar from '../layout/Sidebar.astro';
 import Stack from '../layout/Stack.astro';
 import Heading from '../text/Heading.astro';
@@ -35,9 +36,9 @@ const [first, ...rest] = project.text;
         <Stack gap="2">
           <Label as="p">{project.kind}</Label>
           <Heading level={3}>{project.name}</Heading>
-          {project.role && <Label as="p" tone="accent">{project.role}</Label>}
         </Stack>
         {project.link && <AddressBar href={project.link.href} label={project.link.label} />}
+        {project.picture && <Screenshot picture={project.picture} fit="part" />}
         <Stack gap="3">
           <Text>{first}</Text>
           {

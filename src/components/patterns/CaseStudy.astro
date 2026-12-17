@@ -1,8 +1,10 @@
 ---
-/** One piece of work in a window: where and when, a title, how it flows, labelled rows and the technologies. */
+/** One piece of work in a window: where and when, a title, how it flows, pictures, labelled rows, the technologies and where to see it. */
+import Button from '../controls/Button.astro';
 import Chips from '../display/Chips.astro';
 import Flow from '../display/Flow.astro';
 import Rows from '../display/Rows.astro';
+import Screenshots from '../display/Screenshots.astro';
 import Sticker from '../display/Sticker.astro';
 import Cluster from '../layout/Cluster.astro';
 import Stack from '../layout/Stack.astro';
@@ -35,8 +37,18 @@ const { study, file, tone = 'purple' } = Astro.props;
         </Stack>
         {study.flow && <Flow steps={study.flow} />}
       </Stack>
+      {study.pictures && <Screenshots pictures={study.pictures} />}
       <Rows items={study.rows} />
       <Chips items={study.tags} label="Technologies" small />
+      {
+        study.links && (
+          <Cluster>
+            {study.links.map((link, index) => (
+              <Button href={link.href} tone={index === 0 ? 'teal' : undefined}>{link.label}</Button>
+            ))}
+          </Cluster>
+        )
+      }
     </Stack>
   </article>
 </Window>

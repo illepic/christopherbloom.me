@@ -8,42 +8,43 @@ export const hero = {
   eyebrow: 'Portland, Oregon · Forward-deployed Engineer at Knapsack',
   // The words inside [brackets] are set in the brush script.
   title: 'I build design systems and the tools that [put them to work.]',
-  lede: "I've been building for the web since 2007. At Phase2 I directed a group of more than 20 engineers. At Knapsack I built most of the design-token engine that Fortune 500 teams run in production, and led single sign-on for our enterprise customers. I work agent-first: I write the spec, run many coding agents in parallel, and have a separate agent review their work before it merges.",
+  lede: "I've been building for the web since 2007: storefronts for M·A·C, Estée Lauder and Jo Malone, and most of Knapsack's design-token engine, which Fortune 500 teams run in production. I start with a prototype people can click. I've directed a group of more than 20 engineers, and today I direct coding agents, with a separate agent reviewing their work before it merges.",
 };
 
 export const now = {
   text: "At Knapsack I'm the technical lead on enterprise sales, I lead customer experience and services, and I ship product code. In a given week I build demos on a prospect's own components, work in customers' repositories to get their components, tokens and AI tools into production, and merge features into our own platform. I build nearly all of it with AI coding agents.",
 };
 
-/** The sections that have a button on the taskbar, and the pages. Away from the home page, `home` is the path that leads back to it. */
+/** The sections that have a button on the taskbar, and the résumé. /work/ is linked from its section instead. Away from the home page, `home` is the path that leads back to it. */
 export const taskbarLinks = (home = '') => [
-  ...['tech', 'work', 'projects', 'career', 'speaking', 'about'].map((label) => ({
-    label,
-    href: label === 'work' ? '/work/' : `${home}#${label}`,
-  })),
+  ...['tech', 'work', 'projects', 'career', 'speaking', 'about'].map((label) => ({ label, href: `${home}#${label}` })),
   { label: 'résumé', href: '/resume/' },
 ];
 
-/** Words that scroll past in the band under the hero. */
+/** Words that scroll past in the band under the hero: skills mixed with technologies. No employers, clients or projects. */
 export const ticker = [
-  'Full-stack TypeScript',
-  'Agent-first engineering',
-  'Design systems',
+  'Forward-deployed engineering',
   'React',
+  'Design systems',
   'Claude Code',
-  'Design tokens',
+  'Agent-first engineering',
   'TanStack Start',
-  'Parallel agents',
-  'Figma Variables',
-  'Effect',
-  'T3 Code',
-  'Multi-brand theming',
-  'Elysia + Bun',
-  'Agent code review',
-  'Web components',
-  'PostgreSQL + Drizzle',
+  'Design tokens',
   'MCP',
-  'Software architecture',
+  'Enterprise single sign-on',
+  'Full-stack TypeScript',
+  'Figma Variables',
+  'Multi-tenant architecture',
+  'T3 Code',
+  'Custom Figma plugins',
+  'Effect',
+  'Design systems for AI',
+  'Web components',
+  'Front-end architecture',
+  'PostgreSQL',
+  'Sales engineering',
+  'Astro',
+  'Teaching and mentoring',
 ];
 
 /**
@@ -154,6 +155,16 @@ export const coreTech = [
 
 export const disciplines: ComponentProps<typeof IconCard>[] = [
   {
+    icon: 'tokens',
+    title: 'Design systems engineering',
+    text: "I built most of Knapsack's design-token engine. I work on component libraries and multi-brand theming in React, web components, Vue and Angular. This site has its own library, and you can open it in Storybook.",
+  },
+  {
+    icon: 'design-to-code',
+    title: 'Design to code, and prototypes',
+    text: "I use Figma Variables, the plugin API and the REST API to get what designers define into code without anyone retyping it. At Weight Watchers and Estée Lauder we worked designs out in prototypes long before they went into Drupal.",
+  },
+  {
     icon: 'full-stack',
     title: 'Full-stack TypeScript',
     text: 'I work in strict TypeScript on both sides: React, TanStack Start and Next.js in the browser, and Effect, Elysia, Bun, Drizzle and PostgreSQL on the server.',
@@ -164,33 +175,22 @@ export const disciplines: ComponentProps<typeof IconCard>[] = [
     text: 'I write the spec, run many Claude Code agents in parallel, and have a separate agent review their work before it merges. The results are accurate and production-quality because I wrote this kind of code by hand for two decades.',
   },
   {
+    icon: 'architecture',
+    title: 'Software architecture',
+    text: "I was the front-end architect on maccosmetics.com, a full e-commerce storefront, and on weightwatchers.com. At Knapsack I designed read-only deploys, so one workspace can serve several fixed versions of a site, even behind a customer's firewall.",
+  },
+  {
     icon: 'leadership',
     title: 'Engineering leadership',
     text: "I directed a group of more than 20 engineers at Phase2 and created the company's first internship program. At Knapsack I've reviewed more than 1,000 of my colleagues' pull requests, and interviewed, onboarded and mentored new engineers.",
   },
-  {
-    icon: 'tokens',
-    title: 'Design systems engineering',
-    text: "I built most of Knapsack's design-token engine. I work on component libraries and multi-brand theming in React, web components, Vue and Angular.",
-  },
-  {
-    icon: 'architecture',
-    title: 'Software architecture',
-    text: "I was the front-end architect on maccosmetics.com and weightwatchers.com. At Knapsack I designed read-only deploys, so one workspace can serve several fixed versions of a site, even behind a customer's firewall.",
-  },
-  {
-    icon: 'design-to-code',
-    title: 'Design to code',
-    text: "I use Figma Variables, the plugin API and the REST API to get what designers define into code without anyone retyping it. I built Knapsack's Figma Variables importer.",
-  },
 ];
 
-/** The link to the component library, shown under "What I do" and in the footer. */
+/** The component library. The hero, the first case study, the footer and the About box lead to it. */
 export const storybook = {
   href: 'https://storybook.christopherbloom.me/',
-  title: 'This site has its own component library',
-  text: "Every window, button and chip on this page is a component. Each one is in Storybook, in light and dark, next to the design tokens it's built from.",
-  cta: 'Open Storybook',
+  /** The address of one page of it, such as `docs/patterns-casestudy--docs`. */
+  page: (path: string) => `https://storybook.christopherbloom.me/?path=/${path}`,
 };
 
 /** The page with every piece of work on it. The pieces are in src/data/tables/work.yaml. */
@@ -202,6 +202,19 @@ export const workPage = {
   cta: 'See all my work',
 };
 
+/** A screenshot in `public/pictures/`, made with `bun run pictures`. */
+export type Picture = {
+  /** The file name, without its size. */
+  name: string;
+  /** What it shows, for someone who cannot see it. */
+  alt: string;
+  /** A line under it. */
+  caption?: string;
+  /** Its size in pixels, so the page keeps the space while it loads. */
+  width: number;
+  height: number;
+};
+
 export type CaseStudy = {
   title: string;
   context: string;
@@ -209,6 +222,9 @@ export type CaseStudy = {
   /** A left-to-right flow, drawn as chips. */
   flow?: string[];
   tags: string[];
+  pictures?: Picture[];
+  /** Buttons that lead to the work itself. */
+  links?: { label: string; href: string }[];
   /** Marks the most recent piece of work with a "New!" sticker. */
   fresh?: boolean;
 };
@@ -226,8 +242,8 @@ const projectFrom = (id: string) => {
   return { name, link };
 };
 
-/** A case study made from a piece of work, so its facts are written once. */
-function caseFrom(id: string): CaseStudy {
+/** A case study made from a piece of work, so its facts are written once. Pictures and links are added here. */
+function caseFrom(id: string, more: Pick<CaseStudy, 'pictures' | 'links' | 'fresh'> = {}): CaseStudy {
   const piece = pieceOf(id);
   const rows = [
     { label: 'Constraint', text: piece.problem },
@@ -241,10 +257,94 @@ function caseFrom(id: string): CaseStudy {
     rows: rows.filter((row): row is { label: string; text: string } => Boolean(row.text)),
     flow: piece.steps,
     tags: piece.tech,
+    ...more,
   };
 }
 
 export const cases: CaseStudy[] = [
+  caseFrom('this-site', {
+    pictures: [
+      {
+        name: 'storybook-light',
+        alt: 'Storybook showing the top of this page in light mode, beside the list of components, with no accessibility violations found',
+        caption: 'The top of this page in Storybook, with its accessibility results below it.',
+        width: 1600,
+        height: 1129,
+      },
+      {
+        name: 'storybook-dark',
+        alt: 'The top of this page in Storybook in dark mode, with its colors changed by the tokens',
+        caption: 'The same component in dark mode. Only the token values change.',
+        width: 1600,
+        height: 1129,
+      },
+    ],
+    links: [
+      { label: 'Open Storybook', href: storybook.href },
+      { label: 'This window in Storybook', href: storybook.page('docs/patterns-casestudy--docs') },
+      { label: 'The color tokens', href: storybook.page('story/foundations-colour--tokens') },
+      { label: 'Source on GitHub', href: 'https://github.com/illepic/christopherbloom.me' },
+    ],
+    fresh: true,
+  }),
+  caseFrom('token-engine', {
+    pictures: [
+      {
+        name: 'knapsack-modes',
+        alt: 'A table of design tokens in Knapsack, with a column for each brand and mode: arcadiaLight, arcadiaDark and basisLight. The brand color is purple in the first two and orange in the third',
+        caption: "Brands with light and dark modes, in Knapsack's public demo.",
+        width: 1600,
+        height: 1168,
+      },
+      {
+        name: 'knapsack-token',
+        alt: 'The same table with one token open: a purple swatch, its hex, RGB and HSL values, and the CSS variable to use',
+        caption: 'One token, with its color values and the CSS variable to use.',
+        width: 1600,
+        height: 1168,
+      },
+    ],
+    links: [
+      {
+        label: 'Open the public demo',
+        href: 'https://app.knapsack.cloud/site/demo/latest/pages/themes',
+      },
+    ],
+  }),
+  caseFrom('figma-retokenizer'),
+  caseFrom('mac-cosmetics', {
+    pictures: [
+      {
+        name: 'mac-cosmetics',
+        alt: 'The lipstick page of maccosmetics.com: close-ups of red lipstick behind the word Lipstick, under a black menu bar, with product names and ratings below',
+        caption: 'The lipstick page in April 2016, from the Internet Archive',
+        width: 1600,
+        height: 800,
+      },
+    ],
+  }),
+  caseFrom('weight-watchers', {
+    pictures: [
+      {
+        name: 'weight-watchers',
+        alt: 'The front page of weightwatchers.com: a runner smiling in the sun beside the words Join Free and Lose 10 Lbs On Us, and a blue Join Today button',
+        caption: 'The front page in February 2016, from the Internet Archive',
+        width: 1600,
+        height: 1000,
+      },
+    ],
+  }),
+  caseFrom('estee-lauder', {
+    pictures: [
+      {
+        name: 'estee-lauder',
+        alt: 'The front page of esteelauder.com: bottles of Advanced Night Repair beside the words 20% Off and a Shop Now button',
+        caption: 'The front page in June 2017, from the Internet Archive',
+        width: 1600,
+        height: 956,
+      },
+    ],
+  }),
   {
     title: 'How I build with AI coding agents',
     context: 'Knapsack and my own products · 2026',
@@ -268,75 +368,33 @@ export const cases: CaseStudy[] = [
     ],
     flow: ['spec', 'plan', 'parallel agents', 'agent review', 'merge'],
     tags: ['Claude Code', 'T3 Code', 'Cursor', 'MCP', 'Strict TypeScript', 'Stacked pull requests'],
-    fresh: true,
   },
-  caseFrom('token-engine'),
-  {
-    title: 'Leading front-end engineering at Phase2',
-    context: 'Phase2 Technology · 2014 to 2021',
-    rows: [
+  caseFrom('particle', {
+    pictures: [
       {
-        label: 'My role',
-        text: 'I joined as a senior developer, became front-end lead, and finished as Director of Engineering for front end. I directed a group of more than 20 engineers and stayed hands-on.',
-      },
-      {
-        label: 'Approach',
-        text: 'I established the Atomic Design approach we used across the company to connect design with development. I was the top contributor to Particle, our open-source design-system starter, which has more than 300 stars on GitHub.',
-      },
-      {
-        label: 'Growing people',
-        text: "I created the company's first internship program. It led to ten hires in two rounds.",
-      },
-      {
-        label: 'On stage',
-        text: 'I represented the company at DrupalCon and Decoupled Days.',
+        name: 'particle',
+        alt: 'The title slide of my talk on Particle: a purple goat in a space helmet in front of a galaxy, and the words Opinionated tools to build Design Systems',
+        caption: 'The title slide of my talk on Particle',
+        width: 1600,
+        height: 956,
       },
     ],
-    flow: ['Senior Developer', 'Frontend Lead', 'Director of Engineering'],
-    tags: ['Engineering leadership', 'Atomic Design', 'Particle', 'React', 'Vue', 'Web components'],
-  },
-  caseFrom('single-sign-on'),
-  caseFrom('build-speed'),
-  caseFrom('figma-importer'),
-  {
-    title: 'Front-end architecture for commerce and consumer sites',
-    context: 'Phase2 Technology · 2014 to 2021',
-    rows: [
-      {
-        label: 'Pinterest',
-        text: 'help.pinterest.com: as lead developer, I built the React and Flow front end for a machine-learning search over the Drupal help center, and integrated the search engine, Inbenta. The site was a 2019 Webby Awards nominee for Best Home Page and an honoree for Best Navigation/Structure.',
-      },
-      {
-        label: 'M·A·C',
-        text: 'maccosmetics.com: as front-end architect, I wrote a custom JavaScript framework out of necessity. The entire front-end application was built on it.',
-      },
-      {
-        label: 'Estée Lauder',
-        text: 'esteelauder.com: I led the front-end team through a mobile-first, responsive rebuild and its launch.',
-      },
-      {
-        label: 'Jo Malone',
-        text: 'jomalone.com: I built the Fragrance Combiner, an interactive product tool that ran for six years before it was upgraded to React.',
-      },
-      {
-        label: 'Weight Watchers',
-        text: "weightwatchers.com: as front-end architect, I led the client's CMS team and brought prototyping into their delivery process.",
-      },
+    links: [
+      { label: 'My slides', href: 'https://slides.com/illepic/particle' },
+      { label: 'Source on GitHub', href: 'https://github.com/phase2/particle' },
     ],
-    tags: ['JavaScript', 'React', 'Flow', 'Drupal', 'Sass', 'Responsive design', 'Angular', 'Node.js', 'Pattern Lab'],
-  },
+  }),
 ];
 
 export type SideProject = {
   name: string;
   /** One line above the name: what kind of thing it is. */
   kind: string;
-  /** My title on a project I built with a team. */
-  role?: string;
   /** Where to see it. Left out when there is nothing public to point at. */
   link?: { label: string; href: string };
   text: string[];
   stack: string[];
+  picture?: Picture;
   /** The larger projects get a full-width window. */
   featured?: boolean;
 };
@@ -351,6 +409,12 @@ export const sideProjects: SideProject[] = [
       'I build it with coding agents. Every change starts from a written spec and plan, and a second agent reviews each pull request before I merge it.',
     ],
     stack: ['TanStack Start', 'Effect', 'Elysia', 'Bun', 'React', 'Drizzle', 'PostgreSQL', 'Better Auth', 'Discord API', 'Tailwind CSS'],
+    picture: {
+      name: 'lifebloom',
+      alt: "The Lifebloom home page in dark mode: a purple flower in a wreath of leaves, vines down the page, and the headline Your guild gathers in Discord. Here's where it grows.",
+      width: 1600,
+      height: 1000,
+    },
     featured: true,
   },
   {
@@ -362,6 +426,13 @@ export const sideProjects: SideProject[] = [
       'I wrote most of the first month of the rebuild by hand. By July, coding agents were writing nearly all of it under my direction.',
     ],
     stack: ['TanStack Start', 'Elysia', 'Effect', 'Bun', 'Drizzle', 'PostGIS', 'XState', 'Expo', 'React Native', 'MapLibre'],
+    picture: {
+      name: 'mush',
+      alt: "A ride's shuttle plan in Mush: two vehicles side by side, each with its driver, its passengers, the bikes on its rack and the empty places left",
+      caption: 'A shuttle plan. The names are made up.',
+      width: 1600,
+      height: 1304,
+    },
     featured: true,
   },
   {
@@ -372,6 +443,12 @@ export const sideProjects: SideProject[] = [
       "It's a static Astro site hosted on Netlify. Alpine.js handles the interactive parts, a Leaflet map draws the driving routes to the trailhead, and one Netlify Function keeps the registration count. The background artwork is by a real artist, Kathryn Jasperson.",
     ],
     stack: ['Astro', 'Netlify', 'Alpine.js', 'Tailwind CSS', 'Leaflet', 'Netlify Functions'],
+    picture: {
+      name: 'yacolt-burn',
+      alt: "The Yacolt Burn Experience home page: the name in large rainbow letters over a line drawing of a mountain and forest",
+      width: 1600,
+      height: 1000,
+    },
     featured: true,
   },
   {
@@ -382,41 +459,7 @@ export const sideProjects: SideProject[] = [
       'All three are on CurseForge, with thousands of downloads between them. GitHub Actions packages and publishes each release. I also had a pull request merged into the DaylightUI add-on suite.',
     ],
     stack: ['Lua', 'WoW add-on API', 'Ace3', 'GitHub Actions', 'CurseForge'],
-  },
-  {
-    name: 'TokeNote',
-    kind: 'Cannabis recommendations',
-    role: 'Principal software architect',
-    text: [
-      'TokeNote is a cannabis recommendation app. Its recommendation algorithm is powered by what its users submit. I have been its principal software architect since 2022.',
-    ],
-    stack: ['TypeScript', 'React', 'RedwoodJS', 'GraphQL', 'XState', 'Elysia'],
-  },
-  {
-    name: 'Infinity Keys',
-    kind: 'Puzzles and scavenger hunts in Web3',
-    role: 'Principal software architect',
-    link: { label: 'github.com/infinity-keys/ik-landing', href: 'https://github.com/infinity-keys/ik-landing' },
-    text: [
-      "My side project into Web3, built with a team: solve a puzzle or finish a scavenger hunt and you earn an NFT. I was its principal software architect. I built the first version in 2022, with wallet sign-in and XState running the puzzle logic, and reviewed the team's code after that. The code is open source.",
-    ],
-    stack: ['Next.js', 'Hasura', 'Auth0', 'XState', 'wagmi', 'RedwoodJS'],
-  },
-  {
-    name: 'Sponsor Monkey',
-    kind: 'Creator sponsorships in one place',
-    text: [
-      'Centralize and simplify the sponsorships and promotions of all your favorite creators. It reads the YouTube channels you subscribe to and collects their sponsor links in one list.',
-    ],
-    stack: ['Next.js', 'tRPC', 'Prisma', 'YouTube Data API', 'OpenAI API'],
-  },
-  {
-    ...projectFrom('downfall-site'),
-    kind: 'One guild website, about 17 years',
-    text: [
-      "I've kept my guild's website running for about 17 years. It started on Drupal 5, moved to Drupal 6, became a static page with Alpine.js, and is now a static Astro site. These days it points to the guild's pages on Lifebloom.",
-    ],
-    stack: ['Drupal', 'PHP', 'Alpine.js', 'Astro', 'Netlify'],
+    featured: true,
   },
 ];
 

@@ -17,12 +17,21 @@ talks:
 
 colleague-reviews:
   value: 1,000+
-  text: pull requests reviewed for my colleagues
+  text: pull requests reviewed
+
+sites-and-apps:
+  value: 100+
+  text: sites and apps I've worked on
 
 type-errors:
   value: 2,263 to 0
   text: type errors in the Knapsack application
   work: strict-typescript
+
+webby-nomination:
+  value: Webby
+  text: nomination for Pinterest's help center
+  work: pinterest-help-center
 
 build-time:
   value: 240 s to 5 s
