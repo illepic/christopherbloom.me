@@ -290,18 +290,18 @@ export const cases: CaseStudy[] = [
   caseFrom('token-engine', {
     pictures: [
       {
-        name: 'knapsack-modes',
-        alt: 'A table of design tokens in Knapsack, with a column for each brand and mode: arcadiaLight, arcadiaDark and basisLight. The brand color is purple in the first two and orange in the third',
-        caption: "Brands with light and dark modes, in Knapsack's public demo.",
+        name: 'knapsack-theme-table',
+        alt: 'The theme collection in Knapsack: a table of variables with a column each for arcadiaLight, arcadiaDark, basisLight, basisDark and Knapsack. The rows are grouped into action, background, brand and text. The action color points to brand.color in every column, and its swatch is purple, orange or red depending on the brand',
+        caption: "Five themes in Knapsack's demo. The action color points to the brand color, so it follows each brand.",
         width: 1600,
-        height: 1168,
+        height: 1000,
       },
       {
-        name: 'knapsack-token',
-        alt: 'The same table with one token open: a purple swatch, its hex, RGB and HSL values, and the CSS variable to use',
-        caption: 'One token, with its color values and the CSS variable to use.',
+        name: 'knapsack-four-themes',
+        alt: 'The same web page four times: purple with a sans-serif font for the Arcadia brand, in light and dark, and orange with a serif font for the Basis brand, in light and dark',
+        caption: 'One page built from the same components, shown in four of those themes.',
         width: 1600,
-        height: 1168,
+        height: 1000,
       },
     ],
     links: [
