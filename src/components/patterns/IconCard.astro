@@ -4,15 +4,19 @@ import Card from '../display/Card.astro';
 import Pictogram, { type PictogramName } from '../display/Pictogram.astro';
 import Stack from '../layout/Stack.astro';
 import Heading from '../text/Heading.astro';
+import Linked from '../text/Linked.astro';
 import Text from '../text/Text.astro';
+import type { InlineLink } from '../../data/site';
 
 interface Props {
   icon: PictogramName;
   title: string;
   text: string;
+  /** Phrases in the text that link somewhere. */
+  links?: InlineLink[];
 }
 
-const { icon, title, text } = Astro.props;
+const { icon, title, text, links } = Astro.props;
 ---
 
 <Card as="li" shadow>
@@ -20,7 +24,7 @@ const { icon, title, text } = Astro.props;
     <Pictogram name={icon} />
     <Stack gap="2">
       <Heading level={3}>{title}</Heading>
-      <Text tone="muted">{text}</Text>
+      <Text tone="muted"><Linked text={text} links={links} /></Text>
     </Stack>
   </div>
 </Card>

@@ -152,8 +152,7 @@ mush-app:
 colleague-reviews:
   job: knapsack
   text: >-
-    Reviewed more than 1,000 of my colleagues' pull requests, and interviewed, onboarded and
-    mentored new engineers.
+    Reviewed more than 1,000 of my colleagues' pull requests and mentored engineers on the team.
 
 agent-first-code:
   job: knapsack

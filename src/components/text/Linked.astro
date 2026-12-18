@@ -1,0 +1,25 @@
+---
+/**
+ * Words with links inside them. Each phrase in `links` becomes a link at the first place
+ * the text says it. It goes inside Text, which makes the paragraph.
+ */
+import type { InlineLink } from '../../data/site';
+
+interface Props {
+  text: string;
+  links?: InlineLink[];
+}
+
+const { text, links = [] } = Astro.props;
+
+let parts: (string | InlineLink)[] = [text];
+for (const link of links) {
+  const at = parts.findIndex((part) => typeof part === 'string' && part.includes(link.phrase));
+  const whole = parts[at];
+  if (typeof whole !== 'string') continue;
+  const start = whole.indexOf(link.phrase);
+  parts.splice(at, 1, whole.slice(0, start), link, whole.slice(start + link.phrase.length));
+}
+---
+
+{parts.map((part) => (typeof part === 'string' ? part : <a href={part.href}>{part.phrase}</a>))}

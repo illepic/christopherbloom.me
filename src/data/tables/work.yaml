@@ -31,9 +31,9 @@ strict-typescript:
   outcome:
     headline: 2,263 type errors to 0
     text: >-
-      The whole application UI is now strict TypeScript, and it's in production. Fewer errors can
-      reach customers, because the stricter types catch them before the code merges. I also
-      introduced the team to stacked pull requests.
+      The whole application UI is now strict TypeScript, and it's in production. The stricter types
+      now catch a whole class of bugs before the code ever merges. I also introduced the team to
+      stacked pull requests.
 
 token-engine:
   title: Knapsack's design-token engine
@@ -130,7 +130,7 @@ build-speed:
   approach: >-
     I found the cause in their repository and explained it to their engineers. I fixed it in two
     rounds, and each went through their own code review. I learned to work this way in my agency
-    years: join the client's team, follow its rules and fix the problem where it is.
+    years: join the client's team, play by their rules, and fix the problem where it lives.
   steps: [240 s, 60 s, 5 s]
   outcome:
     headline: 240 seconds to 5
@@ -275,8 +275,8 @@ prop-inference:
   tech: [typescript, react, esbuild, claude-code]
   problem: >-
     Knapsack reads a customer's TypeScript to document the props of each component. The code that
-    did it was old and had never been a problem. Then enterprise customers arrived with far more
-    code, and its weak spots showed. On a site with 84 demos, that one step took about 90 seconds.
+    did it was old and had never caused trouble. Then enterprise customers showed up with way more
+    code, and the cracks showed. On a site with 84 demos, that one step took about 90 seconds.
   contribution: I led the investigation, found the cause and fixed it.
   approach: >-
     I used AI agents to trace the logic through our parsers, step by step, and find where the time
@@ -308,7 +308,7 @@ hosting-upgrade:
   outcome:
     headline: Every site on Heroku moved in three days
     text: >-
-      Customers' sites stayed up the whole time, and each one responded as it had before. We
+      Nobody's site went down, and every one behaved exactly like it did before. We
       finished five months ahead of the deadline.
 
 enterprise-sales:
@@ -399,7 +399,7 @@ mac-cosmetics:
     I worked out an object-oriented way to build the storefront in JavaScript, with only those three
     small libraries to help. It read the API, drew dozens or hundreds of products on a page, and kept everything in step as people
     browsed, filtered and bought. The layouts were complex and had to work on a phone first. This
-    was years before AI tools, so it took knowing JavaScript all the way down.
+    was years before AI tools. You really had to know JavaScript all the way down.
   steps: [their API, my JavaScript objects, product pages, cart]
   outcome:
     headline: All of maccosmetics.com ran on it
@@ -424,7 +424,7 @@ jo-malone:
   approach: >-
     I wrote a small event-driven JavaScript framework for it. When someone picked a fragrance, it
     called Jo Malone's e-commerce back end and updated only the parts of the page that had changed.
-    People know that idea from React today. I had to build it myself.
+    That's basically what React does for you today. Back then I had to build it myself.
   steps: [pick a fragrance, event, API call, the page updates]
   outcome:
     headline: In use for six years
@@ -445,7 +445,7 @@ estee-lauder:
     from top to bottom, straight from Photoshop.
   contribution: I was a senior front-end developer, and I led the front-end team.
   approach: >-
-    We convinced them to try Atomic Design: build small components once, as a design system, and
+    We talked them into trying Atomic Design: build small components once, as a design system, and
     make the pages from those. Then we built the entire front end as a standalone prototype, with no
     Drupal at all. When the servers were finally ready, we applied the finished components to
     Drupal.
@@ -469,8 +469,8 @@ weight-watchers:
       angular, optimizely, webpack, sass, pattern-lab, atomic-design, drupal, webdriverio, node-js,
     ]
   problem: >-
-    Trying out a design inside the content management system was slow and hard, so ideas were
-    expensive to test.
+    Trying out a design inside the content management system was slow and painful, so every idea
+    was expensive to test.
   contribution: I was the front-end architect, and I led the client's CMS team.
   approach: >-
     We worked designs out in a prototype first, long before they went into Drupal. The same
@@ -521,7 +521,7 @@ particle:
     Storybook later made this way of working the standard.
   steps: [atoms, molecules, organisms, templates, Drupal]
   outcome:
-    headline: The work I left behind at Phase2
+    headline: Open source, with 300+ stars
     text: >-
       It let Phase2 start the front end of a project earlier and finish it faster. It's open source,
       with more than 300 stars and 100 forks on GitHub, and an agency in Europe ran client sites on
@@ -590,8 +590,8 @@ this-site:
   areas: [design-systems, front-end, agents]
   tech: [storybook, astro, typescript, design-tokens, playwright, cloudflare, claude-code]
   problem: >-
-    A portfolio about design systems should be one. I wanted every part of this site to be something
-    you can open, try and read the code of.
+    It felt wrong to talk about design systems on a site that wasn't built from one. I wanted every
+    part of this site to be something you can open, try and read the code of.
   contribution: >-
     I set the direction, the rules and the look, and directed the coding agents that wrote the code.
   approach: >-
@@ -686,7 +686,7 @@ yacolt-burn:
   contribution: I built the site for the Evergreen MTB Alliance's Southwest chapter.
   approach: >-
     It's a single, fast page built with Astro. It has a live count of the spots claimed and a map of
-    the routes to the trailhead. The background art is by a real artist, Kathryn Jasperson.
+    the routes to the trailhead. The background art is by a real human artist, Kathryn Jasperson.
   outcome:
     headline: More riders than any year before
     text: The site led directly to more registrations than the event had ever had.
@@ -695,8 +695,8 @@ yacolt-burn:
     href: https://yacoltburn.bike/
 
 wow-addons:
-  title: Three World of Warcraft add-ons
-  name: World of Warcraft add-ons
+  title: Three World of Warcraft addons
+  name: World of Warcraft addons
   start: 2026
   end: 2026
   areas: [community]
@@ -706,7 +706,7 @@ wow-addons:
     whether the healer can heal.
   contribution: I wrote all three in Lua, my first programming language.
   approach: >-
-    Each add-on answers one of those questions during the fight. GitHub Actions packages and
+    Each addon answers one of those questions during the fight. GitHub Actions packages and
     publishes every release.
   outcome:
     headline: Thousands of downloads

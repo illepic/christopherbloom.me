@@ -8,7 +8,7 @@ export const hero = {
   eyebrow: 'Portland, Oregon · Forward-deployed Engineer at Knapsack',
   // The words inside [brackets] are set in the brush script.
   title: 'I build design systems and the tools that [put them to work.]',
-  lede: "I've been building for the web since 2007. At Phase2 I directed a group of more than 20 engineers. At Knapsack I built most of the design-token engine that Fortune 500 teams run in production, and led our move to a new authentication platform and enterprise single sign-on. I work agent-first: I write the spec, run many coding agents in parallel, and have a separate agent review their work before it merges.",
+  lede: "I've been building for the web since 2007. At Phase2 I ran a group of 20+ engineers. At Knapsack I wrote a huge chunk of the design-token engine that Fortune 500 teams run in production, and led our move to a new authentication platform and enterprise single sign-on. These days I work agent-first, with a bunch of coding agents running in parallel and a separate agent reviewing everything before it merges.",
 };
 
 /** The picture that goes with a link to the site. */
@@ -20,7 +20,7 @@ export const shareCard = {
 };
 
 export const now = {
-  text: "At Knapsack I'm the technical lead on enterprise sales, I lead customer experience and services, and I ship product code. In a given week I build demos on a prospect's own components, work in customers' repositories to get their components, tokens and AI tools into production, and merge features into our own platform. I build nearly all of it with AI coding agents.",
+  text: "At Knapsack I wear a few hats: technical lead on enterprise sales, running customer experience and services, and still shipping product code. Any given week I'm building demos on a prospect's own components, jumping into customers' repos to get their components, tokens and AI tools into production, and merging features into our own platform. Pretty much all of it gets built with AI coding agents.",
 };
 
 /** The sections that have a button on the taskbar, and the résumé. /work/ is linked from its section instead. Away from the home page, `home` is the path that leads back to it. */
@@ -161,31 +161,39 @@ export const coreTech = [
   'Playwright',
 ];
 
+/** The component library. The hero, the first case study, the footer and the About box lead to it. */
+export const storybook = {
+  href: 'https://storybook.christopherbloom.me/',
+  /** The address of one page of it, such as `docs/patterns-casestudy--docs`. */
+  page: (path: string) => `https://storybook.christopherbloom.me/?path=/${path}`,
+};
+
 export const disciplines: ComponentProps<typeof IconCard>[] = [
   {
     icon: 'tokens',
     title: 'Design systems engineering',
-    text: "I built most of Knapsack's design-token engine. I work on component libraries and multi-brand theming in React, web components, Vue and Angular. This site has its own library, and you can open it in Storybook.",
+    text: "I built most of Knapsack's design-token engine. I work on component libraries and multi-brand theming in React, web components, Vue and Angular. The site has its own design system too. You can poke around all of it in Storybook.",
+    links: [{ phrase: 'Storybook', href: storybook.href }],
   },
   {
     icon: 'leadership',
     title: 'Engineering leadership',
-    text: "I directed a group of more than 20 engineers at Phase2 and created the company's first internship program. At Knapsack I've reviewed more than 1,000 of my colleagues' pull requests, and interviewed, onboarded and mentored new engineers.",
+    text: "At Phase2 I ran a group of 20+ engineers and started the company's first internship program. At Knapsack I've reviewed 1,000+ of my teammates' pull requests and mentored engineers on the team.",
   },
   {
     icon: 'agents',
     title: 'Agent-first engineering',
-    text: 'I write the spec, run many Claude Code agents in parallel, and have a separate agent review their work before it merges. The results are accurate and production-quality because I wrote this kind of code by hand for two decades.',
+    text: 'I write the spec, run many Claude Code agents in parallel, and have a separate agent review their work before it merges. It works because I spent two decades writing this kind of code by hand, so I know what good looks like.',
   },
   {
     icon: 'design-to-code',
     title: 'Design to code, and prototypes',
-    text: "I use Figma Variables, the plugin API and the REST API to get what designers define into code without anyone retyping it. At Weight Watchers and Estée Lauder we worked designs out in prototypes long before they went into Drupal.",
+    text: "I use Figma Variables, the plugin API and the REST API to get what designers make straight into code, with nobody retyping anything. At Weight Watchers and Estée Lauder we figured the designs out in prototypes long before they ever touched Drupal.",
   },
   {
     icon: 'full-stack',
     title: 'Full-stack TypeScript',
-    text: 'I work in strict TypeScript on both sides: React, TanStack Start and Next.js in the browser, and Effect, Elysia, Bun, Drizzle and PostgreSQL on the server.',
+    text: 'Strict TypeScript, front to back. TanStack Start and Next.js as the full-stack frameworks, React in the browser, and Effect, Elysia, Bun, Drizzle and PostgreSQL on the server.',
   },
   {
     icon: 'architecture',
@@ -193,13 +201,6 @@ export const disciplines: ComponentProps<typeof IconCard>[] = [
     text: "At Knapsack I designed read-only deploys, so one workspace can serve several fixed versions of a site, even behind a customer's firewall. Before that I was the front-end architect on maccosmetics.com, a full e-commerce storefront, and on weightwatchers.com.",
   },
 ];
-
-/** The component library. The hero, the first case study, the footer and the About box lead to it. */
-export const storybook = {
-  href: 'https://storybook.christopherbloom.me/',
-  /** The address of one page of it, such as `docs/patterns-casestudy--docs`. */
-  page: (path: string) => `https://storybook.christopherbloom.me/?path=/${path}`,
-};
 
 /** The page with every piece of work on it. The pieces are in src/data/tables/work.yaml. */
 export const workPage = {
@@ -326,7 +327,7 @@ export const cases: CaseStudy[] = [
     rows: [
       {
         label: 'Constraint',
-        text: 'AI coding agents write a lot of code fast, and some of it is wrong. Someone has to catch that before it merges.',
+        text: 'AI coding agents write a ton of code really fast, and some of it is flat-out wrong. Somebody has to catch that before it merges.',
       },
       {
         label: 'My role',
@@ -394,6 +395,9 @@ export const cases: CaseStudy[] = [
   }),
 ];
 
+/** A phrase in a paragraph that links somewhere. */
+export type InlineLink = { phrase: string; href: string };
+
 export type SideProject = {
   name: string;
   /** One line above the name: what kind of thing it is. */
@@ -401,6 +405,8 @@ export type SideProject = {
   /** Where to see it. Left out when there is nothing public to point at. */
   link?: { label: string; href: string };
   text: string[];
+  /** Phrases in the text that link somewhere, each at the first place it is said. */
+  links?: InlineLink[];
   stack: string[];
   pictures?: Picture[];
   /** The larger projects get a full-width window. */
@@ -458,8 +464,8 @@ export const sideProjects: SideProject[] = [
     ...projectFrom('yacolt-burn'),
     kind: 'The site for a mountain-bike shuttle day',
     text: [
-      "The Yacolt Burn Experience is a full-day shuttle event in Yacolt Burn State Forest, organized by the Evergreen MTB Alliance's Southwest chapter. I built its site. It has everything a rider needs on one page: registration with a live count of spots claimed, pricing, the trails, drive times and directions, the history of the forest, sponsors and an FAQ. We registered more riders through it than the event ever had before.",
-      "It's a static Astro site hosted on Netlify. Alpine.js handles the interactive parts, a Leaflet map draws the driving routes to the trailhead, and one Netlify Function keeps the registration count. The background artwork is by a real artist, Kathryn Jasperson.",
+      "The Yacolt Burn Experience is a full-day shuttle event in Yacolt Burn State Forest, organized by the Evergreen MTB Alliance's Southwest chapter. I built its site. It has everything a rider needs on one page: registration with a live count of spots claimed, pricing, the trails, drive times and directions, the history of the forest, sponsors and an FAQ. It was a huge success: we registered more riders than the event has ever had.",
+      "It's a static Astro site hosted on Netlify. Alpine.js handles the interactive parts, a Leaflet map draws the driving routes to the trailhead, and one Netlify Function keeps the registration count. The background art is by a real human artist, Kathryn Jasperson.",
     ],
     stack: ['Astro', 'Netlify', 'Alpine.js', 'Tailwind CSS', 'Leaflet', 'Netlify Functions'],
     pictures: [
@@ -474,20 +480,26 @@ export const sideProjects: SideProject[] = [
   },
   {
     ...projectFrom('wow-addons'),
-    kind: 'Three add-ons, written in Lua',
+    kind: 'Three addons, written in Lua',
     text: [
       "Lua was my first programming language over 20 years ago, and I still enjoy noodling with WoW addons these days. EmergencyAnnounce tells your group when you use a protective cooldown. WipeInsurance shows a player who can get the group back up after a wipe (and makes it easy to save them). CantHealAnnounce tells your party when the healer can't heal, and when they can again. These are all things I wanted to improve for myself in the game.",
-      'All three are on CurseForge, with thousands of downloads between them. GitHub Actions packages and publishes each release. I also had a pull request merged into the DaylightUI add-on suite.',
+      'All three are on CurseForge, with thousands of downloads between them. GitHub Actions packages and publishes each release. I also had a pull request merged into the DaylightUI addon suite.',
     ],
-    stack: ['Lua', 'WoW add-on API', 'Ace3', 'GitHub Actions', 'CurseForge'],
+    links: [
+      { phrase: 'EmergencyAnnounce', href: 'https://www.curseforge.com/wow/addons/emergencyannounce' },
+      { phrase: 'WipeInsurance', href: 'https://www.curseforge.com/wow/addons/wipeinsurance' },
+      { phrase: 'CantHealAnnounce', href: 'https://www.curseforge.com/wow/addons/canthealannounce' },
+      { phrase: 'DaylightUI', href: 'https://daylightui.com/' },
+    ],
+    stack: ['Lua', 'WoW addon API', 'Ace3', 'GitHub Actions', 'CurseForge'],
     featured: true,
   },
 ];
 
 export const about = [
-  "I started building websites in 2007 and I've stayed between design and engineering ever since. I've been a designer-developer, an agency engineering director, a college instructor and a principal engineer. Today I lead customer experience and services at Knapsack, and I still ship code.",
+  "I started building websites in 2007 and I've lived in the space between design and engineering ever since. I've been a designer-developer, an engineering director at an agency, a college instructor and a principal engineer. These days I run customer experience and services at Knapsack, and I still ship code.",
   'I love this work and I love teaching it. I taught web development at the Art Institute of Portland, co-organized two code-mentoring meetups in Portland, and have mentored new developers one-on-one for more than ten years.',
-  "I have an MBA and a bachelor's degree in business and economics from Washington State University. I'm also a council member of the Evergreen Mountain Bike Alliance, and I build trails as a volunteer in southwest Washington.",
+  "I've got an MBA and a bachelor's in business and economics from Washington State University. Away from the keyboard, I'm on the council of the Evergreen Mountain Bike Alliance and I volunteer building trails in southwest Washington.",
   "I'm always happy to nerd out about TypeScript, design systems and how AI is changing the way we build software.",
 ];
 

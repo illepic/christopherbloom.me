@@ -8,6 +8,6 @@ export const Default = { args: { href: 'https://bloom.rocks/', label: 'bloom.roc
 export const Long = {
   args: {
     href: 'https://www.curseforge.com/members/illepic/projects',
-    label: 'curseforge.com/members/illepic/projects/world-of-warcraft/add-ons/emergency-announce',
+    label: 'curseforge.com/members/illepic/projects/world-of-warcraft/addons/emergency-announce',
   },
 };

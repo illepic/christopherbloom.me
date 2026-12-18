@@ -10,5 +10,5 @@ export const Featured = { args: { project: named('Mush'), file: 'mush.exe', tone
 
 /** Without a picture, in half a row. */
 export const Compact = {
-  args: { project: { ...named('World of Warcraft add-ons'), featured: false }, file: 'world_of_warcraft_add_ons.exe', tone: 'purple' },
+  args: { project: { ...named('World of Warcraft addons'), featured: false }, file: 'world_of_warcraft_addons.exe', tone: 'purple' },
 };
