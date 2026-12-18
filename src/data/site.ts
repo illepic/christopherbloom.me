@@ -476,7 +476,7 @@ export const sideProjects: SideProject[] = [
     ...projectFrom('wow-addons'),
     kind: 'Three add-ons, written in Lua',
     text: [
-      "Lua was my first programming language, and I still write it. EmergencyAnnounce tells your group when you use a protective cooldown. WipeInsurance shows a paladin who can get the group back up after a wipe. CantHealAnnounce tells your party when the healer can't heal, and when they can again.",
+      "Lua was my first programming language over 20 years ago, and I still enjoy noodling with WoW addons these days. EmergencyAnnounce tells your group when you use a protective cooldown. WipeInsurance shows a player who can get the group back up after a wipe (and makes it easy to save them). CantHealAnnounce tells your party when the healer can't heal, and when they can again. These are all things I wanted to improve for myself in the game.",
       'All three are on CurseForge, with thousands of downloads between them. GitHub Actions packages and publishes each release. I also had a pull request merged into the DaylightUI add-on suite.',
     ],
     stack: ['Lua', 'WoW add-on API', 'Ace3', 'GitHub Actions', 'CurseForge'],
