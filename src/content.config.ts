@@ -2,8 +2,9 @@
  * Every collection of content on the site, and the shape of an entry in each.
  *
  * The tables in `src/data/tables` hold the facts, one row an entry, and a row points to another
- * with `reference()`. The files in `src/data/resumes` and `src/data/pages` pick rows to show, in
- * order. `src/data/README.md` explains how to add to them.
+ * with `reference()`. Writing that runs to paragraphs or has links in it is MDX, a file an entry.
+ * The files in `src/data/resumes` and `src/data/pages` pick entries to show, in order.
+ * `src/data/README.md` explains how to add to them.
  */
 import { defineCollection, reference } from 'astro:content';
 import { RESUME_PRIVATE_DIR } from 'astro:env/server';
@@ -28,9 +29,6 @@ const picture = z.strictObject({
   width: z.number().int(),
   height: z.number().int(),
 });
-
-/** A phrase in a text that links somewhere, at the first place the text says it. */
-const inlineLink = z.strictObject({ phrase: z.string(), href: z.url() });
 
 /* ---------- The tables ---------- */
 
@@ -160,17 +158,6 @@ const nonprofit = defineCollection({
   schema: z.strictObject({ role: z.string(), org: z.string() }),
 });
 
-/** One of the things I do, as a card on the home page. */
-const disciplines = defineCollection({
-  loader: table('disciplines'),
-  schema: z.strictObject({
-    icon: z.enum(['full-stack', 'tokens', 'architecture', 'design-to-code', 'agents', 'leadership']),
-    title: z.string(),
-    text: z.string(),
-    links: z.array(inlineLink).optional(),
-  }),
-});
-
 /** What a case study adds to the words it shows. */
 const extras = {
   pictures: z.array(picture).optional(),
@@ -198,16 +185,27 @@ const cases = defineCollection({
   ]),
 });
 
-/** A side project on the home page. Its name and link come from its piece of work. */
+/* ---------- Writing ---------- */
+
+/** One of the things I do, as a card on the home page. The card's words are the body of its file. */
+const disciplines = defineCollection({
+  loader: glob({ base: 'src/data/disciplines', pattern: '*.mdx' }),
+  schema: z.strictObject({
+    icon: z.enum(['full-stack', 'tokens', 'architecture', 'design-to-code', 'agents', 'leadership']),
+    title: z.string(),
+  }),
+});
+
+/**
+ * A side project on the home page. Its name and link come from its piece of work, and its words
+ * are the body of its file. On a phone, what is inside `<More>` waits behind a button.
+ */
 const projects = defineCollection({
-  loader: table('projects'),
+  loader: glob({ base: 'src/data/projects', pattern: '*.mdx' }),
   schema: z.strictObject({
     work: reference('work'),
     /** One line above the name: what kind of thing it is. */
     kind: z.string(),
-    /** A paragraph each. */
-    text: z.array(z.string()).min(1),
-    links: z.array(inlineLink).optional(),
     stack: z.array(z.string()),
     pictures: z.array(picture).optional(),
     /** The larger projects get a full-width window. */
@@ -341,8 +339,8 @@ export const collections = {
   community,
   education,
   nonprofit,
-  disciplines,
   cases,
+  disciplines,
   projects,
   resumes,
   versions,

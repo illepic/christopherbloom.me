@@ -32,9 +32,6 @@ export type WorkPiece = {
 
 export type Picture = NonNullable<CollectionEntry<'projects'>['data']['pictures']>[number];
 
-/** A phrase in a paragraph that links somewhere. */
-export type InlineLink = NonNullable<CollectionEntry<'projects'>['data']['links']>[number];
-
 export type CaseStudy = {
   title: string;
   /** Where and when. */
@@ -56,9 +53,6 @@ export type SideProject = {
   kind: string;
   /** Where to see it. Left out when there is nothing public to point at. */
   link?: Link;
-  text: string[];
-  /** Phrases in the text that link somewhere, each at the first place it is said. */
-  links?: InlineLink[];
   stack: string[];
   pictures?: Picture[];
   /** The larger projects get a full-width window. */
@@ -118,7 +112,7 @@ export async function caseStudy({ data }: CollectionEntry<'cases'>): Promise<Cas
   };
 }
 
-/** A side project, with the name and link of its piece of work. */
+/** A side project, with the name and link of its piece of work. Its words are the body of the entry. */
 export async function sideProject({ data: { work, ...project } }: CollectionEntry<'projects'>): Promise<SideProject> {
   const { name, title, link } = (await getEntry(work)).data;
   return { name: name ?? title, link, ...project };

@@ -1,8 +1,9 @@
 ---
 /** The home page. It only puts components together: every piece of markup and style belongs to one of them. Its words are in src/data/pages/home.yaml. */
-import { getCollection, getEntries } from 'astro:content';
+import { getCollection, getEntries, render } from 'astro:content';
 import ContactForm from '../components/contact/ContactForm.astro';
 import Button from '../components/controls/Button.astro';
+import ReadMore from '../components/controls/ReadMore.astro';
 import Rows from '../components/display/Rows.astro';
 import Stats from '../components/display/Stats.astro';
 import Ticker from '../components/display/Ticker.astro';
@@ -13,12 +14,14 @@ import Section from '../components/layout/Section.astro';
 import Stack from '../components/layout/Stack.astro';
 import CaseStudy from '../components/patterns/CaseStudy.astro';
 import Hero from '../components/patterns/Hero.astro';
+import IconCard from '../components/patterns/IconCard.astro';
 import IconCards from '../components/patterns/IconCards.astro';
 import ProjectCard from '../components/patterns/ProjectCard.astro';
 import TechStack from '../components/patterns/TechStack.astro';
 import TextFile from '../components/patterns/TextFile.astro';
 import Timeline from '../components/patterns/Timeline.astro';
 import Prose from '../components/text/Prose.astro';
+import Text from '../components/text/Text.astro';
 import Window from '../components/window/Window.astro';
 import { STORYBOOK_URL } from '../consts';
 import SitePage from '../layouts/SitePage.astro';
@@ -31,10 +34,12 @@ const [{ data: workPage }] = await getCollection('workPage');
 const resume = await publicResume();
 const [facts, disciplines, community, cases, projects] = await Promise.all([
   getEntries(home.facts),
-  getEntries(home.disciplines),
+  getEntries(home.disciplines).then((entries) => Promise.all(entries.map(async (entry) => ({ ...entry.data, ...(await render(entry)) })))),
   getEntries(home.community),
   getEntries(home.cases).then((entries) => Promise.all(entries.map(caseStudy))),
-  getEntries(home.projects).then((entries) => Promise.all(entries.map(sideProject))),
+  getEntries(home.projects).then((entries) =>
+    Promise.all(entries.map(async (entry) => ({ project: await sideProject(entry), ...(await render(entry)) }))),
+  ),
 ]);
 
 // A file name from a title: whole words, 28 characters at most.
@@ -76,7 +81,15 @@ const profiles = resume.links.filter((link) => !link.href.includes('christopherb
       </Section>
 
       <Section number="02" title="What I do" id="what">
-        <IconCards items={disciplines.map(({ data }) => data)} />
+        <IconCards>
+          {
+            disciplines.map(({ icon, title, Content }) => (
+              <IconCard icon={icon} title={title}>
+                <Content components={{ p: Text }} />
+              </IconCard>
+            ))
+          }
+        </IconCards>
       </Section>
 
       <Section number="03" title="Selected work" id="work">
@@ -94,8 +107,10 @@ const profiles = resume.links.filter((link) => !link.href.includes('christopherb
       <Section number="04" title="Side projects" id="projects">
         <Grid gap="6" gapWide="7" columnGap="6" ragged>
           {
-            projects.map((project, index) => (
-              <ProjectCard project={project} file={`${slug(project.name)}.exe`} tone={toneAt(index + 1)} />
+            projects.map(({ project, Content }, index) => (
+              <ProjectCard project={project} file={`${slug(project.name)}.exe`} tone={toneAt(index + 1)}>
+                <Content components={{ p: Text, More: ReadMore }} />
+              </ProjectCard>
             ))
           }
         </Grid>

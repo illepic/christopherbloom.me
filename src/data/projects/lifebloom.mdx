@@ -1,0 +1,34 @@
+---
+work: lifebloom-platform
+kind: A home for World of Warcraft guilds
+featured: true
+stack:
+  [
+    TanStack Start,
+    Effect,
+    Elysia,
+    Bun,
+    React,
+    Drizzle,
+    PostgreSQL,
+    Better Auth,
+    Discord API,
+    Tailwind CSS
+  ]
+pictures:
+  - name: lifebloom
+    alt: "The Lifebloom home page in dark mode: a purple flower in a wreath of leaves, vines down the
+      page, and the headline Your guild gathers in Discord. Here's where it grows."
+    width: 1600
+    height: 1000
+---
+
+I wanted one place for everything my guild needs, so I built it. A guild connects its Discord server and Battle.net, and gets a roster that stays current, a raid calendar with sign-ups, raid progress from Warcraft Logs, loot and DKP tracking, recruitment with applications and officer votes, and a Discord bot. It hosts many guilds, each with its own permissions and theme. It's live and a lot of people use it.
+
+<More about="Lifebloom Guild Hosting">
+
+The whole thing is one Bun process. TanStack Start renders the React front end, Elysia serves the API with types shared end to end, and all the server logic is written in Effect. The data lives in PostgreSQL through Drizzle. Anything that calls an outside service (Battle.net, Warcraft Logs, Discord) runs in a background job queue.
+
+I build it with coding agents. Every change starts from a written spec and plan, and a second agent reviews each pull request before I merge it.
+
+</More>

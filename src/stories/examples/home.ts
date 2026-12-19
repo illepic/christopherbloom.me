@@ -1,7 +1,6 @@
 /** Example words for the stories of the home page's components. The site's own are in src/data/pages/home.yaml. */
 import type { ComponentProps } from 'astro/types';
 import type Badge from '../../components/display/Badge.astro';
-import type IconCard from '../../components/patterns/IconCard.astro';
 
 export const hero = {
   eyebrow: 'Portland, Oregon · Forward-deployed Engineer at Knapsack',
@@ -163,12 +162,12 @@ export const facts = [
   { value: '~20', text: 'years building for the web' }
 ];
 
-export const disciplines: ComponentProps<typeof IconCard>[] = [
+/** `text` goes in the card's slot. */
+export const disciplines = [
   {
     icon: 'tokens',
     title: 'Design systems engineering',
-    text: "I built most of Knapsack's design-token engine. I work on component libraries and multi-brand theming in React, web components, Vue and Angular. The site has its own design system too. You can poke around all of it in Storybook.",
-    links: [ { phrase: 'Storybook', href: 'https://storybook.christopherbloom.me/' } ]
+    text: "I built most of Knapsack's design-token engine. I work on component libraries and multi-brand theming in React, web components, Vue and Angular. The site has its own design system too. You can poke around all of it in Storybook."
   },
   {
     icon: 'leadership',

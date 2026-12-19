@@ -1,0 +1,41 @@
+---
+work: mush-app
+kind: Group rides and shuttles for mountain bikers
+featured: true
+stack:
+  [
+    TanStack Start,
+    Elysia,
+    Effect,
+    Bun,
+    Drizzle,
+    PostGIS,
+    XState,
+    Expo,
+    React Native,
+    MapLibre
+  ]
+pictures:
+  - name: mush
+    alt: "The Post Canyon page in Mush, in dark mode: a relief map with green, blue and black trails
+      winding through the hills, and markers for each parking area"
+    caption: The trails at Post Canyon, near Hood River, and where to park.
+    width: 1600
+    height: 990
+  - name: mush-dashboard
+    alt: "The Mush dashboard in dark mode: a greeting, the next rides, recent activity, a count of
+      bikes, vehicles and racks, and a list of riding friends"
+    caption: "The dashboard: your next rides, your gear and your crew. The names of the crew are made up."
+    width: 1600
+    height: 990
+---
+
+Mush is where mountain bikers in Washington and Oregon plan group rides. You add your vehicle, rack and bike once. When you RSVP to a ride, Mush works out the shuttle: who drives, whose bike goes on which rack, and how many seats are left. It's a fully featured web app, with event chat, trail maps and trail work parties.
+
+<More about="Mush">
+
+It started in 2025 as an app called Shuttle, on Next.js, tRPC and Prisma. In 2026 I rebuilt it on Bun, TanStack Start, Elysia, Drizzle and Effect, with PostGIS for the trail maps. XState machines run the chat, RSVP and planning flows. I'm building a native app in Expo too, and it shares those machines with the web app. One package generates the mobile theme from the web stylesheet, so the two stay in step.
+
+I wrote most of the first month of the rebuild by hand. By July, coding agents were writing nearly all of it under my direction.
+
+</More>

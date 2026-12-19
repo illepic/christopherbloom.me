@@ -1,21 +1,17 @@
 ---
 /** A few paragraphs in a row. The first can open a little larger. */
 import Stack from '../layout/Stack.astro';
-import Linked from './Linked.astro';
 import Text from './Text.astro';
-import type { InlineLink } from '../../lib/work';
 
 interface Props {
   paragraphs: string[];
   /** Set the first paragraph larger. */
   lead?: boolean;
-  /** Phrases that link somewhere, each at the first place the paragraphs say it. */
-  links?: InlineLink[];
 }
 
-const { paragraphs, lead = false, links } = Astro.props;
+const { paragraphs, lead = false } = Astro.props;
 ---
 
 <Stack gap={lead ? '4' : '3'}>
-  {paragraphs.map((paragraph, index) => <Text size={lead && index === 0 ? 'lede' : 'body'}><Linked text={paragraph} links={links} /></Text>)}
+  {paragraphs.map((paragraph, index) => <Text size={lead && index === 0 ? 'lede' : 'body'}>{paragraph}</Text>)}
 </Stack>

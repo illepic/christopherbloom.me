@@ -1,0 +1,19 @@
+---
+/**
+ * The rest of a text. On a phone it waits behind a "Read more" button. On a desktop it is always shown.
+ * In MDX it is written as `<More about="…">`, around the paragraphs that can wait.
+ */
+import Stack from '../layout/Stack.astro';
+import Disclosure from './Disclosure.astro';
+
+interface Props {
+  /** What the text is about, so a screen reader can say which "Read more" this is. */
+  about: string;
+}
+
+const { about } = Astro.props;
+---
+
+<Disclosure label="Read more" description={`Read more about ${about}`} openOnDesktop>
+  <Stack gap="3"><slot /></Stack>
+</Disclosure>

@@ -263,8 +263,8 @@ export const cases: CaseStudy[] = [
   }
 ];
 
-/** One with pictures, and one with links in its text. */
-export const projects: SideProject[] = [
+/** One with pictures, and one without. `text` is a paragraph each, for the card's slot. */
+export const projects: (SideProject & { text: string[] })[] = [
   {
     name: 'Mush',
     link: { label: 'mush.bike', href: 'https://mush.bike/' },
@@ -311,12 +311,6 @@ export const projects: SideProject[] = [
     text: [
       "Lua was my first programming language over 20 years ago, and I still enjoy noodling with WoW addons these days. EmergencyAnnounce tells your group when you use a protective cooldown. WipeInsurance shows a player who can get the group back up after a wipe (and makes it easy to save them). CantHealAnnounce tells your party when the healer can't heal, and when they can again. These are all things I wanted to improve for myself in the game.",
       'All three are on CurseForge, with thousands of downloads between them. GitHub Actions packages and publishes each release. I also had a pull request merged into the DaylightUI addon suite.'
-    ],
-    links: [
-      { phrase: 'EmergencyAnnounce', href: 'https://www.curseforge.com/wow/addons/emergencyannounce' },
-      { phrase: 'WipeInsurance', href: 'https://www.curseforge.com/wow/addons/wipeinsurance' },
-      { phrase: 'CantHealAnnounce', href: 'https://www.curseforge.com/wow/addons/canthealannounce' },
-      { phrase: 'DaylightUI', href: 'https://daylightui.com/' }
     ],
     stack: [ 'Lua', 'WoW addon API', 'Ace3', 'GitHub Actions', 'CurseForge' ],
     featured: true

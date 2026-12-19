@@ -2,9 +2,8 @@
 /**
  * A side project in a window: what it is, where to see it, pictures, a few
  * paragraphs and the stack. A featured one fills its row and moves the stack beside the text.
- * On a phone, everything after the first paragraph waits behind a button.
+ * The paragraphs go in the slot. Those inside a ReadMore wait behind a button on a phone.
  */
-import Disclosure from '../controls/Disclosure.astro';
 import AddressBar from '../display/AddressBar.astro';
 import Chips from '../display/Chips.astro';
 import Screenshot from '../display/Screenshot.astro';
@@ -12,9 +11,6 @@ import Sidebar from '../layout/Sidebar.astro';
 import Stack from '../layout/Stack.astro';
 import Heading from '../text/Heading.astro';
 import Label from '../text/Label.astro';
-import Linked from '../text/Linked.astro';
-import Prose from '../text/Prose.astro';
-import Text from '../text/Text.astro';
 import Window from '../window/Window.astro';
 import type { SideProject } from '../../lib/work';
 import type { Tone } from '../../tokens/types';
@@ -27,7 +23,6 @@ interface Props {
 }
 
 const { project, file, tone = 'purple' } = Astro.props;
-const [first, ...rest] = project.text;
 ---
 
 <Window title={file} tone={tone} fullRow={project.featured}>
@@ -40,16 +35,7 @@ const [first, ...rest] = project.text;
         </Stack>
         {project.link && <AddressBar href={project.link.href} label={project.link.label} />}
         {project.pictures?.map((picture) => <Screenshot picture={picture} fit="part" />)}
-        <Stack gap="3">
-          <Text><Linked text={first} links={project.links} /></Text>
-          {
-            rest.length > 0 && (
-              <Disclosure label="Read more" description={`Read more about ${project.name}`} openOnDesktop>
-                <Prose paragraphs={rest} links={project.links} />
-              </Disclosure>
-            )
-          }
-        </Stack>
+        <Stack gap="3"><slot /></Stack>
         {
           !project.featured && (
             <Stack gap="2">
