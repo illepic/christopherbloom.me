@@ -306,6 +306,8 @@ const homePage = defineCollection({
     community: z.array(reference('community')),
     /** A paragraph each. */
     about: z.array(z.string()),
+    /** How to get in touch while the contact form is off. Take it out when the form goes live. */
+    reach: z.strictObject({ text: z.string(), label: z.string(), link: reference('links') }).optional(),
   }),
 });
 

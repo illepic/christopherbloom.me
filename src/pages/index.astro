@@ -1,6 +1,6 @@
 ---
 /** The home page. It only puts components together: every piece of markup and style belongs to one of them. Its words are in src/data/pages/home.yaml. */
-import { getCollection, getEntries, render } from 'astro:content';
+import { getCollection, getEntries, getEntry, render } from 'astro:content';
 import ContactForm from '../components/contact/ContactForm.astro';
 import Button from '../components/controls/Button.astro';
 import ReadMore from '../components/controls/ReadMore.astro';
@@ -52,6 +52,7 @@ const slug = (text: string) =>
     .replace(/^(.{1,28})(_.*)?$/, '$1');
 
 const profiles = resume.links.filter((link) => !link.href.includes('christopherbloom.me'));
+const reach = home.reach && { ...home.reach, href: (await getEntry(home.reach.link))!.data.href };
 ---
 
 <SitePage
@@ -130,6 +131,18 @@ const profiles = resume.links.filter((link) => !link.href.includes('christopherb
           {profiles.map((link) => <Button href={link.href} rel="me">{link.label}</Button>)}
           <Button href="/resume/" tone="teal">Résumé</Button>
         </Cluster>
+        {
+          reach && (
+            <Stack gap="3">
+              <Text>{reach.text}</Text>
+              <Cluster>
+                <Button href={reach.href} tone="teal" rel="me">
+                  {reach.label}
+                </Button>
+              </Cluster>
+            </Stack>
+          )
+        }
         <ContactForm />
       </Section>
     </Page>

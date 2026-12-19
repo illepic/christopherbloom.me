@@ -128,3 +128,9 @@ about:
   - >-
     I'm always happy to nerd out about TypeScript, design systems and how AI is changing the way we
     build software.
+
+# How to get in touch while the contact form is off. Take this out when the form goes live.
+reach:
+  text: Want to get in touch? Send me a message on LinkedIn.
+  label: Message me on LinkedIn
+  link: linkedin
