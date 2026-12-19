@@ -1,118 +1,118 @@
-# Every technology and method, written once. The value is how it is spelled everywhere.
+# Every technology and method, written once. `name` is how it is spelled everywhere.
 
-agent-skills: Agent skills
-alpine-js: Alpine.js
-angular: Angular
-anthropic-api: Anthropic API
-apollo: Apollo
-astro: Astro
-atomic-design: Atomic Design
-babel: Babel
-battle-net-api: Battle.net API
-better-auth: Better Auth
-bitbucket: Bitbucket
-build-performance: Build performance
-bun: Bun
-casl: CASL
-chai: Chai
-claude-code: Claude Code
-cloudflare: Cloudflare
-code-connect: Code Connect
-component-libraries: Component libraries
-css: CSS
-css-variables: CSS variables
-cursor: Cursor
-design-tokens: Design tokens
-discord-api: Discord API
-docker: Docker
-drizzle: Drizzle
-drupal: Drupal
-effect: Effect
-elm: Elm
-elysia: Elysia
-embedded-delivery: Embedded delivery
-esbuild: esbuild
-expo: Expo
-figma-mcp: Figma MCP
-figma-plugin-api: Figma Plugin API
-figma-rest-api: Figma REST API
-figma-variables: Figma Variables
-firebase: Firebase
-flow: Flow
-git: Git
-github: GitHub
-github-actions: GitHub Actions
-github-enterprise: GitHub Enterprise
-gitlab: GitLab
-graphql: GraphQL
-grunt: Grunt
-gulp: Gulp
-handlebars: Handlebars
-hasura: Hasura
-heroku: Heroku
-html: HTML
-html5: HTML5
-immer: Immer
-inbenta: Inbenta
-javascript: JavaScript
-jev: Jev
-jquery: jQuery
-leaflet: Leaflet
-less: Less
-lodash: Lodash
-lua: Lua
-maplibre: MapLibre
-mcp: MCP
-mocha: Mocha
-multi-brand-theming: Multi-brand theming
-mustache: Mustache
-mysql: MySQL
-netlify: Netlify
-next-js: Next.js
-node-js: Node.js
-npm: npm
-oidc: OIDC
-optimizely: Optimizely
-particle: Particle
-pattern-lab: Pattern Lab
-photoshop: Photoshop
-php: PHP
-playwright: Playwright
-pnpm: pnpm
-postgis: PostGIS
-postgresql: PostgreSQL
-qwen: Qwen
-react: React
-react-native: React Native
-redux: Redux
-render: Render
-responsive-design: Responsive design
-rxjs: RxJS
-saml: SAML
-sass: Sass
-shadcn-ui: shadcn/ui
-stacked-pull-requests: Stacked pull requests
-stenciljs: StencilJS
-storybook: Storybook
-style-dictionary: Style Dictionary
-subagents: Subagents
-t3-code: T3 Code
-tailwind-css: Tailwind CSS
-tanstack-start: TanStack Start
-tokens-studio: Tokens Studio
-twig: Twig
-typescript: TypeScript
-vagrant: Vagrant
-vercel: Vercel
-vercel-eve: Vercel eve
-vite: Vite
-vitest: Vitest
-vue: Vue
-w3c-design-tokens: W3C design tokens
-web-components: Web components
-web-standards: Web standards
-webdriverio: WebdriverIO
-webpack: webpack
-websockets: WebSockets
-xstate: XState
-zod: Zod
+agent-skills: { name: Agent skills }
+alpine-js: { name: Alpine.js }
+angular: { name: Angular }
+anthropic-api: { name: Anthropic API }
+apollo: { name: Apollo }
+astro: { name: Astro }
+atomic-design: { name: Atomic Design }
+babel: { name: Babel }
+battle-net-api: { name: Battle.net API }
+better-auth: { name: Better Auth }
+bitbucket: { name: Bitbucket }
+build-performance: { name: Build performance }
+bun: { name: Bun }
+casl: { name: CASL }
+chai: { name: Chai }
+claude-code: { name: Claude Code }
+cloudflare: { name: Cloudflare }
+code-connect: { name: Code Connect }
+component-libraries: { name: Component libraries }
+css: { name: CSS }
+css-variables: { name: CSS variables }
+cursor: { name: Cursor }
+design-tokens: { name: Design tokens }
+discord-api: { name: Discord API }
+docker: { name: Docker }
+drizzle: { name: Drizzle }
+drupal: { name: Drupal }
+effect: { name: Effect }
+elm: { name: Elm }
+elysia: { name: Elysia }
+embedded-delivery: { name: Embedded delivery }
+esbuild: { name: esbuild }
+expo: { name: Expo }
+figma-mcp: { name: Figma MCP }
+figma-plugin-api: { name: Figma Plugin API }
+figma-rest-api: { name: Figma REST API }
+figma-variables: { name: Figma Variables }
+firebase: { name: Firebase }
+flow: { name: Flow }
+git: { name: Git }
+github: { name: GitHub }
+github-actions: { name: GitHub Actions }
+github-enterprise: { name: GitHub Enterprise }
+gitlab: { name: GitLab }
+graphql: { name: GraphQL }
+grunt: { name: Grunt }
+gulp: { name: Gulp }
+handlebars: { name: Handlebars }
+hasura: { name: Hasura }
+heroku: { name: Heroku }
+html: { name: HTML }
+html5: { name: HTML5 }
+immer: { name: Immer }
+inbenta: { name: Inbenta }
+javascript: { name: JavaScript }
+jev: { name: Jev }
+jquery: { name: jQuery }
+leaflet: { name: Leaflet }
+less: { name: Less }
+lodash: { name: Lodash }
+lua: { name: Lua }
+maplibre: { name: MapLibre }
+mcp: { name: MCP }
+mocha: { name: Mocha }
+multi-brand-theming: { name: Multi-brand theming }
+mustache: { name: Mustache }
+mysql: { name: MySQL }
+netlify: { name: Netlify }
+next-js: { name: Next.js }
+node-js: { name: Node.js }
+npm: { name: npm }
+oidc: { name: OIDC }
+optimizely: { name: Optimizely }
+particle: { name: Particle }
+pattern-lab: { name: Pattern Lab }
+photoshop: { name: Photoshop }
+php: { name: PHP }
+playwright: { name: Playwright }
+pnpm: { name: pnpm }
+postgis: { name: PostGIS }
+postgresql: { name: PostgreSQL }
+qwen: { name: Qwen }
+react: { name: React }
+react-native: { name: React Native }
+redux: { name: Redux }
+render: { name: Render }
+responsive-design: { name: Responsive design }
+rxjs: { name: RxJS }
+saml: { name: SAML }
+sass: { name: Sass }
+shadcn-ui: { name: shadcn/ui }
+stacked-pull-requests: { name: Stacked pull requests }
+stenciljs: { name: StencilJS }
+storybook: { name: Storybook }
+style-dictionary: { name: Style Dictionary }
+subagents: { name: Subagents }
+t3-code: { name: T3 Code }
+tailwind-css: { name: Tailwind CSS }
+tanstack-start: { name: TanStack Start }
+tokens-studio: { name: Tokens Studio }
+twig: { name: Twig }
+typescript: { name: TypeScript }
+vagrant: { name: Vagrant }
+vercel: { name: Vercel }
+vercel-eve: { name: Vercel eve }
+vite: { name: Vite }
+vitest: { name: Vitest }
+vue: { name: Vue }
+w3c-design-tokens: { name: W3C design tokens }
+web-components: { name: Web components }
+web-standards: { name: Web standards }
+webdriverio: { name: WebdriverIO }
+webpack: { name: webpack }
+websockets: { name: WebSockets }
+xstate: { name: XState }
+zod: { name: Zod }

@@ -1,0 +1,132 @@
+# The case studies on the home page.
+#
+# work      → work, the piece whose words it shows. One with no piece has words of its own.
+# pictures  screenshots in public/pictures/, made with `bun run pictures`
+# links     buttons that lead to the work itself
+# fresh     true for the most recent one, which gets a "New!" sticker
+
+this-site:
+  work: this-site
+  fresh: true
+  pictures:
+    - name: storybook-light
+      alt: >-
+        Storybook showing the top of this page in light mode, beside the list of components, with no
+        accessibility violations found
+      caption: The top of this page in Storybook, with its accessibility results below it.
+      width: 1600
+      height: 1200
+    - name: storybook-dark
+      alt: The top of this page in Storybook in dark mode, with its colors changed by the tokens
+      caption: The same component in dark mode. Only the token values change.
+      width: 1600
+      height: 1200
+  links:
+    - label: Open Storybook
+      href: https://storybook.christopherbloom.me/
+    - label: This window in Storybook
+      href: https://storybook.christopherbloom.me/?path=/docs/patterns-casestudy--docs
+    - label: The color tokens
+      href: https://storybook.christopherbloom.me/?path=/story/foundations-colour--tokens
+    - label: Source on GitHub
+      href: https://github.com/illepic/christopherbloom.me
+
+token-engine:
+  work: token-engine
+  pictures:
+    - name: knapsack-theme-table
+      alt: >-
+        The theme collection in Knapsack: a table of variables with a column each for arcadiaLight,
+        arcadiaDark, basisLight, basisDark and Knapsack. The rows are grouped into action,
+        background, brand and text. The action color points to brand.color in every column, and its
+        swatch is purple, orange or red depending on the brand
+      caption: >-
+        Five themes in Knapsack's demo. The action color points to the brand color, so it follows
+        each brand.
+      width: 1600
+      height: 1000
+    - name: knapsack-four-themes
+      alt: >-
+        The same web page four times: purple with a sans-serif font for the Arcadia brand, in light
+        and dark, and orange with a serif font for the Basis brand, in light and dark
+      caption: One page built from the same components, shown in four of those themes.
+      width: 1600
+      height: 1000
+  links:
+    - label: Open the public demo
+      href: https://app.knapsack.cloud/site/demo/latest/pages/themes
+
+figma-retokenizer:
+  work: figma-retokenizer
+
+agents:
+  title: How I build with AI coding agents
+  context: Knapsack and my own products · 2026
+  rows:
+    - label: Constraint
+      text: >-
+        AI coding agents write a ton of code really fast, and some of it is flat-out wrong. Somebody
+        has to catch that before it merges.
+    - label: My role
+      text: I write the spec, review the agent's plan, and decide what gets merged.
+    - label: Approach
+      text: >-
+        I start from a written spec and plan, run many agents in parallel, and have a second agent
+        review the first one's work. Strict types, tests and lint rules catch what review misses.
+    - label: Outcome
+      text: >-
+        At Knapsack, I took the whole application UI from 2,263 type errors to zero under strict
+        TypeScript, in 18 stacked pull requests. I introduced that workflow to the team. On
+        Lifebloom, a product of my own, more than 200 pull requests merged and 387 test files were
+        written in 40 days.
+  flow: [spec, plan, parallel agents, agent review, merge]
+  tags: [Claude Code, T3 Code, Cursor, MCP, Strict TypeScript, Stacked pull requests]
+
+particle:
+  work: particle
+  pictures:
+    - name: particle
+      alt: >-
+        The title slide of my talk on Particle: a purple goat in a space helmet in front of a
+        galaxy, and the words Opinionated tools to build Design Systems
+      caption: The title slide of my talk on Particle
+      width: 1600
+      height: 956
+  links:
+    - label: My slides
+      href: https://slides.com/illepic/particle
+    - label: Source on GitHub
+      href: https://github.com/phase2/particle
+
+mac-cosmetics:
+  work: mac-cosmetics
+  pictures:
+    - name: mac-cosmetics
+      alt: >-
+        The lipstick page of maccosmetics.com: close-ups of red lipstick behind the word Lipstick,
+        under a black menu bar, with product names and ratings below
+      caption: The lipstick page in April 2016, from the Internet Archive
+      width: 1600
+      height: 800
+
+weight-watchers:
+  work: weight-watchers
+  pictures:
+    - name: weight-watchers
+      alt: >-
+        The front page of weightwatchers.com: a runner smiling in the sun beside the words Join Free
+        and Lose 10 Lbs On Us, and a blue Join Today button
+      caption: The front page in February 2016, from the Internet Archive
+      width: 1600
+      height: 1000
+
+estee-lauder:
+  work: estee-lauder
+  pictures:
+    - name: estee-lauder
+      alt: >-
+        The front page of esteelauder.com: bottles of Advanced Night Repair beside the words 20% Off
+        and a Shop Now button
+      caption: The front page in June 2017, from the Internet Archive
+      width: 1600
+      height: 956

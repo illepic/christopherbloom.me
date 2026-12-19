@@ -1,5 +1,8 @@
-# The public résumé. It only lists ids from the tables, in the order they show.
-# Another version follows this one in any section it leaves out.
+# The public résumé. Under its first few lines it only lists ids from the tables, in the order they
+# show.
+
+name: Christopher Bloom
+location: Portland, Oregon
 
 headline: Front-end Architect and Engineering Lead
 tagline: Front-end platforms, design systems, agent-first engineering

@@ -1,5 +1,6 @@
 ---
-/** The home page. It only puts components together: every piece of markup and style belongs to one of them. */
+/** The home page. It only puts components together: every piece of markup and style belongs to one of them. Its words are in src/data/pages/home.yaml. */
+import { getCollection, getEntries } from 'astro:content';
 import ContactForm from '../components/contact/ContactForm.astro';
 import Button from '../components/controls/Button.astro';
 import Rows from '../components/display/Rows.astro';
@@ -19,22 +20,22 @@ import TextFile from '../components/patterns/TextFile.astro';
 import Timeline from '../components/patterns/Timeline.astro';
 import Prose from '../components/text/Prose.astro';
 import Window from '../components/window/Window.astro';
-import { base as resume, community, facts } from '../data/resume';
-import {
-  about,
-  cases,
-  coreTech,
-  disciplines,
-  hero,
-  now,
-  sideProjects,
-  storybook,
-  tech,
-  ticker,
-  workPage,
-} from '../data/site';
+import { STORYBOOK_URL } from '../consts';
 import SitePage from '../layouts/SitePage.astro';
+import { publicResume } from '../lib/resume';
+import { caseStudy, sideProject } from '../lib/work';
 import { toneAt } from '../tokens/types';
+
+const [{ data: home }] = await getCollection('homePage');
+const [{ data: workPage }] = await getCollection('workPage');
+const resume = await publicResume();
+const [facts, disciplines, community, cases, projects] = await Promise.all([
+  getEntries(home.facts),
+  getEntries(home.disciplines),
+  getEntries(home.community),
+  getEntries(home.cases).then((entries) => Promise.all(entries.map(caseStudy))),
+  getEntries(home.projects).then((entries) => Promise.all(entries.map(sideProject))),
+]);
 
 // A file name from a title: whole words, 28 characters at most.
 const slug = (text: string) =>
@@ -56,26 +57,26 @@ const profiles = resume.links.filter((link) => !link.href.includes('christopherb
   <Stack gap="6" gapWide="8">
     <Page>
       <Stack gap="4" gapWide="5">
-        <Hero {...hero}>
+        <Hero {...home.hero}>
           <Button href="#work" tone="teal">See the work</Button>
           <Button href="/resume/">Résumé</Button>
-          <Button href={storybook.href}>Storybook</Button>
+          <Button href={STORYBOOK_URL}>Storybook</Button>
         </Hero>
-        <Stats items={facts} />
+        <Stats items={facts.map(({ data }) => data)} />
       </Stack>
     </Page>
 
-    <Ticker words={ticker} />
+    <Ticker words={home.ticker} />
 
     <Page>
-      <TextFile file="now.txt" text={now.text} />
+      <TextFile file="now.txt" text={home.now} />
 
       <Section number="01" title="Tech I work in" id="tech">
-        <TechStack groups={tech} starred={coreTech} file="tech_stack.exe" />
+        <TechStack groups={home.tech} starred={home.starred} file="tech_stack.exe" />
       </Section>
 
       <Section number="02" title="What I do" id="what">
-        <IconCards items={disciplines} />
+        <IconCards items={disciplines.map(({ data }) => data)} />
       </Section>
 
       <Section number="03" title="Selected work" id="work">
@@ -93,7 +94,7 @@ const profiles = resume.links.filter((link) => !link.href.includes('christopherb
       <Section number="04" title="Side projects" id="projects">
         <Grid gap="6" gapWide="7" columnGap="6" ragged>
           {
-            sideProjects.map((project, index) => (
+            projects.map((project, index) => (
               <ProjectCard project={project} file={`${slug(project.name)}.exe`} tone={toneAt(index + 1)} />
             ))
           }
@@ -105,11 +106,11 @@ const profiles = resume.links.filter((link) => !link.href.includes('christopherb
       </Section>
 
       <Section number="06" title="Talks, podcasts and mentoring" id="speaking">
-        <Window title="talks_and_teaching.txt" tone="yellow"><Rows items={community} loose /></Window>
+        <Window title="talks_and_teaching.txt" tone="yellow"><Rows items={community.map(({ data }) => data)} loose /></Window>
       </Section>
 
       <Section number="07" title="About me" id="about">
-        <Window title="about_me.html" tone="teal" menu><Prose paragraphs={about} lead /></Window>
+        <Window title="about_me.html" tone="teal" menu><Prose paragraphs={home.about} lead /></Window>
         <Cluster>
           {profiles.map((link) => <Button href={link.href} rel="me">{link.label}</Button>)}
           <Button href="/resume/" tone="teal">Résumé</Button>

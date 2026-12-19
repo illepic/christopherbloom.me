@@ -1,5 +1,130 @@
-# What the home page shows from the tables. Its career section follows the public résumé.
+# The home page: its own words, and what it shows from the tables, in order.
+# Its career section follows the public résumé.
+
+hero:
+  eyebrow: Portland, Oregon · Forward-deployed Engineer at Knapsack
+  # The words inside [brackets] are set in the brush script.
+  title: I build design systems and the tools that [put them to work.]
+  lede: >-
+    I've been building for the web since 2007. At Phase2 I ran a group of 20+ engineers. At Knapsack
+    I wrote a huge chunk of the design-token engine that Fortune 500 teams run in production, and
+    led our move to a new authentication platform and enterprise single sign-on. These days I work
+    agent-first, with a bunch of coding agents running in parallel and a separate agent reviewing
+    everything before it merges.
+
+# The picture that goes with a link to the site. It also shows my name and the hero's title.
+share:
+  subject: Design systems · Technology leadership
+  address: christopherbloom.me
 
 facts: [phase2-engineers, colleague-reviews, sites-and-apps, webby-nomination, talks, years-building]
 
+# Words that scroll past under the hero: skills mixed with technologies. No employers, clients or projects.
+ticker:
+  - Forward-deployed engineering
+  - React
+  - Design systems
+  - Claude Code
+  - Agent-first engineering
+  - TanStack Start
+  - Design tokens
+  - MCP
+  - Enterprise single sign-on
+  - Full-stack TypeScript
+  - Figma Variables
+  - Multi-tenant architecture
+  - T3 Code
+  - Custom Figma plugins
+  - Effect
+  - Design systems for AI
+  - Web components
+  - Front-end architecture
+  - PostgreSQL
+  - Sales engineering
+  - Astro
+  - Teaching and mentoring
+
+now: >-
+  At Knapsack I wear a few hats: technical lead on enterprise sales, running customer experience and
+  services, and still shipping product code. Any given week I'm building demos on a prospect's own
+  components, jumping into customers' repos to get their components, tokens and AI tools into
+  production, and merging features into our own platform. Pretty much all of it gets built with AI
+  coding agents.
+
+# The technology list: only things I have shipped with.
+tech:
+  - group: Languages
+    items: [TypeScript, JavaScript, HTML, CSS, Sass, SQL, Lua]
+  - group: Front end
+    items:
+      [
+        React, TanStack Start, TanStack Query, Tailwind CSS, XState, Next.js, Web components, Vue,
+        Angular, shadcn/ui, Astro, Vite, webpack, React Native, Expo,
+      ]
+  - group: Back end
+    items: [Effect, Elysia, Bun, Drizzle, PostgreSQL, Node.js, GraphQL, Apollo, Hasura, Zod]
+  - group: AI agents
+    items:
+      [
+        Claude Code, T3 Code, Cursor, Model Context Protocol (MCP), Anthropic API,
+        Agent skills and subagents, Vercel eve, Jev,
+      ]
+  - group: Design systems
+    items:
+      [
+        Design tokens, Figma Variables, Storybook, Figma Plugin API, Figma REST API, Figma MCP,
+        Code Connect, Tokens Studio, Style Dictionary, DTCG token format, Multi-brand theming,
+      ]
+  - group: Identity
+    items: [Better Auth, Auth0, SAML, OIDC, Single sign-on]
+  - group: Testing
+    items:
+      [
+        Playwright, Vitest, React Testing Library, Accessibility testing (axe), Strict TypeScript,
+        Biome,
+      ]
+  - group: Delivery
+    items:
+      [
+        Stacked pull requests, GitHub Actions, Vercel, Cloudflare, Docker, GitLab, Bitbucket,
+        Netlify, Render, OpenTelemetry, Sentry, PostHog,
+      ]
+  - group: Before 2021
+    items: [Atomic Design, Pattern Lab, Redux, RxJS, StencilJS, Elm, jQuery, Drupal, PHP, Twig]
+
+# These get a star, and come first in their group.
+starred:
+  [
+    TypeScript, React, TanStack Start, TanStack Query, Tailwind CSS, XState, Design tokens,
+    Figma Variables, Claude Code, Effect, Elysia, Bun, Drizzle, PostgreSQL, Better Auth, Playwright,
+  ]
+
+disciplines: [design-systems, leadership, agent-first, design-to-code, full-stack, architecture]
+
+cases:
+  [
+    this-site, token-engine, figma-retokenizer, agents, particle, mac-cosmetics, weight-watchers,
+    estee-lauder,
+  ]
+
+projects: [lifebloom, mush, yacolt-burn, wow-addons]
+
 community: [talks-full, podcast, webinars, writing, mentoring-full]
+
+about:
+  - >-
+    I started building websites in 2007 and I've lived in the space between design and engineering
+    ever since. I've been a designer-developer, an engineering director at an agency, a college
+    instructor and a principal engineer. These days I run customer experience and services at
+    Knapsack, and I still ship code.
+  - >-
+    I love this work and I love teaching it. I taught web development at the Art Institute of
+    Portland, co-organized two code-mentoring meetups in Portland, and have mentored new developers
+    one-on-one for more than ten years.
+  - >-
+    I've got an MBA and a bachelor's in business and economics from Washington State University.
+    Away from the keyboard, I'm on the council of the Evergreen Mountain Bike Alliance and I
+    volunteer building trails in southwest Washington.
+  - >-
+    I'm always happy to nerd out about TypeScript, design systems and how AI is changing the way we
+    build software.

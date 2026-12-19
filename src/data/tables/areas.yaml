@@ -1,10 +1,10 @@
 # The subjects a piece of work can belong to.
 
-agents: AI agents
-full-stack: Full-stack TypeScript
-design-systems: Design systems
-architecture: Architecture
-performance: Performance and reliability
-front-end: Consumer sites
-leadership: Leadership and teaching
-community: Community projects
+agents: { label: AI agents }
+full-stack: { label: Full-stack TypeScript }
+design-systems: { label: Design systems }
+architecture: { label: Architecture }
+performance: { label: Performance and reliability }
+front-end: { label: Consumer sites }
+leadership: { label: Leadership and teaching }
+community: { label: Community projects }

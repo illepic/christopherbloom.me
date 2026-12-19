@@ -1,13 +1,13 @@
-# The site's data
+# The site's content
+
+All of it is in [Astro content collections](https://docs.astro.build/en/guides/content-collections/). `src/content.config.ts` names every collection and gives the shape of an entry in each.
 
 Every fact is a row in a table, written once. Rows point to each other by id. The résumés and the pages are made by picking rows, so a correction in a table reaches all of them.
 
 ```text
-tables/    the facts: one file per table
-resumes/   what each version of the résumé shows: lists of ids
-pages/     what the home page shows: lists of ids
-library/   the code that joins them and checks them
-site.ts    the home page's own writing
+tables/    the facts: one file per collection, one row per entry
+resumes/   what each version of the résumé shows: its own few lines, and lists of ids
+pages/     what the home page and the work page show: their own words, and lists of ids
 ```
 
 ## The tables
@@ -27,50 +27,41 @@ A row's key is its id: lower-case words joined by hyphens.
 | `summaries`, `strengths` | a paragraph, a few words | |
 | `community` | talks, podcasts, writing, mentoring | |
 | `education`, `nonprofit`, `links` | a degree, a position, a profile | |
+| `disciplines` | a card under "What I do" on the home page | |
+| `cases` | a case study on the home page | `work` → work |
+| `projects` | a side project on the home page | `work` → work |
 
-`person.yaml` is the one file that isn't a table. The fields of each table are described at the top of its file, and `library/schema.ts` has the exact shapes and the list of links.
+The fields of each table are described at the top of its file, and `src/content.config.ts` has the exact shapes. A field that points to another table is a `reference()` there.
 
 Two rules keep the tables clean:
 
 - **A table holds facts, never layout.** Headings, order and which rows to show belong in `resumes/` and `pages/`.
-- **What can be worked out isn't written down.** A job's years come from its roles. A duty about a piece of work gets its job from that work.
+- **What can be worked out isn't written down.** A job's years come from its roles. A case study made from a piece of work shows that piece's words.
 
-`>-` starts a text that can run over several lines and use any punctuation.
+`>-` starts a text that can run over several lines and use any punctuation. A figure that is meant as text, such as `"21"`, needs quotes.
 
 ## Add things
 
 - **A job:** a row in `jobs`, and at least one in `roles`.
-- **A project:** a row in `work`. It appears on `/work/` by itself, in the order of the file. `outcome` is required, and the build stops without one. If there isn't one to give yet, leave the project out until there is.
+- **A project:** a row in `work`, then its id in `pages/work.yaml` at the place it should show on `/work/`. `outcome` is required, and the build stops without one. If there isn't one to give yet, leave the project out until there is.
 - **A project on the résumé:** also a row in `duties` that points to it, then that duty's id in a file in `resumes/`.
 - **Another way to say the same thing:** another row in `duties`, with the same links. To find every sentence about a project, search `duties` for its id.
 - **A technology:** a row in `tech`, then its id where it was used. It gets a button on `/work/` once two projects have it.
+- **A case study or side project on the home page:** a row in `cases` or `projects`, then its id in `pages/home.yaml`.
 
 The filters on `/work/` are part of the address, so a link can open the page already filtered: `/work/?area=agents`, `/work/?where=phase2&tech=drupal`.
 
-## Make a version of the résumé
+## How a page reads it
 
-1. Copy `resumes/example.yaml` to `private/<name>.yaml`, at the top of the project. Make that folder if it is not there yet.
-2. Set the headline and tagline, then list ids in the order you want. A section you leave out follows `resumes/public.yaml`.
-   - `jobs` shows a job in full. Each section under it has a title, duties, and the technologies to show beside them.
-   - `earlier` shows a job on one line.
-   - `projects` lists duties about projects of my own.
-3. If it needs something the public résumé doesn't say, add the row to a file in `private/tables/`, named like the public table. Those rows can point to public ones. They can't replace them, and they never appear on `/work/`.
-4. Run `bun run dev:variants` and open `/resume/<name>/`, or run `bun run pdf`. A dev server that is already running needs a restart to find a new version. Later edits show when you refresh the page.
+A page asks for its entries with `getCollection()` and `getEntries()` from `astro:content`, and hands plain values to its components. The two files in `src/lib/` do the looking up that more than one page needs: `resume.ts` puts a version of the résumé together, and `work.ts` gives a piece of work, a case study or a side project the names its ids stand for.
 
-The email and phone come from `private/_contact.yaml`:
-
-```yaml
-email: "name@example.com"
-phone: "555-555-0100"
-```
-
-Git ignores `private/`. `RESUME_PRIVATE_DIR` in `.env` can name another folder to use in its place (see `library/private.ts`). The public résumé can't use a private row: the build stops and says the id does not exist.
+Components never read the collections. Their stories use the examples in `src/stories/examples/`.
 
 ## Check it
 
-```sh
-bun run check:private                # every link and version holds together, and nothing private is in a file git would publish
-bun src/data/library/check.ts dist   # the same, and nothing private is in the built site
-```
+Astro checks every entry against its shape when it builds or starts the dev server. A misspelled field, a missing one or a wrong kind of value stops it, with the file and the field. An id that does not exist is reported the same way, with the entry and the field that names it.
 
-A misspelled id, a repeated id or a missing field stops the build, and the message gives the file and the id.
+```sh
+bun run check:private                  # nothing private is in a file git would publish
+bun scripts/check-private.ts dist      # the same, and nothing private is in the built site
+```

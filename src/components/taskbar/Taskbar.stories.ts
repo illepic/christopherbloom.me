@@ -1,4 +1,4 @@
-import { taskbarLinks } from '../../data/site';
+import { taskbarLinks } from '../../consts';
 import StartButton from './StartButton.astro';
 import Taskbar from './Taskbar.astro';
 

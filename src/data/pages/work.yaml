@@ -1,0 +1,43 @@
+# The page with every piece of work on it: its own words, and the pieces, in the order they show.
+# A piece that is not listed here is not on the page.
+
+title: Work and what came of it
+text: >-
+  These are features and projects I led or built. Each one starts with its outcome. Pick a subject,
+  a place or a technology to narrow them down, or press a technology on any card.
+description: >-
+  Features and projects by Christopher Bloom, each with its outcome: design systems, full-stack
+  TypeScript, AI agents, architecture and leadership. Filter them by subject or technology.
+# The button on the home page that leads here.
+cta: See all my work
+
+pieces:
+  - strict-typescript
+  - token-engine
+  - read-only-deploys
+  - single-sign-on
+  - build-speed
+  - ai-engagement
+  - changelog-pipeline
+  - figma-importer
+  - customer-documents
+  - platform-migration
+  - prop-inference
+  - hosting-upgrade
+  - enterprise-sales
+  - figma-retokenizer
+  - pinterest-help-center
+  - mac-cosmetics
+  - jo-malone
+  - estee-lauder
+  - weight-watchers
+  - wilson-center
+  - particle
+  - internship-program
+  - sony-music
+  - this-site
+  - lifebloom-platform
+  - mush-app
+  - yacolt-burn
+  - wow-addons
+  - downfall-site

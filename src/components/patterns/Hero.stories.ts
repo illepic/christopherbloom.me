@@ -1,4 +1,4 @@
-import { hero } from '../../data/site';
+import { hero } from '../../stories/examples/home';
 import Button from '../controls/Button.astro';
 import Hero from './Hero.astro';
 

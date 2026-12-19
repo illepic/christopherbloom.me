@@ -1,4 +1,4 @@
-import { base } from '../../data/resume';
+import { resume } from '../../stories/examples/resume';
 import ResumeBullets from './ResumeBullets.astro';
 import ResumeFacts from './ResumeFacts.astro';
 import ResumeHeader from './ResumeHeader.astro';
@@ -17,17 +17,17 @@ export default {
 
 const onPaper = (component: unknown, props: object) => ({ args: { framed: true, slots: { default: { component, props } } } });
 
-export const Header = onPaper(ResumeHeader, base);
+export const Header = onPaper(ResumeHeader, resume);
 
-export const Facts = onPaper(ResumeFacts, { items: base.highlights });
+export const Facts = onPaper(ResumeFacts, { items: resume.highlights });
 
-export const Job = onPaper(ResumeJob, { job: base.experience[0] });
+export const Job = onPaper(ResumeJob, { job: resume.experience[0] });
 
-export const Project = onPaper(ResumeProject, { project: base.projects[0] });
+export const Project = onPaper(ResumeProject, { project: resume.projects[0] });
 
 /** On a sheet, a script shows as many as fit beside the text. */
-export const Technologies = onPaper(ResumeTech, { items: base.experience[0].work[0].tech });
+export const Technologies = onPaper(ResumeTech, { items: resume.experience[0].work[0].tech });
 
-export const Bullets = onPaper(ResumeBullets, { items: base.experience[0].work[0].bullets });
+export const Bullets = onPaper(ResumeBullets, { items: resume.experience[0].work[0].bullets });
 
-export const Lines = onPaper(ResumeLines, { items: base.strengths });
+export const Lines = onPaper(ResumeLines, { items: resume.strengths });

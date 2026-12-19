@@ -1,0 +1,325 @@
+/**
+ * Every collection of content on the site, and the shape of an entry in each.
+ *
+ * The tables in `src/data/tables` hold the facts, one row an entry, and a row points to another
+ * with `reference()`. The files in `src/data/resumes` and `src/data/pages` pick rows to show, in
+ * order. `src/data/README.md` explains how to add to them.
+ */
+import { defineCollection, reference } from 'astro:content';
+import { file, glob } from 'astro/loaders';
+import { z } from 'astro/zod';
+
+/** A table: one YAML file, with the id of each row as its key. */
+const table = (name: string) => file(`src/data/tables/${name}.yaml`);
+
+const year = z.number().int().min(1990).max(2100);
+const link = z.strictObject({ label: z.string(), href: z.url() });
+
+/** A screenshot in `public/pictures/`, made with `bun run pictures`. */
+const picture = z.strictObject({
+  /** The file name, without its size. */
+  name: z.string(),
+  /** What it shows, for someone who cannot see it. */
+  alt: z.string(),
+  /** A line under it. */
+  caption: z.string().optional(),
+  /** Its size in pixels, so the page keeps the space while it loads. */
+  width: z.number().int(),
+  height: z.number().int(),
+});
+
+/** A phrase in a text that links somewhere, at the first place the text says it. */
+const inlineLink = z.strictObject({ phrase: z.string(), href: z.url() });
+
+/* ---------- The tables ---------- */
+
+/** Where else to find me. */
+const links = defineCollection({ loader: table('links'), schema: link });
+
+/** An employer. Its years come from its roles. */
+const jobs = defineCollection({
+  loader: table('jobs'),
+  schema: z.strictObject({
+    org: z.string(),
+    place: z.string().optional(),
+    /** What the organization is. */
+    about: z.string().optional(),
+    /** What I did there, in a few words. */
+    summary: z.string().optional(),
+  }),
+});
+
+/** A title held at a job. */
+const roles = defineCollection({
+  loader: table('roles'),
+  schema: z
+    .strictObject({
+      job: reference('jobs'),
+      title: z.string(),
+      start: year,
+      /** Left out while I still hold it. */
+      end: year.optional(),
+    })
+    .refine(({ start, end }) => end === undefined || end >= start, 'ends before it starts'),
+});
+
+/** Who the work was for, beyond the employer. */
+const clients = defineCollection({
+  loader: table('clients'),
+  schema: z.strictObject({
+    name: z.string(),
+    /** One that cannot be named in public. The name then only describes it. */
+    unnamed: z.boolean().optional(),
+  }),
+});
+
+/** A subject a piece of work can belong to. */
+const areas = defineCollection({ loader: table('areas'), schema: z.strictObject({ label: z.string() }) });
+
+/** A technology or method, and how it is spelled everywhere. */
+const tech = defineCollection({ loader: table('tech'), schema: z.strictObject({ name: z.string() }) });
+
+/** A feature or project, with its outcome. */
+const work = defineCollection({
+  loader: table('work'),
+  schema: z
+    .strictObject({
+      title: z.string(),
+      /** The product's own name, where it has one. */
+      name: z.string().optional(),
+      /** Left out for a project of my own. */
+      job: reference('jobs').optional(),
+      /** The titles I held while I did it. */
+      roles: z.array(reference('roles')).optional(),
+      client: reference('clients').optional(),
+      start: year.optional(),
+      /** Left out while it is still going. */
+      end: year.optional(),
+      /** The most important first. */
+      areas: z.array(reference('areas')).min(1),
+      tech: z.array(reference('tech')).default([]),
+      problem: z.string().optional(),
+      /** What my part was. */
+      contribution: z.string(),
+      approach: z.string().optional(),
+      /** A left-to-right flow, drawn as chips. */
+      steps: z.array(z.string()).optional(),
+      /** Addresses to list, when the work was many sites. */
+      sites: z.array(z.string()).optional(),
+      /** Nothing gets in without one. */
+      outcome: z.strictObject({ headline: z.string(), text: z.string() }),
+      link: link.optional(),
+    })
+    .refine(({ start, end }) => end === undefined || (start !== undefined && end >= start), 'ends before it starts'),
+});
+
+/** What I did, one sentence a row, as a résumé says it. */
+const duties = defineCollection({
+  loader: table('duties'),
+  schema: z
+    .strictObject({
+      job: reference('jobs').optional(),
+      /** Every piece of work the sentence is about. */
+      work: z.array(reference('work')).optional(),
+      text: z.string(),
+    })
+    .refine(({ job, work }) => job !== undefined || work !== undefined, 'needs a job or a piece of work'),
+});
+
+/** A number worth showing, and what it counts. */
+const facts = defineCollection({
+  loader: table('facts'),
+  schema: z.strictObject({
+    value: z.string(),
+    text: z.string(),
+    /** The piece of work the number comes from. */
+    work: reference('work').optional(),
+  }),
+});
+
+/** A paragraph that introduces me. */
+const summaries = defineCollection({ loader: table('summaries'), schema: z.strictObject({ text: z.string() }) });
+
+/** What I am good at, in a few words. */
+const strengths = defineCollection({ loader: table('strengths'), schema: z.strictObject({ label: z.string() }) });
+
+/** Talks, podcasts, writing, mentoring and volunteering. */
+const community = defineCollection({
+  loader: table('community'),
+  schema: z.strictObject({ label: z.string(), text: z.string() }),
+});
+
+const education = defineCollection({
+  loader: table('education'),
+  schema: z.strictObject({ degree: z.string(), school: z.string() }),
+});
+
+const nonprofit = defineCollection({
+  loader: table('nonprofit'),
+  schema: z.strictObject({ role: z.string(), org: z.string() }),
+});
+
+/** One of the things I do, as a card on the home page. */
+const disciplines = defineCollection({
+  loader: table('disciplines'),
+  schema: z.strictObject({
+    icon: z.enum(['full-stack', 'tokens', 'architecture', 'design-to-code', 'agents', 'leadership']),
+    title: z.string(),
+    text: z.string(),
+    links: z.array(inlineLink).optional(),
+  }),
+});
+
+/** What a case study adds to the words it shows. */
+const extras = {
+  pictures: z.array(picture).optional(),
+  /** Buttons that lead to the work itself. */
+  links: z.array(link).optional(),
+  /** Marks the most recent one with a "New!" sticker. */
+  fresh: z.boolean().optional(),
+};
+
+/** A case study on the home page: a piece of work, or words of its own. */
+const cases = defineCollection({
+  loader: table('cases'),
+  schema: z.union([
+    z.strictObject({ work: reference('work'), ...extras }),
+    z.strictObject({
+      title: z.string(),
+      /** Where and when. */
+      context: z.string(),
+      rows: z.array(z.strictObject({ label: z.string(), text: z.string() })),
+      /** A left-to-right flow, drawn as chips. */
+      flow: z.array(z.string()).optional(),
+      tags: z.array(z.string()),
+      ...extras,
+    }),
+  ]),
+});
+
+/** A side project on the home page. Its name and link come from its piece of work. */
+const projects = defineCollection({
+  loader: table('projects'),
+  schema: z.strictObject({
+    work: reference('work'),
+    /** One line above the name: what kind of thing it is. */
+    kind: z.string(),
+    /** A paragraph each. */
+    text: z.array(z.string()).min(1),
+    links: z.array(inlineLink).optional(),
+    stack: z.array(z.string()),
+    pictures: z.array(picture).optional(),
+    /** The larger projects get a full-width window. */
+    featured: z.boolean().optional(),
+  }),
+});
+
+/* ---------- The files that pick from the tables ---------- */
+
+/** A version of the résumé: its own few lines, and the rows to show, in order. */
+const resumes = defineCollection({
+  loader: glob({ base: 'src/data/resumes', pattern: '*.yaml' }),
+  schema: z.strictObject({
+    name: z.string(),
+    location: z.string(),
+    /** Short role line under the name. */
+    headline: z.string(),
+    tagline: z.string(),
+    links: z.array(reference('links')),
+    summaries: z.array(reference('summaries')),
+    strengths: z.array(reference('strengths')),
+    /** Figures in the band under the summary: four in one row, or six in two. */
+    facts: z.array(reference('facts')),
+    /** Jobs in full. */
+    jobs: z.array(
+      z.strictObject({
+        job: reference('jobs'),
+        sections: z
+          .array(
+            z.strictObject({
+              title: z.string().optional(),
+              duties: z.array(reference('duties')).min(1),
+              /** Most important first. A sheet shows as many as fit beside the text. */
+              tech: z.array(reference('tech')),
+            }),
+          )
+          .min(1),
+      }),
+    ),
+    /** Jobs on one line each. */
+    earlier: z.array(reference('jobs')),
+    /** Duties about projects of my own. */
+    projects: z.array(z.strictObject({ duty: reference('duties'), tech: z.array(reference('tech')) })),
+    community: z.array(reference('community')),
+    education: z.array(reference('education')),
+    nonprofit: z.array(reference('nonprofit')),
+    /** How many Letter pages it should fill. */
+    pages: z.number().int().min(1).default(2),
+  }),
+});
+
+/** The home page: its own words, and what it shows from the tables. */
+const homePage = defineCollection({
+  loader: glob({ base: 'src/data/pages', pattern: 'home.yaml' }),
+  schema: z.strictObject({
+    hero: z.strictObject({
+      eyebrow: z.string(),
+      /** The words inside [brackets] are set in the brush script. */
+      title: z.string(),
+      lede: z.string(),
+    }),
+    /** The picture that goes with a link to the site. */
+    share: z.strictObject({ subject: z.string(), address: z.string() }),
+    facts: z.array(reference('facts')),
+    /** Words that scroll past under the hero: skills and technologies. No employers, clients or projects. */
+    ticker: z.array(z.string()),
+    now: z.string(),
+    /** Only things I have shipped with. */
+    tech: z.array(z.strictObject({ group: z.string(), items: z.array(z.string()) })),
+    /** These get a star, and come first in their group. */
+    starred: z.array(z.string()),
+    disciplines: z.array(reference('disciplines')),
+    cases: z.array(reference('cases')),
+    projects: z.array(reference('projects')),
+    community: z.array(reference('community')),
+    /** A paragraph each. */
+    about: z.array(z.string()),
+  }),
+});
+
+/** The page with every piece of work on it. */
+const workPage = defineCollection({
+  loader: glob({ base: 'src/data/pages', pattern: 'work.yaml' }),
+  schema: z.strictObject({
+    title: z.string(),
+    text: z.string(),
+    /** For search engines. */
+    description: z.string(),
+    /** The button on the home page that leads here. */
+    cta: z.string(),
+    pieces: z.array(reference('work')),
+  }),
+});
+
+export const collections = {
+  links,
+  jobs,
+  roles,
+  clients,
+  areas,
+  tech,
+  work,
+  duties,
+  facts,
+  summaries,
+  strengths,
+  community,
+  education,
+  nonprofit,
+  disciplines,
+  cases,
+  projects,
+  resumes,
+  homePage,
+  workPage,
+};

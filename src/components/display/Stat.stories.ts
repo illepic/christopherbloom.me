@@ -1,4 +1,4 @@
-import { facts } from '../../data/resume';
+import { facts } from '../../stories/examples/home';
 import { TONES } from '../../tokens/types';
 import Stat from './Stat.astro';
 

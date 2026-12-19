@@ -1,0 +1,53 @@
+# What I do, a card each on the home page.
+#
+# icon   one of the pictograms
+# links  phrases in the text that link somewhere
+
+design-systems:
+  icon: tokens
+  title: Design systems engineering
+  text: >-
+    I built most of Knapsack's design-token engine. I work on component libraries and multi-brand
+    theming in React, web components, Vue and Angular. The site has its own design system too. You
+    can poke around all of it in Storybook.
+  links:
+    - phrase: Storybook
+      href: https://storybook.christopherbloom.me/
+
+leadership:
+  icon: leadership
+  title: Engineering leadership
+  text: >-
+    At Phase2 I ran a group of 20+ engineers and started the company's first internship program. At
+    Knapsack I've reviewed 1,000+ of my teammates' pull requests and mentored engineers on the team.
+
+agent-first:
+  icon: agents
+  title: Agent-first engineering
+  text: >-
+    I write the spec, run many Claude Code agents in parallel, and have a separate agent review
+    their work before it merges. It works because I spent two decades writing this kind of code by
+    hand, so I know what good looks like.
+
+design-to-code:
+  icon: design-to-code
+  title: Design to code, and prototypes
+  text: >-
+    I use Figma Variables, the plugin API and the REST API to get what designers make straight into
+    code, with nobody retyping anything. At Weight Watchers and Estée Lauder we figured the designs
+    out in prototypes long before they ever touched Drupal.
+
+full-stack:
+  icon: full-stack
+  title: Full-stack TypeScript
+  text: >-
+    Strict TypeScript, front to back. TanStack Start and Next.js as the full-stack frameworks, React
+    in the browser, and Effect, Elysia, Bun, Drizzle and PostgreSQL on the server.
+
+architecture:
+  icon: architecture
+  title: Software architecture
+  text: >-
+    At Knapsack I designed read-only deploys, so one workspace can serve several fixed versions of a
+    site, even behind a customer's firewall. Before that I was the front-end architect on
+    maccosmetics.com, a full e-commerce storefront, and on weightwatchers.com.

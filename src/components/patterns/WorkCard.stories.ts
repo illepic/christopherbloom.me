@@ -1,9 +1,9 @@
-import { work } from '../../data/resume';
+import { pieces } from '../../stories/examples/work';
 import WorkCard from './WorkCard.astro';
 
 export default { title: 'Patterns/WorkCard', component: WorkCard };
 
-const piece = (id: string) => work.find((entry) => entry.id === id);
+const piece = (id: string) => pieces.find((entry) => entry.id === id);
 
 export const Default = { args: { piece: piece('strict-typescript'), tone: 'yellow', filters: { React: 'react' } } };
 

@@ -1,4 +1,4 @@
-import { disciplines } from '../../data/site';
+import { disciplines } from '../../stories/examples/home';
 import IconCard from './IconCard.astro';
 import IconCards from './IconCards.astro';
 

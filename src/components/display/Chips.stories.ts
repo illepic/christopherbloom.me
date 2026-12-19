@@ -1,9 +1,9 @@
-import { coreTech, tech } from '../../data/site';
+import { starred, tech } from '../../stories/examples/home';
 import Chips from './Chips.astro';
 
 export default { title: 'Display/Chips', component: Chips };
 
-export const Starred = { args: { items: tech[1].items, starred: coreTech } };
+export const Starred = { args: { items: tech[1].items, starred } };
 
 export const Plain = { args: { items: tech[0].items } };
 

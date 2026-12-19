@@ -10,7 +10,7 @@ import Stack from '../layout/Stack.astro';
 import Heading from '../text/Heading.astro';
 import Text from '../text/Text.astro';
 import TitleBar from './TitleBar.astro';
-import { storybook } from '../../data/site';
+import { STORYBOOK_URL } from '../../consts';
 import { tokenCount } from '../../tokens/css';
 
 interface Props {
@@ -35,7 +35,7 @@ const year = new Date().getFullYear();
         <Text size="small">© {year} Christopher Bloom</Text>
         <Text size="small">
           Built with Astro and TypeScript, from {tokenCount} design tokens kept in one file. Everything you see is a
-          component, and you can see each one in <a href={storybook.href}>Storybook</a>.
+          component, and you can see each one in <a href={STORYBOOK_URL}>Storybook</a>.
         </Text>
         <Text size="small">Set in six typefaces: {typefaces.slice(0, -1).join(', ')} and {typefaces.at(-1)}.</Text>
         <div class="screen" data-screen hidden></div>

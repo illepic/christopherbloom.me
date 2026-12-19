@@ -7,12 +7,12 @@ phase2-engineers:
   text: engineers in the group I led at Phase2
 
 internship-hires:
-  value: 10
+  value: "10"
   text: hires from the internship program I created
   work: internship-program
 
 talks:
-  value: 21
+  value: "21"
   text: conference and meetup talks
 
 colleague-reviews:

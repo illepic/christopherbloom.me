@@ -1,10 +1,10 @@
 # What I am good at, in a few words.
 
-engineering-leadership: Engineering leadership
-software-architecture: Software architecture
-agent-workflows: AI-first autonomous agent workflows
-design-systems: Design systems engineering
-full-stack-typescript: Full-stack TypeScript
-web-languages: JavaScript, React, HTML, CSS
-sales-engineering: Enterprise sales engineering
-teaching: Speaking, teaching and mentoring
+engineering-leadership: { label: Engineering leadership }
+software-architecture: { label: Software architecture }
+agent-workflows: { label: AI-first autonomous agent workflows }
+design-systems: { label: Design systems engineering }
+full-stack-typescript: { label: Full-stack TypeScript }
+web-languages: { label: "JavaScript, React, HTML, CSS" }
+sales-engineering: { label: Enterprise sales engineering }
+teaching: { label: "Speaking, teaching and mentoring" }

@@ -1,4 +1,4 @@
-import { about } from '../../data/site';
+import { about } from '../../stories/examples/home';
 import Prose from './Prose.astro';
 
 export default { title: 'Text/Prose', component: Prose };

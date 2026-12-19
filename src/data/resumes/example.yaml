@@ -1,13 +1,16 @@
 # An example version, for a specific audience: a vendor-vetting team, a conference committee, a
 # speaker bio.
 #
-# Copy this file to private/<name>.yaml and change it. Git ignores that folder, and none of it is
-# ever deployed. A section left out follows the public résumé, as links, earlier, education and
-# nonprofit do here. `projects: []` shows none. `pages` is how many Letter pages to fill: two,
-# unless it says otherwise.
+# A version is whole: it has every section, in the order they show. `projects: []` shows none.
+# `pages` is how many Letter pages to fill: two, unless it says otherwise.
+
+name: Christopher Bloom
+location: Portland, Oregon
 
 headline: Design Systems Engineer
 tagline: The three things this audience cares about most
+
+links: [site, linkedin, github]
 
 summaries: [engineering-leader, love-teaching]
 
@@ -50,6 +53,9 @@ jobs:
             web-standards, vagrant, git,
           ]
 
+# On one line each.
+earlier: [orchestra, art-institute, omega]
+
 projects:
   - duty: mush-app
     tech:
@@ -59,5 +65,9 @@ projects:
       ]
 
 community: [talks-full, webinars-and-podcast, mentoring-short]
+
+education: [mba, ba]
+
+nonprofit: [evergreen]
 
 pages: 2

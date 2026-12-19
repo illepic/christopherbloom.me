@@ -1,4 +1,4 @@
-import { cases } from '../../data/site';
+import { cases } from '../../stories/examples/work';
 import CaseStudy from './CaseStudy.astro';
 
 export default { title: 'Patterns/CaseStudy', component: CaseStudy };

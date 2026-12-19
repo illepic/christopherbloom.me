@@ -1,4 +1,4 @@
-import { base } from '../../data/resume';
+import { resume } from '../../stories/examples/resume';
 import ResumeBox from './ResumeBox.astro';
 import ResumeColumns from './ResumeColumns.astro';
 import ResumeDoc from './ResumeDoc.astro';
@@ -12,4 +12,4 @@ export default {
   subcomponents: { ResumeSection, ResumeColumns, ResumeHeading, ResumeBox },
 };
 
-export const Default = { args: { resume: base, framed: true } };
+export const Default = { args: { resume, framed: true } };

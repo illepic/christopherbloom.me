@@ -10,13 +10,14 @@ One set of content and one set of design tokens produce four things: the home pa
 | --- | --- |
 | Design tokens (colour, type, space, size, motion, breakpoints) in Design Tokens Community Group format | `src/tokens/tokens.json` |
 | Tokens turned into CSS custom properties, with light, dark and print values | `src/tokens/css.ts` |
-| Résumé content and every piece of work with its outcome, in linked tables that every page and version picks from | `src/data/` |
-| Home page content (hero, disciplines, case studies, about) | `src/data/site.ts` |
+| All the content, as Astro content collections: linked tables of facts, and the files that pick from them for each page and résumé | `src/data/`, described by `src/content.config.ts` |
+| The code that looks up what a page shows in those collections | `src/lib/` |
+| The few values that are not content: the menu, and where Storybook is | `src/consts.ts` |
 | The web fonts, each with a stand-in of the same width so that nothing moves when it arrives | `src/styles/fonts.css` |
 | How long browsers keep each kind of file | `public/_headers` |
 | Components, each with its stories beside it | `src/components/`, one folder per kind |
 | The rules for components, as a script | `scripts/check-components.ts` |
-| Token pages and the welcome page shown in Storybook | `src/stories/` |
+| Token pages and the welcome page shown in Storybook, and the example content its stories use | `src/stories/` |
 | Storybook configuration | `.storybook/` |
 | The filters on the work page | `src/scripts/work-filter.ts` |
 | The contact form's server code | `worker/` |

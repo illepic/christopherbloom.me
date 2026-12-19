@@ -1,15 +1,14 @@
 /**
- * Checks the site's data, and that nothing private is on its way out.
+ * Checks that nothing private is on its way out.
  *
- *   bun src/data/library/check.ts [built folder…]
+ *   bun scripts/check-private.ts [built folder…]
  *
- * 1. The tables, the public résumé, the example and any private versions all hold together.
- * 2. No contact detail, text or id from the private files is in a file git tracks or would add.
- * 3. The same for each built folder named.
+ * 1. No contact detail, text or id from the private files is in a file git tracks or would add.
+ * 2. The same for each built folder named.
  *
  * It names the file and the kind of thing it found, and never prints the value. Without the
  * private files (a fresh clone, or the machine that deploys the site) there is nothing to look
- * for, and only the first check does any work.
+ * for. Astro checks the content itself against `src/content.config.ts` when it builds.
  *
  * The text inside a PDF is drawn glyph by glyph and cannot be searched this way. Its links can,
  * and the résumé always links the email and phone.
@@ -19,8 +18,20 @@ import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { extname, join } from 'node:path';
 import { inflateSync } from 'node:zlib';
 import { parse } from 'yaml';
-import { assembleHome, assembleResume, readTables } from './assemble';
-import { homePage, privateSources, publicResume, publicTables, readContact, readVersions } from './versions';
+import { PRIVATE } from './private';
+
+type Source = { file: string; text: string };
+
+const yamlIn = (folder: string): Source[] =>
+  existsSync(folder)
+    ? readdirSync(folder)
+        .filter((file) => /\.ya?ml$/.test(file))
+        .sort()
+        .map((file) => ({ file: `${folder}/${file}`, text: readFileSync(`${folder}/${file}`, 'utf8') }))
+    : [];
+
+/** Every YAML file the site publishes. */
+const publicSources = () => ['tables', 'resumes', 'pages'].flatMap((folder) => yamlIn(`src/data/${folder}`));
 
 const SKIP = new Set(['.woff', '.woff2', '.ttf', '.otf', '.png', '.jpg', '.jpeg', '.webp', '.avif', '.gif', '.ico']);
 /** Shorter texts, such as "30+" or one word, turn up by chance. */
@@ -73,11 +84,12 @@ type Secret = { what: string; isIn: (text: string, squashed: string) => boolean 
 
 /** What to look for. */
 function secrets(): Secret[] {
-  const { tables, contact, versions } = privateSources();
   const found: Secret[] = [];
+  const files = yamlIn(PRIVATE);
 
-  const details = readContact(contact);
-  if (details) {
+  const contact = files.find(({ file }) => file.endsWith('/_contact.yaml'));
+  if (contact) {
+    const details: { email: string; phone?: string } = parse(contact.text, { schema: 'failsafe' });
     const email = details.email.toLowerCase();
     found.push({ what: 'the private email', isIn: (text) => text.toLowerCase().includes(email) });
     // The last ten digits, with up to three other characters between them.
@@ -89,8 +101,8 @@ function secrets(): Secret[] {
   }
 
   // Versions name public rows too, so anything the public files say is left out.
-  const isPublic = squash([...publicTables(), publicResume('public'), publicResume('example'), homePage()].map(({ text }) => text).join('\n'));
-  for (const source of [...tables, ...versions.map((version) => version.source)]) {
+  const isPublic = squash(publicSources().map(({ text }) => text).join('\n'));
+  for (const source of [...yamlIn(`${PRIVATE}/tables`), ...files.filter((file) => file !== contact)]) {
     for (const { at, text } of strings(parse(source.text, { schema: 'failsafe' }))) {
       const squashed = squash(text);
       if (squashed.length < LONG_ENOUGH || isPublic.includes(squashed)) continue;
@@ -116,14 +128,6 @@ const filesIn = (folder: string) =>
     .map((entry) => join(entry.parentPath, entry.name));
 
 try {
-  const data = readTables(publicTables());
-  const base = publicResume('public');
-  assembleResume(data, base);
-  assembleResume(data, publicResume('example'), base);
-  assembleHome(data, homePage());
-  const versions = readVersions();
-  console.log(`pass  the tables, the public résumé, the example and ${versions.length} private version${versions.length === 1 ? '' : 's'}`);
-
   const wanted = secrets();
   const places: [string, string[]][] = process.argv.slice(2).map((folder) => [folder, filesIn(folder)]);
   if (wanted.length === 0) {

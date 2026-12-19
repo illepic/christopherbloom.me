@@ -4,14 +4,14 @@
  *   public/christopher-bloom-resume.pdf         the general résumé (published with the site)
  *   <private>/pdf/christopher-bloom-<slug>.pdf  one per version for a specific audience (never published)
  *
- * src/data/library/private.ts says where <private> is.
+ * scripts/private.ts says where <private> is.
  *
  * Run `bun run pdf` to build and print in one step, or `bun run pdf:print` to print
  * a build that already exists.
  */
 import { mkdir, readdir, stat } from 'node:fs/promises';
 import { join, relative } from 'node:path';
-import { PRIVATE_PDFS, pdfName } from '../src/data/library/private';
+import { PRIVATE_PDFS, pdfName } from './private';
 import { launch, serveStatic } from './lib';
 
 const root = join(import.meta.dir, '..');
