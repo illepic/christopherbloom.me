@@ -51,6 +51,21 @@ Two rules keep the tables clean:
 
 The filters on `/work/` are part of the address, so a link can open the page already filtered: `/work/?area=agents`, `/work/?where=phase2&tech=drupal`.
 
+## Make a version of the résumé
+
+A version is a file like `resumes/public.yaml`: a headline and tagline, then every section as a list of ids, in the order they show. `resumes/example.yaml` is one to copy.
+
+1. Name a folder outside the project in `.env` (see `.env.example`), and copy `resumes/example.yaml` into it as `<name>.yaml`.
+2. Set the headline and tagline, then list ids in the order you want.
+   - `jobs` shows a job in full. Each section under it has a title, duties, and the technologies to show beside them.
+   - `earlier` shows a job on one line.
+   - `projects` lists duties about projects of my own. `projects: []` shows none.
+3. Where the version needs something the tables don't say, write it out in place of the id. A duty becomes `- text: …`, a fact `- value: …` with `text: …`, and a project a `name`, `text` and `tech`. Those words stay in that file.
+4. It can have an `email` and a `phone`. The public résumé has neither.
+5. Run `bun run dev:variants` and open `/resume/<name>/`, or run `bun run pdf`.
+
+The versions in that folder are the `versions` collection. Without the folder, the example is its only entry.
+
 ## How a page reads it
 
 A page asks for its entries with `getCollection()` and `getEntries()` from `astro:content`, and hands plain values to its components. The two files in `src/lib/` do the looking up that more than one page needs: `resume.ts` puts a version of the résumé together, and `work.ts` gives a piece of work, a case study or a side project the names its ids stand for.
@@ -62,6 +77,6 @@ Components never read the collections. Their stories use the examples in `src/st
 Astro checks every entry against its shape when it builds or starts the dev server. A misspelled field, a missing one or a wrong kind of value stops it, with the file and the field. An id that does not exist is reported the same way, with the entry and the field that names it.
 
 ```sh
-bun run check:private                  # nothing private is in a file git would publish
+bun run check:private                  # nothing from the versions outside git is in a file git would publish
 bun scripts/check-private.ts dist      # the same, and nothing private is in the built site
 ```

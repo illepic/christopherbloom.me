@@ -6,6 +6,7 @@
  * order. `src/data/README.md` explains how to add to them.
  */
 import { defineCollection, reference } from 'astro:content';
+import { RESUME_PRIVATE_DIR } from 'astro:env/server';
 import { file, glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
@@ -216,46 +217,70 @@ const projects = defineCollection({
 
 /* ---------- The files that pick from the tables ---------- */
 
+/** A row of a table, or words that a version of the résumé writes for itself. */
+const rowOr = <Table extends Parameters<typeof reference>[0], Own extends z.ZodType>(name: Table, own: Own) =>
+  z.union([reference(name), own]);
+
 /** A version of the résumé: its own few lines, and the rows to show, in order. */
+const resume = z.strictObject({
+  name: z.string(),
+  location: z.string(),
+  /** Contact details. Only a version outside git has them. */
+  email: z.email().optional(),
+  phone: z.string().optional(),
+  /** Short role line under the name. */
+  headline: z.string(),
+  tagline: z.string(),
+  links: z.array(reference('links')),
+  summaries: z.array(rowOr('summaries', z.strictObject({ text: z.string() }))),
+  strengths: z.array(rowOr('strengths', z.strictObject({ label: z.string() }))),
+  /** Figures in the band under the summary: four in one row, or six in two. */
+  facts: z.array(rowOr('facts', z.strictObject({ value: z.string(), text: z.string() }))),
+  /** Jobs in full. */
+  jobs: z.array(
+    z.strictObject({
+      job: reference('jobs'),
+      sections: z
+        .array(
+          z.strictObject({
+            title: z.string().optional(),
+            duties: z.array(rowOr('duties', z.strictObject({ text: z.string() }))).min(1),
+            /** Most important first. A sheet shows as many as fit beside the text. */
+            tech: z.array(reference('tech')),
+          }),
+        )
+        .min(1),
+    }),
+  ),
+  /** Jobs on one line each. */
+  earlier: z.array(reference('jobs')),
+  /** Projects of my own: a duty about one, or a project written out here. */
+  projects: z.array(
+    z.union([
+      z.strictObject({ duty: reference('duties'), tech: z.array(reference('tech')) }),
+      z.strictObject({ name: z.string(), link: link.optional(), text: z.string(), tech: z.array(reference('tech')) }),
+    ]),
+  ),
+  community: z.array(rowOr('community', z.strictObject({ label: z.string(), text: z.string() }))),
+  education: z.array(reference('education')),
+  nonprofit: z.array(reference('nonprofit')),
+  /** How many Letter pages it should fill. */
+  pages: z.number().int().min(1).default(2),
+});
+
+/** The public résumé. */
 const resumes = defineCollection({
-  loader: glob({ base: 'src/data/resumes', pattern: '*.yaml' }),
-  schema: z.strictObject({
-    name: z.string(),
-    location: z.string(),
-    /** Short role line under the name. */
-    headline: z.string(),
-    tagline: z.string(),
-    links: z.array(reference('links')),
-    summaries: z.array(reference('summaries')),
-    strengths: z.array(reference('strengths')),
-    /** Figures in the band under the summary: four in one row, or six in two. */
-    facts: z.array(reference('facts')),
-    /** Jobs in full. */
-    jobs: z.array(
-      z.strictObject({
-        job: reference('jobs'),
-        sections: z
-          .array(
-            z.strictObject({
-              title: z.string().optional(),
-              duties: z.array(reference('duties')).min(1),
-              /** Most important first. A sheet shows as many as fit beside the text. */
-              tech: z.array(reference('tech')),
-            }),
-          )
-          .min(1),
-      }),
-    ),
-    /** Jobs on one line each. */
-    earlier: z.array(reference('jobs')),
-    /** Duties about projects of my own. */
-    projects: z.array(z.strictObject({ duty: reference('duties'), tech: z.array(reference('tech')) })),
-    community: z.array(reference('community')),
-    education: z.array(reference('education')),
-    nonprofit: z.array(reference('nonprofit')),
-    /** How many Letter pages it should fill. */
-    pages: z.number().int().min(1).default(2),
-  }),
+  loader: glob({ base: 'src/data/resumes', pattern: 'public.yaml' }),
+  schema: resume,
+});
+
+/**
+ * Versions for a specific audience. They are in a folder outside git, which `.env` names, and are
+ * never deployed. Without that folder the example stands in, so the pages can still be tried.
+ */
+const versions = defineCollection({
+  loader: glob(RESUME_PRIVATE_DIR ? { base: RESUME_PRIVATE_DIR, pattern: '*.yaml' } : { base: 'src/data/resumes', pattern: 'example.yaml' }),
+  schema: resume,
 });
 
 /** The home page: its own words, and what it shows from the tables. */
@@ -320,6 +345,7 @@ export const collections = {
   cases,
   projects,
   resumes,
+  versions,
   homePage,
   workPage,
 };

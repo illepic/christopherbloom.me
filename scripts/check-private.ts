@@ -3,7 +3,7 @@
  *
  *   bun scripts/check-private.ts [built folder…]
  *
- * 1. No contact detail, text or id from the private files is in a file git tracks or would add.
+ * 1. No contact detail or text from the private files is in a file git tracks or would add.
  * 2. The same for each built folder named.
  *
  * It names the file and the kind of thing it found, and never prints the value. Without the
@@ -18,12 +18,14 @@ import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { extname, join } from 'node:path';
 import { inflateSync } from 'node:zlib';
 import { parse } from 'yaml';
-import { PRIVATE } from './private';
+
+/** The folder with versions of the résumé for a specific audience. Bun reads `.env`, which names it. */
+const PRIVATE = process.env.RESUME_PRIVATE_DIR;
 
 type Source = { file: string; text: string };
 
-const yamlIn = (folder: string): Source[] =>
-  existsSync(folder)
+const yamlIn = (folder?: string): Source[] =>
+  folder && existsSync(folder)
     ? readdirSync(folder)
         .filter((file) => /\.ya?ml$/.test(file))
         .sort()
@@ -85,13 +87,12 @@ type Secret = { what: string; isIn: (text: string, squashed: string) => boolean 
 /** What to look for. */
 function secrets(): Secret[] {
   const found: Secret[] = [];
-  const files = yamlIn(PRIVATE);
+  const versions = yamlIn(PRIVATE);
 
-  const contact = files.find(({ file }) => file.endsWith('/_contact.yaml'));
-  if (contact) {
-    const details: { email: string; phone?: string } = parse(contact.text, { schema: 'failsafe' });
-    const email = details.email.toLowerCase();
-    found.push({ what: 'the private email', isIn: (text) => text.toLowerCase().includes(email) });
+  for (const { text } of versions) {
+    const details: { email?: string; phone?: string } = parse(text, { schema: 'failsafe' });
+    const email = details.email?.toLowerCase();
+    if (email) found.push({ what: 'the private email', isIn: (text) => text.toLowerCase().includes(email) });
     // The last ten digits, with up to three other characters between them.
     const digits = details.phone?.replace(/\D/g, '').slice(-10);
     if (digits && digits.length >= 7) {
@@ -102,7 +103,7 @@ function secrets(): Secret[] {
 
   // Versions name public rows too, so anything the public files say is left out.
   const isPublic = squash(publicSources().map(({ text }) => text).join('\n'));
-  for (const source of [...yamlIn(`${PRIVATE}/tables`), ...files.filter((file) => file !== contact)]) {
+  for (const source of versions) {
     for (const { at, text } of strings(parse(source.text, { schema: 'failsafe' }))) {
       const squashed = squash(text);
       if (squashed.length < LONG_ENOUGH || isPublic.includes(squashed)) continue;

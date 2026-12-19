@@ -4,14 +4,14 @@
  *   public/christopher-bloom-resume.pdf         the general résumé (published with the site)
  *   <private>/pdf/christopher-bloom-<slug>.pdf  one per version for a specific audience (never published)
  *
- * scripts/private.ts says where <private> is.
+ * <private> is the folder that RESUME_PRIVATE_DIR names in `.env`. Without one, only the general résumé is printed.
  *
  * Run `bun run pdf` to build and print in one step, or `bun run pdf:print` to print
  * a build that already exists.
  */
 import { mkdir, readdir, stat } from 'node:fs/promises';
 import { join, relative } from 'node:path';
-import { PRIVATE_PDFS, pdfName } from './private';
+import { pdfName } from '../src/consts';
 import { launch, serveStatic } from './lib';
 
 const root = join(import.meta.dir, '..');
@@ -27,15 +27,15 @@ const server = serveStatic(buildDir);
 const entries = await readdir(join(buildDir, 'resume'), { withFileTypes: true });
 const variants = entries.filter((entry) => entry.isDirectory()).map((entry) => entry.name);
 
+// Bun reads `.env`.
+const privatePdfs = process.env.RESUME_PRIVATE_DIR && join(root, process.env.RESUME_PRIVATE_DIR, 'pdf');
+
 const jobs = [
   { url: '/resume/', out: join(root, 'public', pdfName('resume')) },
-  ...variants.map((slug) => ({
-    url: `/resume/${slug}/`,
-    out: join(root, PRIVATE_PDFS, pdfName(slug)),
-  })),
+  ...(privatePdfs ? variants.map((slug) => ({ url: `/resume/${slug}/`, out: join(privatePdfs, pdfName(slug)) })) : []),
 ];
 
-if (variants.length > 0) await mkdir(join(root, PRIVATE_PDFS), { recursive: true });
+if (privatePdfs && variants.length > 0) await mkdir(privatePdfs, { recursive: true });
 
 const browser = await launch();
 try {

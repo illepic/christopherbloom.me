@@ -1,0 +1,22 @@
+---
+/**
+ * Versions of the résumé for a specific audience, one for each entry in the `versions` collection.
+ * These pages exist only when RESUME_VARIANTS is set, which `bun run pdf` and `bun run dev:variants` do.
+ * The deployed site never has them.
+ */
+import type { GetStaticPaths, InferGetStaticPropsType } from 'astro';
+import { getCollection } from 'astro:content';
+import { RESUME_VARIANTS } from 'astro:env/server';
+import { pdfName } from '../../consts';
+import ResumePage from '../../layouts/ResumePage.astro';
+import { resumeFrom } from '../../lib/resume';
+
+export const getStaticPaths = (async () =>
+  RESUME_VARIANTS ? (await getCollection('versions')).map((version) => ({ params: { variant: version.id }, props: { version } })) : []) satisfies GetStaticPaths;
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+
+const { version } = Astro.props;
+---
+
+<ResumePage resume={await resumeFrom(version)} pdf={`/resume/${version.id}.pdf`} filename={pdfName(version.id)} noindex />

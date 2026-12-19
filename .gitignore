@@ -24,9 +24,8 @@ pnpm-debug.log*
 # jetbrains setting folder
 .idea/
 
-# local PDF build and audience-specific versions: never committed, never deployed
+# local PDF build: never committed, never deployed
 .pdf-build/
-private/
 
 # local build of the picture that goes with a link to the site
 .share-build/

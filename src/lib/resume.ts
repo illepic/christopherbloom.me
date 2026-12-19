@@ -61,11 +61,19 @@ const rolesAt = async (job: string) =>
 const jobYears = (roles: Role[]) =>
   years(roles.at(-1)!.start, roles.some(({ end }) => end === undefined) ? undefined : Math.max(...roles.map(({ end }) => end!)));
 
-const techNames = async (refs: CollectionEntry<'resumes'>['data']['projects'][number]['tech']) =>
-  (await getEntries(refs)).map(({ data }) => data.name);
+type Version = CollectionEntry<'resumes' | 'versions'>;
+type Table = 'summaries' | 'strengths' | 'facts' | 'duties' | 'community';
+
+const techNames = async (refs: Version['data']['projects'][number]['tech']) => (await getEntries(refs)).map(({ data }) => data.name);
+
+/** The rows a list names. A version can also write one out for itself, and that one is used as it is. */
+const rows = <Name extends Table, Own extends object>(items: ({ collection: Name; id: string } | Own)[]) =>
+  Promise.all(
+    items.map(async (item): Promise<CollectionEntry<Name>['data'] | Own> => ('collection' in item ? (await getEntry(item.collection, item.id))!.data : item)),
+  );
 
 /** Put a version of the résumé together. */
-export async function resumeFrom({ data: version }: CollectionEntry<'resumes'>): Promise<Resume> {
+export async function resumeFrom({ data: version }: Version): Promise<Resume> {
   const experience = version.jobs.map(async ({ job, sections }): Promise<Job> => {
     const [{ data }, roles] = await Promise.all([getEntry(job), rolesAt(job.id)]);
     return {
@@ -78,7 +86,7 @@ export async function resumeFrom({ data: version }: CollectionEntry<'resumes'>):
       work: await Promise.all(
         sections.map(async ({ title, duties, tech }) => ({
           label: title,
-          bullets: (await getEntries(duties)).map((duty) => duty.data.text),
+          bullets: (await rows(duties)).map(({ text }) => text),
           tech: await techNames(tech),
         })),
       ),
@@ -91,18 +99,19 @@ export async function resumeFrom({ data: version }: CollectionEntry<'resumes'>):
   });
 
   // A project's name and link come from the piece of work its duty is about.
-  const projects = version.projects.map(async ({ duty, tech }) => {
-    const { text, work = [] } = (await getEntry(duty)).data;
+  const projects = version.projects.map(async ({ tech, ...project }) => {
+    if (!('duty' in project)) return { ...project, tech: await techNames(tech) };
+    const { text, work = [] } = (await getEntry(project.duty)).data;
     const { name, title, link } = (await getEntry(work[0])).data;
     return { name: name ?? title, link, text, tech: await techNames(tech) };
   });
 
   const [links, summaries, strengths, facts, community, education, nonprofit] = await Promise.all([
     getEntries(version.links),
-    getEntries(version.summaries),
-    getEntries(version.strengths),
-    getEntries(version.facts),
-    getEntries(version.community),
+    rows(version.summaries),
+    rows(version.strengths),
+    rows(version.facts),
+    rows(version.community),
     getEntries(version.education),
     getEntries(version.nonprofit),
   ]);
@@ -110,16 +119,18 @@ export async function resumeFrom({ data: version }: CollectionEntry<'resumes'>):
   return {
     name: version.name,
     location: version.location,
+    email: version.email,
+    phone: version.phone,
     headline: version.headline,
     tagline: version.tagline,
     links: links.map(({ data }) => data),
-    summary: summaries.map(({ data }) => data.text),
-    strengths: strengths.map(({ data }) => data.label),
-    highlights: facts.map(({ data: { value, text } }) => ({ value, text })),
+    summary: summaries.map(({ text }) => text),
+    strengths: strengths.map(({ label }) => label),
+    highlights: facts.map(({ value, text }) => ({ value, text })),
     experience: await Promise.all(experience),
     earlier: await Promise.all(earlier),
     projects: await Promise.all(projects),
-    community: community.map(({ data }) => data),
+    community: community.map(({ label, text }) => ({ label, text })),
     education: education.map(({ data }) => `${data.degree}, ${data.school}`),
     nonprofit: nonprofit.map(({ data }) => `${data.role}, ${data.org}`),
     pages: version.pages,

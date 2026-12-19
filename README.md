@@ -22,7 +22,7 @@ One set of content and one set of design tokens produce four things: the home pa
 | The filters on the work page | `src/scripts/work-filter.ts` |
 | The contact form's server code | `worker/` |
 | Résumé layout, shared by screen and PDF | `src/components/resume/` |
-| Versions for a specific audience (not in git) | `private/`, or the folder named in `.env` |
+| Versions for a specific audience (not in git) | the folder named in `.env` |
 
 ## Setting up
 
@@ -78,7 +78,7 @@ Storybook renders the `.astro` files themselves, through [`@storybook-astro/fram
 `bun run pdf` writes:
 
 - `public/christopher-bloom-resume.pdf`: the general résumé. It is committed and published with the site.
-- `private/pdf/christopher-bloom-<slug>.pdf`: one per version in `private/`. Git ignores that folder.
+- `pdf/christopher-bloom-<name>.pdf` in the folder that `.env` names: one per version there. That folder is outside git.
 
 It prints with the Chromium from `bun run browser`. If that is missing it tries an installed Chrome, then Edge; set `PDF_BROWSER=chrome` or `PDF_BROWSER=msedge` to choose one.
 
@@ -86,13 +86,12 @@ It prints with the Chromium from `bun run browser`. If that is missing it tries 
 
 Different readers need a different emphasis: a customer's vendor-vetting team, a conference committee, a speaker bio.
 
-1. Copy `src/data/library/example.yaml` to `private/<slug>.yaml` and follow `src/data/library/README.md`.
-2. Run `bun run pdf`.
-3. To see it in the browser, run `bun run dev:variants` and open `/resume/<slug>/`. Its download button gives the PDF from step 2.
+1. Make a folder outside the project, copy `.env.example` to `.env`, and name the folder there.
+2. Copy `src/data/resumes/example.yaml` into that folder as `<name>.yaml` and change it. `src/data/README.md` says how.
+3. Run `bun run pdf`. The PDF is written to `pdf/` in that folder.
+4. To see it in the browser, run `bun run dev:variants` and open `/resume/<name>/`. Its download button gives the PDF from step 3.
 
-To keep these versions outside the project, copy `.env.example` to `.env` and name the folder there. Everything above then reads from that folder and prints to it.
-
-These pages are built only when `RESUME_VARIANTS=1` is set, which only those two commands do. The deployed site never contains them, and `bun run build` checks that nothing private is in what it built.
+These pages are built only when `RESUME_VARIANTS` is set, which only those two commands do. The deployed site never contains them, and `bun run build` checks that nothing private is in what it built.
 
 ## Why the PDF is plain underneath
 

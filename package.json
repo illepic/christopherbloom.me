@@ -8,7 +8,7 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "dev:variants": "RESUME_VARIANTS=1 astro dev",
+    "dev:variants": "RESUME_VARIANTS=true astro dev",
     "build": "astro build && bun scripts/check-private.ts dist",
     "build:storybook": "storybook build --output-dir storybook-static && rm -f storybook-static/christopher-bloom-resume.pdf && bun scripts/check-private.ts storybook-static",
     "storybook": "storybook dev --port 6006",
@@ -18,10 +18,10 @@
     "test": "bun test worker",
     "check:private": "bun scripts/check-private.ts",
     "pdf": "bun run pdf:build && bun run pdf:print",
-    "pdf:build": "RESUME_VARIANTS=1 astro build --outDir .pdf-build",
+    "pdf:build": "RESUME_VARIANTS=true astro build --outDir .pdf-build",
     "pdf:print": "bun scripts/pdf.ts",
     "screens": "bun run build && bun scripts/screenshot.ts",
-    "share": "SHARE_CARD=1 astro build --outDir .share-build && bun scripts/share.ts",
+    "share": "SHARE_CARD=true astro build --outDir .share-build && bun scripts/share.ts",
     "pictures": "bun scripts/pictures.ts",
     "browser": "playwright-core install chromium",
     "astro": "astro"
