@@ -1,7 +1,5 @@
 ---
-import bodyFont from '@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2?url';
-import displayFont from '@fontsource/dela-gothic-one/files/dela-gothic-one-latin-400-normal.woff2?url';
-import '../styles/fonts.css';
+import { Font } from 'astro:assets';
 import '../styles/global.css';
 import { tokensCss } from '../tokens/css';
 
@@ -50,8 +48,13 @@ const picture = {
         </Fragment>
       )
     }
-    <!-- The two faces most of the page is set in, fetched along with the styles instead of after them. -->
-    {[bodyFont, displayFont].map((font) => <link rel="preload" href={font} as="font" type="font/woff2" crossorigin />)}
+    <!-- The two faces most of the page is set in are fetched along with the styles instead of after them. -->
+    <Font cssVariable="--web-font-space-grotesk" preload />
+    <Font cssVariable="--web-font-dela-gothic-one" preload />
+    <Font cssVariable="--web-font-knewave" />
+    <Font cssVariable="--web-font-monoton" />
+    <Font cssVariable="--web-font-silkscreen" />
+    <Font cssVariable="--web-font-space-mono" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <meta name="generator" content={Astro.generator} />
