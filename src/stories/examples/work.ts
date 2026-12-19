@@ -1,4 +1,10 @@
 /** Example pieces of work, case studies and side projects for the stories. The site's own come from src/data. */
+import storybookLight from '../../assets/pictures/storybook-light.webp';
+import storybookDark from '../../assets/pictures/storybook-dark.webp';
+import knapsackThemeTable from '../../assets/pictures/knapsack-theme-table.webp';
+import knapsackFourThemes from '../../assets/pictures/knapsack-four-themes.webp';
+import mush from '../../assets/pictures/mush.webp';
+import mushDashboard from '../../assets/pictures/mush-dashboard.webp';
 import type { CaseStudy, SideProject, WorkPiece } from '../../lib/work';
 
 export const pieces: WorkPiece[] = [
@@ -168,18 +174,14 @@ export const cases: CaseStudy[] = [
     tags: [ 'Storybook', 'Astro', 'TypeScript', 'Design tokens', 'Playwright', 'Cloudflare', 'Claude Code' ],
     pictures: [
       {
-        name: 'storybook-light',
+        src: storybookLight,
         alt: 'Storybook showing the top of this page in light mode, beside the list of components, with no accessibility violations found',
-        caption: 'The top of this page in Storybook, with its accessibility results below it.',
-        width: 1600,
-        height: 1200
+        caption: 'The top of this page in Storybook, with its accessibility results below it.'
       },
       {
-        name: 'storybook-dark',
+        src: storybookDark,
         alt: 'The top of this page in Storybook in dark mode, with its colors changed by the tokens',
-        caption: 'The same component in dark mode. Only the token values change.',
-        width: 1600,
-        height: 1200
+        caption: 'The same component in dark mode. Only the token values change.'
       }
     ],
     links: [
@@ -221,18 +223,14 @@ export const cases: CaseStudy[] = [
     tags: [ 'TypeScript', 'Design tokens', 'Tokens Studio', 'GraphQL' ],
     pictures: [
       {
-        name: 'knapsack-theme-table',
+        src: knapsackThemeTable,
         alt: 'The theme collection in Knapsack: a table of variables with a column each for arcadiaLight, arcadiaDark, basisLight, basisDark and Knapsack. The rows are grouped into action, background, brand and text. The action color points to brand.color in every column, and its swatch is purple, orange or red depending on the brand',
-        caption: "Five themes in Knapsack's demo. The action color points to the brand color, so it follows each brand.",
-        width: 1600,
-        height: 1000
+        caption: "Five themes in Knapsack's demo. The action color points to the brand color, so it follows each brand."
       },
       {
-        name: 'knapsack-four-themes',
+        src: knapsackFourThemes,
         alt: 'The same web page four times: purple with a sans-serif font for the Arcadia brand, in light and dark, and orange with a serif font for the Basis brand, in light and dark',
-        caption: 'One page built from the same components, shown in four of those themes.',
-        width: 1600,
-        height: 1000
+        caption: 'One page built from the same components, shown in four of those themes.'
       }
     ],
     links: [ { label: 'Open the public demo', href: 'https://app.knapsack.cloud/site/demo/latest/pages/themes' } ]
@@ -288,18 +286,14 @@ export const projects: (SideProject & { text: string[] })[] = [
     ],
     pictures: [
       {
-        name: 'mush',
+        src: mush,
         alt: 'The Post Canyon page in Mush, in dark mode: a relief map with green, blue and black trails winding through the hills, and markers for each parking area',
-        caption: 'The trails at Post Canyon, near Hood River, and where to park.',
-        width: 1600,
-        height: 990
+        caption: 'The trails at Post Canyon, near Hood River, and where to park.'
       },
       {
-        name: 'mush-dashboard',
+        src: mushDashboard,
         alt: 'The Mush dashboard in dark mode: a greeting, the next rides, recent activity, a count of bikes, vehicles and racks, and a list of riding friends',
-        caption: 'The dashboard: your next rides, your gear and your crew. The names of the crew are made up.',
-        width: 1600,
-        height: 990
+        caption: 'The dashboard: your next rides, your gear and your crew. The names of the crew are made up.'
       }
     ],
     featured: true

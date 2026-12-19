@@ -22,7 +22,6 @@
     "pdf:print": "bun scripts/pdf.ts",
     "screens": "bun run build && bun scripts/screenshot.ts",
     "share": "SHARE_CARD=true astro build --outDir .share-build && bun scripts/share.ts",
-    "pictures": "bun scripts/pictures.ts",
     "browser": "playwright-core install chromium",
     "astro": "astro"
   },

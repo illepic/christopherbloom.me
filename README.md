@@ -51,7 +51,6 @@ bun run build:storybook   # the deployed Storybook, in storybook-static/
 bun run pdf          # build and print every résumé PDF
 bun run check        # types, and the rules for components
 bun run test         # tests for the contact form's server code
-bun run pictures <file> <name>   # the sizes of a screenshot that the site loads
 bun run share        # the picture that goes with a link to the site, public/share.png
 bun run screens      # build, then save screenshots to .screens/ for design review
 ```

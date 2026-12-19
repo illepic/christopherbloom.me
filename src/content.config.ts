@@ -6,7 +6,7 @@
  * The files in `src/data/resumes` and `src/data/pages` pick entries to show, in order.
  * `src/data/README.md` explains how to add to them.
  */
-import { defineCollection, reference } from 'astro:content';
+import { defineCollection, reference, type ImageFunction } from 'astro:content';
 import { RESUME_PRIVATE_DIR } from 'astro:env/server';
 import { file, glob } from 'astro/loaders';
 import { z } from 'astro/zod';
@@ -17,18 +17,15 @@ const table = (name: string) => file(`src/data/tables/${name}.yaml`);
 const year = z.number().int().min(1990).max(2100);
 const link = z.strictObject({ label: z.string(), href: z.url() });
 
-/** A screenshot in `public/pictures/`, made with `bun run pictures`. */
-const picture = z.strictObject({
-  /** The file name, without its size. */
-  name: z.string(),
-  /** What it shows, for someone who cannot see it. */
-  alt: z.string(),
-  /** A line under it. */
-  caption: z.string().optional(),
-  /** Its size in pixels, so the page keeps the space while it loads. */
-  width: z.number().int(),
-  height: z.number().int(),
-});
+/** A screenshot in `src/assets/pictures/`. Astro reads its size and makes the sizes a page loads. */
+const picture = (image: ImageFunction) =>
+  z.strictObject({
+    src: image(),
+    /** What it shows, for someone who cannot see it. */
+    alt: z.string(),
+    /** A line under it. */
+    caption: z.string().optional(),
+  });
 
 /* ---------- The tables ---------- */
 
@@ -159,30 +156,31 @@ const nonprofit = defineCollection({
 });
 
 /** What a case study adds to the words it shows. */
-const extras = {
-  pictures: z.array(picture).optional(),
+const extras = (image: ImageFunction) => ({
+  pictures: z.array(picture(image)).optional(),
   /** Buttons that lead to the work itself. */
   links: z.array(link).optional(),
   /** Marks the most recent one with a "New!" sticker. */
   fresh: z.boolean().optional(),
-};
+});
 
 /** A case study on the home page: a piece of work, or words of its own. */
 const cases = defineCollection({
   loader: table('cases'),
-  schema: z.union([
-    z.strictObject({ work: reference('work'), ...extras }),
-    z.strictObject({
-      title: z.string(),
-      /** Where and when. */
-      context: z.string(),
-      rows: z.array(z.strictObject({ label: z.string(), text: z.string() })),
-      /** A left-to-right flow, drawn as chips. */
-      flow: z.array(z.string()).optional(),
-      tags: z.array(z.string()),
-      ...extras,
-    }),
-  ]),
+  schema: ({ image }) =>
+    z.union([
+      z.strictObject({ work: reference('work'), ...extras(image) }),
+      z.strictObject({
+        title: z.string(),
+        /** Where and when. */
+        context: z.string(),
+        rows: z.array(z.strictObject({ label: z.string(), text: z.string() })),
+        /** A left-to-right flow, drawn as chips. */
+        flow: z.array(z.string()).optional(),
+        tags: z.array(z.string()),
+        ...extras(image),
+      }),
+    ]),
 });
 
 /* ---------- Writing ---------- */
@@ -202,15 +200,16 @@ const disciplines = defineCollection({
  */
 const projects = defineCollection({
   loader: glob({ base: 'src/data/projects', pattern: '*.mdx' }),
-  schema: z.strictObject({
-    work: reference('work'),
-    /** One line above the name: what kind of thing it is. */
-    kind: z.string(),
-    stack: z.array(z.string()),
-    pictures: z.array(picture).optional(),
-    /** The larger projects get a full-width window. */
-    featured: z.boolean().optional(),
-  }),
+  schema: ({ image }) =>
+    z.strictObject({
+      work: reference('work'),
+      /** One line above the name: what kind of thing it is. */
+      kind: z.string(),
+      stack: z.array(z.string()),
+      pictures: z.array(picture(image)).optional(),
+      /** The larger projects get a full-width window. */
+      featured: z.boolean().optional(),
+    }),
 });
 
 /* ---------- The files that pick from the tables ---------- */
