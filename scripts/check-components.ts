@@ -12,8 +12,7 @@
  * A value that cannot be a token carries a comment on its line that starts with `raw:` and says why.
  */
 import { join } from 'node:path';
-import tokens from '../src/tokens/tokens.json';
-import { tokensCss } from '../src/tokens/css';
+import { resolver, type Tokens } from '../src/tokens/build/tokens.js';
 
 const root = join(import.meta.dir, '..');
 const problems: string[] = [];
@@ -63,12 +62,23 @@ for (const file of components) {
 
 /* ---------- 4. Values, 5. Custom properties ---------- */
 
+const tokens = resolver.apply({ theme: 'light', surface: 'screen' });
+const names = Object.keys(tokens);
 const widths = new Set(
-  Object.entries(tokens.breakpoint).flatMap(([name, token]) =>
-    name.startsWith('$') || typeof token === 'string' ? [] : [token.$value, `${parseFloat(token.$value) - 0.01}rem`],
-  ),
+  names
+    .filter((name): name is Extract<keyof Tokens, `breakpoint.${string}`> => name.startsWith('breakpoint.'))
+    .flatMap((name) => {
+      const { value, unit } = tokens[name].$value;
+      return [`${value}${unit}`, `${value - 0.01}${unit}`];
+    }),
 );
-const defined = new Set(Array.from(tokensCss.matchAll(/(--[\w-]+):/g), (match) => match[1]));
+const declared = (css: string) => Array.from(css.matchAll(/(--[\w-]+)\s*:/g), (match) => match[1]);
+const defined = new Set([
+  ...declared(await text('src/tokens/build/tokens.css')),
+  ...declared(await text('src/styles/global.css')),
+  // Astro writes the variable of each typeface it loads (astro.config.mjs).
+  ...names.filter((name) => name.startsWith('font.family.')).map((name) => `--${name.replaceAll('.', '-')}`),
+]);
 const used: { name: string; at: string }[] = [];
 
 const sheets: { file: string; css: string; offset: number }[] = [{ file: 'src/styles/global.css', css: await text('src/styles/global.css'), offset: 0 }];

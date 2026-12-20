@@ -41,7 +41,6 @@ const { resume, pdf, filename } = Astro.props;
 
 <script>
   import { flow, paginate } from '@scripts/paginate';
-  import tokens from '@tokens/tokens.json';
 
   const host = document.querySelector<HTMLElement>('.resume-doc');
   const source = host?.querySelector<HTMLElement>('.resume');
@@ -49,7 +48,7 @@ const { resume, pdf, filename } = Astro.props;
   if (host && source) {
     const template = source.cloneNode(true) as HTMLElement;
     // Screens narrower than a sheet get one flowing column instead.
-    const roomForSheets = window.matchMedia(`(min-width: ${tokens.breakpoint.aside.$value})`);
+    const roomForSheets = window.matchMedia(`(min-width: ${getComputedStyle(host).getPropertyValue('--breakpoint-aside')})`);
     let missed = false;
     const layOut = () => {
       // Nothing can be measured while the window is put away. It is laid out when it comes back.

@@ -1,9 +1,10 @@
 import { addons } from 'storybook/manager-api';
 import { create } from 'storybook/theming';
-import tokens from '../src/tokens/tokens.json';
+import base from '../src/tokens/base.tokens.json';
+import light from '../src/tokens/light.tokens.json';
 
 // Storybook's own frame takes its colours and fonts from the site's tokens.
-const color = tokens.color.light;
+const color = light.color;
 
 addons.setConfig({
   theme: create({
@@ -11,21 +12,21 @@ addons.setConfig({
     brandTitle: 'Christopher Bloom · components',
     brandUrl: 'https://christopherbloom.me/',
     brandTarget: '_self',
-    colorPrimary: color.purple.$value,
-    colorSecondary: color.purple.$value,
-    appBg: color.paper.$value,
-    appContentBg: color.surface.$value,
-    appPreviewBg: color.paper.$value,
-    appBorderColor: color.chrome.$value,
+    colorPrimary: color.purple.$value.hex,
+    colorSecondary: color.purple.$value.hex,
+    appBg: color.paper.$value.hex,
+    appContentBg: color.surface.$value.hex,
+    appPreviewBg: color.paper.$value.hex,
+    appBorderColor: color.chrome.$value.hex,
     appBorderRadius: 0,
-    barBg: color.surface.$value,
-    barTextColor: color.muted.$value,
-    barSelectedColor: color.purple.$value,
-    barHoverColor: color.purple.$value,
-    textColor: color.ink.$value,
-    textMutedColor: color.muted.$value,
+    barBg: color.surface.$value.hex,
+    barTextColor: color.muted.$value.hex,
+    barSelectedColor: color.purple.$value.hex,
+    barHoverColor: color.purple.$value.hex,
+    textColor: color.ink.$value.hex,
+    textMutedColor: color.muted.$value.hex,
     inputBorderRadius: 0,
-    fontBase: tokens.font.family.body.$value,
-    fontCode: tokens.font.family.mono.$value,
+    fontBase: base.font.family.body.$value.join(', '),
+    fontCode: base.font.family.mono.$value.join(', '),
   }),
 });

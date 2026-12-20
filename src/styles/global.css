@@ -1,6 +1,6 @@
 /*
  * Only what belongs to no component: a reset, the page itself, and links. Everything
- * else is styled in the component that draws it. Values come from src/tokens/tokens.json.
+ * else is styled in the component that draws it. Values come from the design tokens in src/tokens, by way of tokens.css.
  *
  * Base styles are the phone, here and in every component. Wider screens add to them, at
  * the widths in the `breakpoint` tokens.
@@ -88,4 +88,93 @@ a:hover {
   :root:not([data-motion='on']) * {
     animation: none !important;
   }
+}
+
+/*
+ * ---------- Built from tokens ----------
+ *
+ * The token format can hold one value for a token. It cannot say "between this size and
+ * that one", or "an edge of this color beside an edge of that one". Those are put together
+ * here, from tokens.
+ */
+
+:root {
+  /* Fluid sizes: a smallest size, a largest, and how fast it grows with the window. */
+  --font-size-h2: clamp(var(--font-size-h2-min), calc(var(--font-size-h2-grow) * 1vw), var(--font-size-h2-max));
+  --font-size-h1: clamp(var(--font-size-h1-min), calc(var(--font-size-h1-grow) * 1vw), var(--font-size-h1-max));
+  --font-size-numeral: clamp(var(--font-size-numeral-min), calc(var(--font-size-numeral-grow) * 1vw), var(--font-size-numeral-max));
+  --space-gutter: clamp(var(--space-gutter-min), calc(var(--space-gutter-grow) * 1vw), var(--space-gutter-max));
+
+  /* Two inset edges: one lit, one in shade. */
+  --bevel-out: inset var(--border-bevel) var(--border-bevel) 0 var(--color-chrome-light),
+    inset calc(var(--border-bevel) * -1) calc(var(--border-bevel) * -1) 0 var(--color-chrome-dark);
+  --bevel-in: inset var(--border-bevel) var(--border-bevel) 0 var(--color-chrome-dark),
+    inset calc(var(--border-bevel) * -1) calc(var(--border-bevel) * -1) 0 var(--color-chrome-light);
+
+  /* The hard shadow under windows, cards and tiles. It is deeper on a desktop. */
+  --drop-small: var(--border-shadow-small) var(--border-shadow-small) 0 var(--color-shadow);
+  --drop: var(--border-shadow-small) var(--border-shadow-small) 0 var(--color-shadow);
+
+  /* The wallpaper. A picture cannot read a variable, so the two files repeat the colors of their theme. */
+  --pattern-page: url('../assets/patterns/confetti.svg');
+}
+
+@media (min-width: 48rem) {
+  :root {
+    --drop: var(--border-shadow) var(--border-shadow) 0 var(--color-shadow);
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --pattern-page: url('../assets/patterns/starfield.svg');
+  }
+}
+
+:root[data-theme='dark'] {
+  --pattern-page: url('../assets/patterns/starfield.svg');
+}
+
+@media print {
+  :root,
+  :root[data-theme='dark'] {
+    --pattern-page: url('../assets/patterns/confetti.svg');
+  }
+}
+
+/*
+ * A tone sets a fill, text that is readable on it, what a title bar of that tone fades to,
+ * and the two edges of its bevel, which are mixed from the fill. A component takes a tone as
+ * a prop and writes it to `data-tone`. One that changes `--fill` gets new edges with it.
+ */
+[data-tone] {
+  --edge: var(--border-width);
+  --bevel-fill-out: inset var(--edge) var(--edge) 0 color-mix(in oklab, var(--fill), white 55%),
+    inset calc(var(--edge) * -1) calc(var(--edge) * -1) 0 color-mix(in oklab, var(--fill), black 28%);
+  --bevel-fill-in: inset var(--edge) var(--edge) 0 color-mix(in oklab, var(--fill), black 28%),
+    inset calc(var(--edge) * -1) calc(var(--edge) * -1) 0 color-mix(in oklab, var(--fill), white 55%);
+}
+
+[data-tone='purple'] {
+  --fill: var(--color-purple);
+  --fill-end: color-mix(in oklab, var(--color-purple), var(--color-ink) 65%);
+  --on-fill: var(--color-on-purple);
+}
+
+[data-tone='teal'] {
+  --fill: var(--color-teal);
+  --fill-end: var(--color-yellow);
+  --on-fill: var(--color-on-accent);
+}
+
+[data-tone='pink'] {
+  --fill: var(--color-pink);
+  --fill-end: var(--color-yellow);
+  --on-fill: var(--color-on-accent);
+}
+
+[data-tone='yellow'] {
+  --fill: var(--color-yellow);
+  --fill-end: var(--color-teal);
+  --on-fill: var(--color-on-accent);
 }

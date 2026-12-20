@@ -8,13 +8,13 @@ One set of content and one set of design tokens produce four things: the home pa
 
 | What | Where |
 | --- | --- |
-| Design tokens (colour, type, space, size, motion, breakpoints) in Design Tokens Community Group format | `src/tokens/tokens.json` |
-| Tokens turned into CSS custom properties, with light, dark and print values | `src/tokens/css.ts` |
+| Design tokens (colour, type, space, size, motion, breakpoints) in Design Tokens Community Group format 2025.10: one file for what never changes, one for each theme, one for the résumé's sheet of paper, and a resolver file that says how they combine | `src/tokens/` |
+| How [Terrazzo](https://terrazzo.app) builds the tokens into CSS custom properties, with light, dark, paper and print values, and into a typed module. `bun run tokens` builds them, and so does every other command first. The output is not committed | `terrazzo.config.ts`, output in `src/tokens/build/` |
+| What is put together from tokens in plain CSS: fluid sizes, bevels, shadows, tones and the wallpaper | `src/styles/global.css` |
 | All the content, as Astro content collections: linked tables of facts, and the files that pick from them for each page and résumé | `src/data/`, described by `src/content.config.ts` |
 | The code that looks up what a page shows in those collections | `src/lib/` |
 | The few values that are not content: the menu, and where Storybook is | `src/consts.ts` |
-| Short names for the folders in `src`, such as `@components/…`, `@lib/…` and `@tokens/…`, so that no import counts its way up through folders | `paths` in `tsconfig.json` |
-| The web fonts, each with a stand-in of the same width so that nothing moves when it arrives | `src/styles/fonts.css` |
+| The web fonts. The `font.family` tokens name them, and Astro downloads them, serves them from the site and makes each a stand-in of the same width so that nothing moves when it arrives | `fonts` in `astro.config.mjs` |
 | How long browsers keep each kind of file | `public/_headers` |
 | Components, each with its stories beside it | `src/components/`, one folder per kind |
 | The rules for components, as a script | `scripts/check-components.ts` |
@@ -73,7 +73,7 @@ Storybook renders the `.astro` files themselves, through [`@storybook-astro/fram
 - A story passes props as `args`. Slot content goes in `args.slots`.
 - `.storybook/preview.ts` loads the same fonts, stylesheet and tokens as the site's layout, and adds a light and dark switch to the toolbar.
 - The published Storybook is static: each story is rendered once at build time, so the Controls panel is read-only there. Controls work in `bun run storybook`.
-- The Foundations pages read `src/tokens/tokens.json` directly.
+- The Foundations pages read the token files in `src/tokens/` directly.
 
 `bun run pdf` writes:
 

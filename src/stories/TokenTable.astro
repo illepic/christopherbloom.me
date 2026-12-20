@@ -1,5 +1,5 @@
 ---
-/** A table of design tokens, read from `tokens.json`. Some kinds are drawn at their real value. Shown in Storybook only. */
+/** A table of design tokens, read from the token files. Some kinds are drawn at their real value. Shown in Storybook only. */
 import Stack from '@components/layout/Stack.astro';
 import Heading from '@components/text/Heading.astro';
 
@@ -13,7 +13,15 @@ interface Props {
   show?: 'length' | 'font-family' | 'font-size' | 'font-weight' | 'line-height' | 'letter-spacing';
 }
 
-type Leaf = { $value: string; $description?: string };
+type Length = { value: number; unit: string };
+type Leaf = { $value?: string | number | string[] | Length; $description?: string; min?: Leaf; max?: Leaf };
+
+/** A value as it is written in CSS. A fluid size has no value of its own: it runs from its smallest to its largest. */
+const written = ({ $value, min, max }: Leaf): string => {
+  if ($value === undefined) return min && max ? `${written(min)} to ${written(max)}` : '';
+  if (Array.isArray($value)) return $value.join(', ');
+  return typeof $value === 'object' ? `${$value.value}${$value.unit}` : String($value);
+};
 
 const { title, path, tokens, show } = Astro.props;
 const rows = Object.entries(tokens).filter(([key]) => !key.startsWith('$')) as [string, Leaf][];
@@ -37,7 +45,7 @@ const variable = (name: string) => `var(--${path.replace('.', '-')}-${name})`;
         rows.map(([name, token]) => (
           <tr>
             <th scope="row"><code>{path}.{name}</code></th>
-            <td class="value">{token.$value}</td>
+            <td class="value">{written(token)}</td>
             {show === 'length' && <td class="drawn"><i class="bar" style={`--length:${variable(name)}`} /></td>}
             {show && show !== 'length' && <td><span class="word" style={`${show}:${variable(name)}`}>Bloom 2007</span></td>}
             <td>{token.$description}</td>

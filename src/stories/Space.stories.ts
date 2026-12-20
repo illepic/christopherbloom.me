@@ -1,4 +1,4 @@
-import tokens from '@tokens/tokens.json';
+import tokens from '@tokens/base.tokens.json';
 import TokenTable from './TokenTable.astro';
 
 /** Lengths, drawn at their real size until they run out of room. */

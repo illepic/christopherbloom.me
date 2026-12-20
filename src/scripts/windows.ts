@@ -8,13 +8,12 @@
  * Nothing is stored, so loading the page again brings every window back.
  */
 
-import tokens from '@tokens/tokens.json';
 import { isDark, isPaused, setDark, setPaused } from './preferences';
 
 type State = 'open' | 'minimized' | 'closed' | 'maximized';
 
 /** The width at which a window's own styles switch from phone to desktop. */
-const wide = window.matchMedia(`(min-width: ${tokens.breakpoint.desktop.$value})`);
+const wide = window.matchMedia(`(min-width: ${getComputedStyle(document.documentElement).getPropertyValue('--breakpoint-desktop')})`);
 const onPaper = window.matchMedia('print');
 let printing = false;
 

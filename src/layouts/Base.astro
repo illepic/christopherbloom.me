@@ -1,7 +1,7 @@
 ---
 import { Font } from 'astro:assets';
+import '@tokens/build/tokens.css';
 import '@styles/global.css';
-import { tokensCss } from '@tokens/css';
 
 interface Props {
   title: string;
@@ -49,16 +49,15 @@ const picture = {
       )
     }
     <!-- The two faces most of the page is set in are fetched along with the styles instead of after them. -->
-    <Font cssVariable="--web-font-space-grotesk" preload />
-    <Font cssVariable="--web-font-dela-gothic-one" preload />
-    <Font cssVariable="--web-font-knewave" />
-    <Font cssVariable="--web-font-monoton" />
-    <Font cssVariable="--web-font-silkscreen" />
-    <Font cssVariable="--web-font-space-mono" />
+    <Font cssVariable="--font-family-body" preload />
+    <Font cssVariable="--font-family-display" preload />
+    <Font cssVariable="--font-family-script" />
+    <Font cssVariable="--font-family-numeral" />
+    <Font cssVariable="--font-family-label" />
+    <Font cssVariable="--font-family-mono" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <meta name="generator" content={Astro.generator} />
-    <style is:inline set:html={tokensCss}></style>
     <script is:inline>
       // Say that scripts run, and apply saved choices (theme, and whether animations run), before first paint.
       document.documentElement.classList.add('js');

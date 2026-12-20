@@ -3,6 +3,23 @@ import { satteri } from '@astrojs/markdown-satteri';
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 import { defineConfig, envField, fontProviders } from 'astro/config';
+import tokens from './src/tokens/base.tokens.json' with { type: 'json' };
+
+/**
+ * A typeface from the `font.family` tokens, for Astro to load. The first name in the token is
+ * the web font and the rest are its fallbacks. Astro writes the token's CSS variable.
+ * @param {'body' | 'display' | 'script' | 'numeral' | 'label' | 'mono'} token
+ */
+const typeface = (token) => {
+  const [name, ...fallbacks] = tokens.font.family[token].$value;
+  return {
+    provider: fontProviders.fontsource(),
+    name,
+    cssVariable: /** @type {const} */ (`--font-family-${token}`),
+    styles: /** @type {['normal']} */ (['normal']),
+    fallbacks,
+  };
+};
 
 // https://astro.build/config
 export default defineConfig({
@@ -28,55 +45,16 @@ export default defineConfig({
   // The words are written with plain apostrophes and quotes everywhere, so Markdown keeps them as they are.
   markdown: { processor: satteri({ features: { smartPunctuation: false } }) },
 
-  // The web fonts. Astro downloads each one at build time, serves it from this site, and makes a
-  // stand-in from a font the visitor already has, sized to match, so nothing moves when the web
-  // font arrives. The tokens in `font.family` use the variables named here.
+  // The web fonts. The `font.family` tokens say which typefaces. Astro downloads each one at build
+  // time, serves it from this site, and makes a stand-in from a font the visitor already has,
+  // sized to match, so nothing moves when the web font arrives.
   fonts: [
-    {
-      provider: fontProviders.fontsource(),
-      name: 'Space Grotesk',
-      cssVariable: '--web-font-space-grotesk',
-      weights: ['300 700'],
-      styles: ['normal'],
-      fallbacks: ['Segoe UI', 'system-ui', 'sans-serif'],
-    },
-    {
-      provider: fontProviders.fontsource(),
-      name: 'Dela Gothic One',
-      cssVariable: '--web-font-dela-gothic-one',
-      styles: ['normal'],
-      fallbacks: ['Arial Black', 'Impact', 'sans-serif'],
-    },
-    {
-      provider: fontProviders.fontsource(),
-      name: 'Knewave',
-      cssVariable: '--web-font-knewave',
-      styles: ['normal'],
-      fallbacks: ['Brush Script MT', 'cursive'],
-    },
-    {
-      provider: fontProviders.fontsource(),
-      name: 'Monoton',
-      cssVariable: '--web-font-monoton',
-      styles: ['normal'],
-      fallbacks: ['sans-serif'],
-    },
-    {
-      provider: fontProviders.fontsource(),
-      name: 'Silkscreen',
-      cssVariable: '--web-font-silkscreen',
-      weights: [400, 700],
-      styles: ['normal'],
-      fallbacks: ['monospace'],
-    },
-    {
-      provider: fontProviders.fontsource(),
-      name: 'Space Mono',
-      cssVariable: '--web-font-space-mono',
-      weights: [400, 700],
-      styles: ['normal'],
-      fallbacks: ['ui-monospace', 'Consolas', 'monospace'],
-    },
+    { ...typeface('body'), weights: ['300 700'] },
+    typeface('display'),
+    typeface('script'),
+    typeface('numeral'),
+    { ...typeface('label'), weights: [400, 700] },
+    { ...typeface('mono'), weights: [400, 700] },
   ],
   // Storybook's Astro framework cannot load the MDX integration yet, and its stories have no use for it:
   // https://github.com/storybook-astro/storybook-astro/issues/422

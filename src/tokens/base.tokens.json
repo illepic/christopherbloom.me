@@ -1,0 +1,621 @@
+{
+  "$description": "The design decisions for christopherbloom.me and its PDF résumés that are the same in every theme. Design Tokens Community Group format, 2025.10.",
+  "font": {
+    "family": {
+      "$type": "fontFamily",
+      "display": {
+        "$value": [
+          "Dela Gothic One",
+          "Arial Black",
+          "Impact",
+          "sans-serif"
+        ],
+        "$description": "Headlines: a heavy poster face"
+      },
+      "script": {
+        "$value": [
+          "Knewave",
+          "Brush Script MT",
+          "cursive"
+        ],
+        "$description": "The brush: one phrase at a time"
+      },
+      "numeral": {
+        "$value": [
+          "Monoton",
+          "sans-serif"
+        ],
+        "$description": "Neon-tube section numbers"
+      },
+      "label": {
+        "$value": [
+          "Silkscreen",
+          "monospace"
+        ],
+        "$description": "Pixel labels"
+      },
+      "body": {
+        "$value": [
+          "Space Grotesk",
+          "Segoe UI",
+          "system-ui",
+          "sans-serif"
+        ]
+      },
+      "mono": {
+        "$value": [
+          "Space Mono",
+          "ui-monospace",
+          "Consolas",
+          "monospace"
+        ]
+      },
+      "system": {
+        "$value": [
+          "Times New Roman",
+          "Times",
+          "serif"
+        ],
+        "$description": "What a browser used before anyone chose a font. For the web 1.0 corner of the footer"
+      },
+      "$description": "The first name in each list is the typeface. The rest are what a browser falls back on. Astro loads the web fonts and writes their CSS variables (astro.config.mjs)."
+    },
+    "size": {
+      "$type": "dimension",
+      "tiny": {
+        "$value": {
+          "value": 0.75,
+          "unit": "rem"
+        },
+        "$description": "Badges only"
+      },
+      "label": {
+        "$value": {
+          "value": 0.8125,
+          "unit": "rem"
+        }
+      },
+      "small": {
+        "$value": {
+          "value": 0.9375,
+          "unit": "rem"
+        }
+      },
+      "field": {
+        "$value": {
+          "value": 16,
+          "unit": "px"
+        },
+        "$description": "Form fields. Phones zoom in on anything smaller than 16px"
+      },
+      "logo": {
+        "$value": {
+          "value": 1,
+          "unit": "rem"
+        },
+        "$description": "My name in the start button"
+      },
+      "body": {
+        "$value": {
+          "value": 1.0625,
+          "unit": "rem"
+        }
+      },
+      "corner": {
+        "$value": {
+          "value": 1.125,
+          "unit": "rem"
+        },
+        "$description": "Body text in the web 1.0 corner"
+      },
+      "lede": {
+        "$value": {
+          "value": 1.25,
+          "unit": "rem"
+        }
+      },
+      "h3": {
+        "$value": {
+          "value": 1.375,
+          "unit": "rem"
+        }
+      },
+      "h2": {
+        "min": {
+          "$value": {
+            "value": 1.75,
+            "unit": "rem"
+          }
+        },
+        "max": {
+          "$value": {
+            "value": 2.5,
+            "unit": "rem"
+          }
+        },
+        "grow": {
+          "$type": "number",
+          "$value": 3.4,
+          "$description": "How fast it grows between the two: this many hundredths of the width of the window"
+        }
+      },
+      "h1": {
+        "min": {
+          "$value": {
+            "value": 2.25,
+            "unit": "rem"
+          }
+        },
+        "max": {
+          "$value": {
+            "value": 3.6,
+            "unit": "rem"
+          }
+        },
+        "grow": {
+          "$type": "number",
+          "$value": 4.5,
+          "$description": "How fast it grows between the two: this many hundredths of the width of the window"
+        }
+      },
+      "numeral": {
+        "min": {
+          "$value": {
+            "value": 3,
+            "unit": "rem"
+          }
+        },
+        "max": {
+          "$value": {
+            "value": 4.5,
+            "unit": "rem"
+          }
+        },
+        "grow": {
+          "$type": "number",
+          "$value": 6,
+          "$description": "How fast it grows between the two: this many hundredths of the width of the window"
+        }
+      }
+    },
+    "leading": {
+      "$type": "number",
+      "flat": {
+        "$value": 1,
+        "$description": "One line, such as a big figure"
+      },
+      "display": {
+        "$value": 1.08
+      },
+      "heading": {
+        "$value": 1.2
+      },
+      "snug": {
+        "$value": 1.4,
+        "$description": "Chips, menus and other short text"
+      },
+      "lede": {
+        "$value": 1.5
+      },
+      "body": {
+        "$value": 1.6
+      }
+    },
+    "weight": {
+      "$type": "fontWeight",
+      "regular": {
+        "$value": 400,
+        "$description": "Also the display faces, which have one weight"
+      },
+      "medium": {
+        "$value": 500
+      },
+      "bold": {
+        "$value": 700
+      }
+    },
+    "tracking": {
+      "$type": "number",
+      "tight": {
+        "$value": -0.01,
+        "$description": "The largest heading"
+      },
+      "pixel": {
+        "$value": 0.04,
+        "$description": "The pixel face"
+      },
+      "label": {
+        "$value": 0.06,
+        "$description": "Small capitals"
+      },
+      "$description": "Letter spacing, as a share of the type size. The CSS is in em."
+    }
+  },
+  "space": {
+    "1": {
+      "$value": {
+        "value": 0.25,
+        "unit": "rem"
+      }
+    },
+    "2": {
+      "$value": {
+        "value": 0.5,
+        "unit": "rem"
+      }
+    },
+    "3": {
+      "$value": {
+        "value": 0.75,
+        "unit": "rem"
+      }
+    },
+    "4": {
+      "$value": {
+        "value": 1,
+        "unit": "rem"
+      }
+    },
+    "5": {
+      "$value": {
+        "value": 1.5,
+        "unit": "rem"
+      }
+    },
+    "6": {
+      "$value": {
+        "value": 2,
+        "unit": "rem"
+      }
+    },
+    "7": {
+      "$value": {
+        "value": 3,
+        "unit": "rem"
+      }
+    },
+    "8": {
+      "$value": {
+        "value": 4.5,
+        "unit": "rem"
+      }
+    },
+    "9": {
+      "$value": {
+        "value": 7,
+        "unit": "rem"
+      }
+    },
+    "$type": "dimension",
+    "gutter": {
+      "$description": "Between the page and the edge of the screen",
+      "min": {
+        "$value": {
+          "value": 1,
+          "unit": "rem"
+        }
+      },
+      "max": {
+        "$value": {
+          "value": 3,
+          "unit": "rem"
+        }
+      },
+      "grow": {
+        "$type": "number",
+        "$value": 5,
+        "$description": "How fast it grows between the two: this many hundredths of the width of the window"
+      }
+    }
+  },
+  "border": {
+    "$type": "dimension",
+    "width": {
+      "$value": {
+        "value": 3,
+        "unit": "px"
+      },
+      "$description": "The outline of windows, cards and buttons"
+    },
+    "thin": {
+      "$value": {
+        "value": 2,
+        "unit": "px"
+      },
+      "$description": "The outline of small parts"
+    },
+    "hair": {
+      "$value": {
+        "value": 1,
+        "unit": "px"
+      },
+      "$description": "A dividing line"
+    },
+    "bevel": {
+      "$value": {
+        "value": 2,
+        "unit": "px"
+      },
+      "$description": "Width of the lit and shaded edges on a bevel"
+    },
+    "ridge": {
+      "$value": {
+        "value": 6,
+        "unit": "px"
+      },
+      "$description": "The ridged rule in the footer"
+    },
+    "shadow": {
+      "$value": {
+        "value": 6,
+        "unit": "px"
+      },
+      "$description": "Offset of the hard shadow"
+    },
+    "shadow-small": {
+      "$value": {
+        "value": 4,
+        "unit": "px"
+      },
+      "$description": "The hard shadow on phones, and on buttons at any size"
+    }
+  },
+  "size": {
+    "$type": "dimension",
+    "page": {
+      "$value": {
+        "value": 70,
+        "unit": "rem"
+      },
+      "$description": "The widest the content gets"
+    },
+    "stripe": {
+      "$value": {
+        "value": 0.375,
+        "unit": "rem"
+      },
+      "$description": "One stripe of hatching. Hazard tape is three times as wide"
+    },
+    "measure": {
+      "$value": {
+        "value": 42.5,
+        "unit": "rem"
+      },
+      "$description": "A comfortable line of text, the same for every type size"
+    },
+    "label-column": {
+      "$value": {
+        "value": 9,
+        "unit": "rem"
+      },
+      "$description": "The column of labels beside rows, jobs and form fields"
+    },
+    "target": {
+      "$value": {
+        "value": 2.75,
+        "unit": "rem"
+      },
+      "$description": "The smallest comfortable size for a fingertip"
+    },
+    "control": {
+      "$value": {
+        "value": 2.25,
+        "unit": "rem"
+      },
+      "$description": "Buttons where there is a mouse"
+    },
+    "control-small": {
+      "$value": {
+        "value": 1.5,
+        "unit": "rem"
+      },
+      "$description": "Window buttons where there is a mouse"
+    },
+    "band": {
+      "$value": {
+        "value": 14,
+        "unit": "px"
+      },
+      "$description": "Decorative bands: the checkerboard and the hatching"
+    },
+    "glyph-small": {
+      "$value": {
+        "value": 0.625,
+        "unit": "rem"
+      },
+      "$description": "On title bar buttons"
+    },
+    "glyph": {
+      "$value": {
+        "value": 1,
+        "unit": "rem"
+      },
+      "$description": "On title bars"
+    },
+    "glyph-large": {
+      "$value": {
+        "value": 1.15,
+        "unit": "rem"
+      },
+      "$description": "On the tray"
+    },
+    "pictogram": {
+      "$value": {
+        "value": 2.5,
+        "unit": "rem"
+      },
+      "$description": "On a card, on a phone"
+    },
+    "pictogram-large": {
+      "$value": {
+        "value": 3.5,
+        "unit": "rem"
+      },
+      "$description": "On a card, on a desktop"
+    },
+    "menu": {
+      "$value": {
+        "value": 12,
+        "unit": "rem"
+      },
+      "$description": "The narrowest menu"
+    },
+    "dialog": {
+      "$value": {
+        "value": 32,
+        "unit": "rem"
+      },
+      "$description": "The About box"
+    },
+    "field": {
+      "$value": {
+        "value": 34,
+        "unit": "rem"
+      },
+      "$description": "The longest address bar"
+    },
+    "badge": {
+      "$value": {
+        "value": 11,
+        "unit": "rem"
+      },
+      "$description": "Twice the 88 by 31 pixels of the originals"
+    },
+    "badge-height": {
+      "$value": {
+        "value": 3.875,
+        "unit": "rem"
+      }
+    },
+    "shelf": {
+      "$value": {
+        "value": 3.5,
+        "unit": "rem"
+      },
+      "$description": "The bar that holds windows put away"
+    }
+  },
+  "motion": {
+    "$type": "duration",
+    "blink": {
+      "$value": {
+        "value": 1,
+        "unit": "s"
+      },
+      "$description": "The \"New!\" sticker"
+    },
+    "wobble": {
+      "$value": {
+        "value": 1.4,
+        "unit": "s"
+      },
+      "$description": "The sticker on the sunset"
+    },
+    "twinkle": {
+      "$value": {
+        "value": 1.8,
+        "unit": "s"
+      },
+      "$description": "The stars around it"
+    },
+    "ticker-word": {
+      "$value": {
+        "value": 4.5,
+        "unit": "s"
+      },
+      "$description": "Time the marquee gives each word, so a longer list does not scroll faster"
+    }
+  },
+  "layer": {
+    "$type": "number",
+    "$description": "What sits above what.",
+    "menu": {
+      "$value": 5,
+      "$description": "A window's open menu"
+    },
+    "header": {
+      "$value": 10,
+      "$description": "The taskbar"
+    },
+    "skip": {
+      "$value": 20,
+      "$description": "The skip link, above the taskbar"
+    },
+    "maximized": {
+      "$value": 40,
+      "$description": "A window that fills the screen"
+    },
+    "shelf": {
+      "$value": 50,
+      "$description": "Windows put away"
+    },
+    "flying": {
+      "$value": 60,
+      "$description": "A window on its way to the shelf"
+    }
+  },
+  "breakpoint": {
+    "$type": "dimension",
+    "$description": "Widths where the layout changes. CSS cannot read a variable in a media query, so `bun run check` makes sure every query uses one of these.",
+    "name": {
+      "$value": {
+        "value": 24,
+        "unit": "rem"
+      },
+      "$description": "Room for the mark beside my name"
+    },
+    "label": {
+      "$value": {
+        "value": 40,
+        "unit": "rem"
+      },
+      "$description": "Labels move beside their text"
+    },
+    "desktop": {
+      "$value": {
+        "value": 48,
+        "unit": "rem"
+      },
+      "$description": "The full desktop: working windows, two columns, deeper shadows"
+    },
+    "aside": {
+      "$value": {
+        "value": 60,
+        "unit": "rem"
+      },
+      "$description": "Room for a panel beside the text, and for a sheet of paper"
+    },
+    "line": {
+      "$value": {
+        "value": 68,
+        "unit": "rem"
+      },
+      "$description": "The taskbar fits on one line"
+    }
+  },
+  "sheet": {
+    "$type": "dimension",
+    "$description": "The résumé on paper.",
+    "width": {
+      "$value": {
+        "value": 816,
+        "unit": "px"
+      },
+      "$description": "8.5 inches"
+    },
+    "height": {
+      "$value": {
+        "value": 1056,
+        "unit": "px"
+      },
+      "$description": "11 inches"
+    },
+    "margin": {
+      "$value": {
+        "value": 28.8,
+        "unit": "px"
+      },
+      "$description": "0.3 inches: the least an office printer can be trusted with"
+    }
+  }
+}

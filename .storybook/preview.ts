@@ -1,6 +1,6 @@
 import type { Preview } from '@storybook-astro/framework';
+import '../src/tokens/build/tokens.css';
 import '../src/styles/global.css';
-import { tokensCss } from '../src/tokens/css';
 
 // This file also loads in Node while the static build renders each story, so
 // anything that touches the page checks for one first.
@@ -11,13 +11,11 @@ const setTheme = (theme: unknown) => {
 };
 
 if (inBrowser) {
-  // The site's layout writes the design tokens into the page as custom properties.
-  // Storybook does not render layouts, so the preview frame gets them here.
-  const tokens = document.createElement('style');
+  const frame = document.createElement('style');
   // The wallpaper stays on the site: small text is easier to judge on plain paper.
   // Docs pages cut a story off at its edge, which takes the hard shadow with it. The frame around it still scrolls.
-  tokens.textContent = `${tokensCss}body{--pattern-page:none}.docs-story .sb-story{overflow:visible !important}`;
-  document.head.append(tokens);
+  frame.textContent = 'body{--pattern-page:none}.docs-story .sb-story{overflow:visible !important}';
+  document.head.append(frame);
 }
 
 const preview: Preview = {

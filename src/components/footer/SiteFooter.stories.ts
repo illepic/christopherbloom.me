@@ -1,5 +1,5 @@
 import { badges } from '@stories/examples/home';
-import { swatches } from '@tokens/css';
+import { swatches } from '@tokens/data';
 import HomePageCorner from './HomePageCorner.astro';
 import SiteFooter from './SiteFooter.astro';
 

@@ -1,0 +1,78 @@
+{
+  "color": {
+    "$type": "color",
+    "$description": "The résumé sheet, made to print: dark text and rules on white, one deep teal, no filled areas and no purple. Starts from the light colours and replaces these.",
+    "ink": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.1059,
+          0.1333,
+          0.1412
+        ],
+        "hex": "#1b2224"
+      },
+      "$description": "Text and heavy rules: near-black"
+    },
+    "muted": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.302,
+          0.3373,
+          0.3373
+        ],
+        "hex": "#4d5656"
+      },
+      "$description": "Secondary text"
+    },
+    "line": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.1059,
+          0.1333,
+          0.1412
+        ],
+        "hex": "#1b2224"
+      },
+      "$description": "Sheet outline on screen"
+    },
+    "shadow": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.1059,
+          0.1333,
+          0.1412
+        ],
+        "hex": "#1b2224"
+      },
+      "$description": "Sheet shadow on screen"
+    },
+    "accent-text": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.0431,
+          0.4,
+          0.3804
+        ],
+        "hex": "#0b6661"
+      },
+      "$description": "Headings, bullets and box tops: the brushstroke teal, dark enough for text and for a black-and-white printer"
+    },
+    "rule": {
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.7059,
+          0.7333,
+          0.7255
+        ],
+        "hex": "#b4bbb9"
+      },
+      "$description": "Box and tag outlines"
+    }
+  }
+}

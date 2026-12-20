@@ -1,8 +1,8 @@
 import ColourTokens from './ColourTokens.astro';
 
 /**
- * Read straight from `src/tokens/tokens.json`, the file the site is built
- * from, so this page cannot drift from the site.
+ * Read straight from the token files the site is built from, `light.tokens.json`
+ * and `dark.tokens.json` in `src/tokens`, so this page cannot drift from the site.
  */
 export default {
   title: 'Foundations/Colour',

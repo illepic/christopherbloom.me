@@ -24,6 +24,9 @@ pnpm-debug.log*
 # jetbrains setting folder
 .idea/
 
+# the design tokens as CSS and as a module, built by Terrazzo
+src/tokens/build/
+
 # local PDF build: never committed, never deployed
 .pdf-build/
 
