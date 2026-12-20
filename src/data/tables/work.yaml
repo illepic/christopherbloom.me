@@ -595,8 +595,7 @@ this-site:
   contribution: >-
     I set the direction, the rules and the look, and directed the coding agents that wrote the code.
   approach: >-
-    One file of design tokens, in the W3C community format, holds every color, size, space and
-    speed. Components are built from the tokens, patterns from the components, and the pages only put
+    Design tokens in the W3C community format hold every color, size, space and speed. Components are built from the tokens, patterns from the components, and the pages only put
     those together. Each component is in Storybook, in light and dark, next to its accessibility
     checks. Storybook renders the same files the site uses, so the two can't drift apart. One command
     checks the rules: it fails if a page has markup of its own, if a style skips the tokens, or if a
@@ -610,6 +609,38 @@ this-site:
   link:
     label: storybook.christopherbloom.me
     href: https://storybook.christopherbloom.me/
+
+site-tokens:
+  title: Light and dark tokens, set up the way Figma Variables does modes
+  start: 2026
+  areas: [design-systems, front-end, agents]
+  tech: [design-tokens, w3c-design-tokens, terrazzo, figma-variables, css-variables, astro, claude-code]
+  problem: >-
+    This site's tokens lived in one JSON file, in an older draft of the token format, with the light
+    and dark colors as two groups side by side. A script I'd written turned that file into CSS. It
+    worked, but the arrangement was my own, and I'd rather point people at a standard.
+  contribution: >-
+    I picked the format and the structure, and directed the coding agent that made the move.
+  approach: >-
+    The tokens are now in the Design Tokens Community Group's 2025.10 format. One file holds what
+    never changes: type, space, sizes and motion. Light and dark each get a file with the same 22
+    color names, which is how a Figma collection with two modes works. A resolver file, new in that
+    version of the format, lists the modes and says how the files combine. The résumé's sheet of
+    paper is a second set of modes on top of the theme, so the page keeps its print colors in dark
+    mode. Terrazzo reads the resolver and writes the CSS variables, plus a typed module for the pages.
+    The format has no way to say "between this size and that one", so a fluid size is three tokens
+    (smallest, largest, how fast it grows) and one line of CSS puts them in a clamp(). The font
+    tokens name the typefaces, and Astro loads them.
+  steps: [token files, resolver, Terrazzo, CSS variables, pages and PDF]
+  outcome:
+    headline: One file per mode, in the standard format
+    text: >-
+      Light, dark, paper and print all come from the same 115 tokens. The script I wrote to turn
+      tokens into CSS is gone, and so is its upkeep. Each token file is a plain standard file that
+      other tools can read.
+  link:
+    label: The token files on GitHub
+    href: https://github.com/illepic/christopherbloom.me/tree/main/src/tokens
 
 lifebloom-platform:
   title: Lifebloom, a home for World of Warcraft guilds

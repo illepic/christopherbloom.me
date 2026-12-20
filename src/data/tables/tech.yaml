@@ -98,6 +98,7 @@ style-dictionary: { name: Style Dictionary }
 subagents: { name: Subagents }
 t3-code: { name: T3 Code }
 tailwind-css: { name: Tailwind CSS }
+terrazzo: { name: Terrazzo }
 tanstack-start: { name: TanStack Start }
 tokens-studio: { name: Tokens Studio }
 twig: { name: Twig }
