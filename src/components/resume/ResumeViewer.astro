@@ -4,11 +4,11 @@
  * sheets are laid out the window hugs them and shows a pasteboard behind. On paper the
  * frame goes away and only the sheets are left.
  */
-import type { Resume } from '../../lib/resume';
-import Button from '../controls/Button.astro';
-import Cluster from '../layout/Cluster.astro';
-import ScreenOnly from '../layout/ScreenOnly.astro';
-import Window from '../window/Window.astro';
+import Button from '@components/controls/Button.astro';
+import Cluster from '@components/layout/Cluster.astro';
+import ScreenOnly from '@components/layout/ScreenOnly.astro';
+import Window from '@components/window/Window.astro';
+import type { Resume } from '@lib/resume';
 import ResumeDoc from './ResumeDoc.astro';
 
 interface Props {
@@ -40,8 +40,8 @@ const { resume, pdf, filename } = Astro.props;
 </script>
 
 <script>
-  import tokens from '../../tokens/tokens.json';
-  import { flow, paginate } from '../../scripts/paginate';
+  import { flow, paginate } from '@scripts/paginate';
+  import tokens from '@tokens/tokens.json';
 
   const host = document.querySelector<HTMLElement>('.resume-doc');
   const source = host?.querySelector<HTMLElement>('.resume');

@@ -1,4 +1,4 @@
-import { shareCard } from '../../stories/examples/home';
+import { shareCard } from '@stories/examples/home';
 import ShareCard from './ShareCard.astro';
 
 /** Seen in full at 800 by 420, the size `bun run share` draws it at. */

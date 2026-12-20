@@ -1,6 +1,6 @@
-import { projects } from '../../stories/examples/work';
-import ReadMore from '../controls/ReadMore.astro';
-import Text from '../text/Text.astro';
+import ReadMore from '@components/controls/ReadMore.astro';
+import Text from '@components/text/Text.astro';
+import { projects } from '@stories/examples/work';
 import ProjectCard from './ProjectCard.astro';
 
 export default { title: 'Patterns/ProjectCard', component: ProjectCard, subcomponents: { ReadMore } };

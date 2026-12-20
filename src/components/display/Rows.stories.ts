@@ -1,4 +1,4 @@
-import { cases } from '../../stories/examples/work';
+import { cases } from '@stories/examples/work';
 import Chips from './Chips.astro';
 import Row from './Row.astro';
 import Rows from './Rows.astro';

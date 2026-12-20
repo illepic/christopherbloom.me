@@ -1,4 +1,4 @@
-import { now } from '../../stories/examples/home';
+import { now } from '@stories/examples/home';
 import TextFile from './TextFile.astro';
 
 export default { title: 'Patterns/TextFile', component: TextFile };

@@ -1,4 +1,4 @@
-import { swatches } from '../../tokens/css';
+import { swatches } from '@tokens/css';
 import Swatches from './Swatches.astro';
 
 export default { title: 'Display/Swatches', component: Swatches };

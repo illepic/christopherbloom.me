@@ -1,4 +1,4 @@
-import { pieces } from '../../stories/examples/work';
+import { pieces } from '@stories/examples/work';
 import WorkCard from './WorkCard.astro';
 
 export default { title: 'Patterns/WorkCard', component: WorkCard };

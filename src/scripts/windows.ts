@@ -8,7 +8,7 @@
  * Nothing is stored, so loading the page again brings every window back.
  */
 
-import tokens from '../tokens/tokens.json';
+import tokens from '@tokens/tokens.json';
 import { isDark, isPaused, setDark, setPaused } from './preferences';
 
 type State = 'open' | 'minimized' | 'closed' | 'maximized';

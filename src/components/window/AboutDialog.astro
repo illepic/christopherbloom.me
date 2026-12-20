@@ -3,15 +3,15 @@
  * The "About" box behind Help in a window's menu, as every 1990s program had one.
  * It closes with Escape, or with either of its buttons, which need no script.
  */
-import IconButton from '../controls/IconButton.astro';
-import TaskButton from '../controls/TaskButton.astro';
-import Logo from '../display/Logo.astro';
-import Stack from '../layout/Stack.astro';
-import Heading from '../text/Heading.astro';
-import Text from '../text/Text.astro';
+import IconButton from '@components/controls/IconButton.astro';
+import TaskButton from '@components/controls/TaskButton.astro';
+import Logo from '@components/display/Logo.astro';
+import Stack from '@components/layout/Stack.astro';
+import Heading from '@components/text/Heading.astro';
+import Text from '@components/text/Text.astro';
+import { STORYBOOK_URL } from '@consts';
+import { tokenCount } from '@tokens/css';
 import TitleBar from './TitleBar.astro';
-import { STORYBOOK_URL } from '../../consts';
-import { tokenCount } from '../../tokens/css';
 
 interface Props {
   /** Show it in place from the start. Only Storybook does this; the site opens it over the page. */

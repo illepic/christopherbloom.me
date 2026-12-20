@@ -3,10 +3,10 @@
  * A numbered part of the page: a neon number, a heading, a strip of hatching, then the content.
  * The `action` slot holds a button at the end of the heading's line, or under it where there is no room.
  */
-import Heading from '../text/Heading.astro';
-import Stripes from '../display/Stripes.astro';
+import Stripes from '@components/display/Stripes.astro';
+import Heading from '@components/text/Heading.astro';
+import type { Space } from '@tokens/types';
 import Stack from './Stack.astro';
-import type { Space } from '../../tokens/types';
 
 interface Props {
   /** Two digits, such as 01. Decoration, so it is not read out. */

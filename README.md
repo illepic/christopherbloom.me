@@ -13,6 +13,7 @@ One set of content and one set of design tokens produce four things: the home pa
 | All the content, as Astro content collections: linked tables of facts, and the files that pick from them for each page and résumé | `src/data/`, described by `src/content.config.ts` |
 | The code that looks up what a page shows in those collections | `src/lib/` |
 | The few values that are not content: the menu, and where Storybook is | `src/consts.ts` |
+| Short names for the folders in `src`, such as `@components/…`, `@lib/…` and `@tokens/…`, so that no import counts its way up through folders | `paths` in `tsconfig.json` |
 | The web fonts, each with a stand-in of the same width so that nothing moves when it arrives | `src/styles/fonts.css` |
 | How long browsers keep each kind of file | `public/_headers` |
 | Components, each with its stories beside it | `src/components/`, one folder per kind |

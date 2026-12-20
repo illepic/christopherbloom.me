@@ -1,4 +1,4 @@
-import tokens from '../tokens/tokens.json';
+import tokens from '@tokens/tokens.json';
 import TokenTable from './TokenTable.astro';
 
 /** Six faces with one job each, and one for the web 1.0 corner of the footer. The three largest sizes scale with the window. */

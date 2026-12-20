@@ -1,4 +1,4 @@
-import { facts } from '../../stories/examples/home';
+import { facts } from '@stories/examples/home';
 import Stats from './Stats.astro';
 
 export default { title: 'Display/Stats', component: Stats };

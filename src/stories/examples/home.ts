@@ -1,6 +1,6 @@
 /** Example words for the stories of the home page's components. The site's own are in src/data/pages/home.yaml. */
 import type { ComponentProps } from 'astro/types';
-import type Badge from '../../components/display/Badge.astro';
+import type Badge from '@components/display/Badge.astro';
 
 export const hero = {
   eyebrow: 'Portland, Oregon · Forward-deployed Engineer at Knapsack',

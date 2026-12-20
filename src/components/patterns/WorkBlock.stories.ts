@@ -1,4 +1,4 @@
-import { resume } from '../../stories/examples/resume';
+import { resume } from '@stories/examples/resume';
 import WorkBlock from './WorkBlock.astro';
 
 export default { title: 'Patterns/WorkBlock', component: WorkBlock };

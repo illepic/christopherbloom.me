@@ -1,6 +1,6 @@
-import Grid from '../components/layout/Grid.astro';
-import Window from '../components/window/Window.astro';
-import { TONES } from '../tokens/types';
+import Grid from '@components/layout/Grid.astro';
+import Window from '@components/window/Window.astro';
+import { TONES } from '@tokens/types';
 
 /**
  * A component takes a `tone` and writes it to `data-tone`. The token stylesheet then sets its fill,

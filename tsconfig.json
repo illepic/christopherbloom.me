@@ -1,6 +1,20 @@
 {
   "extends": "astro/tsconfigs/strict",
-  "compilerOptions": { "types": ["bun"] },
+  "compilerOptions": {
+    "types": ["bun"],
+    // Inside src, a file reaches another folder by its name, not by counting the folders between them.
+    "paths": {
+      "@assets/*": ["./src/assets/*"],
+      "@components/*": ["./src/components/*"],
+      "@consts": ["./src/consts.ts"],
+      "@layouts/*": ["./src/layouts/*"],
+      "@lib/*": ["./src/lib/*"],
+      "@scripts/*": ["./src/scripts/*"],
+      "@stories/*": ["./src/stories/*"],
+      "@styles/*": ["./src/styles/*"],
+      "@tokens/*": ["./src/tokens/*"]
+    }
+  },
   "include": [".astro/types.d.ts", "**/*"],
   "exclude": ["dist", "storybook-static", ".pdf-build", ".screens", ".wrangler"]
 }

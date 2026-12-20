@@ -1,4 +1,4 @@
-import { workPage } from '../../stories/examples/home';
+import { workPage } from '@stories/examples/home';
 import PageIntro from './PageIntro.astro';
 
 export default { title: 'Patterns/PageIntro', component: PageIntro };

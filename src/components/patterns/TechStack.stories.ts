@@ -1,4 +1,4 @@
-import { starred, tech } from '../../stories/examples/home';
+import { starred, tech } from '@stories/examples/home';
 import TechStack from './TechStack.astro';
 
 export default { title: 'Patterns/TechStack', component: TechStack };

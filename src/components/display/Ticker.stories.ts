@@ -1,4 +1,4 @@
-import { ticker } from '../../stories/examples/home';
+import { ticker } from '@stories/examples/home';
 import Ticker from './Ticker.astro';
 
 export default { title: 'Display/Ticker', component: Ticker, parameters: { layout: 'fullscreen' } };

@@ -1,4 +1,4 @@
-import { starred, tech } from '../../stories/examples/home';
+import { starred, tech } from '@stories/examples/home';
 import Chips from './Chips.astro';
 
 export default { title: 'Display/Chips', component: Chips };

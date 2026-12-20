@@ -1,5 +1,5 @@
-import { disciplines } from '../../stories/examples/home';
-import Text from '../text/Text.astro';
+import Text from '@components/text/Text.astro';
+import { disciplines } from '@stories/examples/home';
 import IconCard from './IconCard.astro';
 import IconCards from './IconCards.astro';
 

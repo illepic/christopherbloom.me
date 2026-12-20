@@ -1,4 +1,4 @@
-import { resume } from '../../stories/examples/resume';
+import { resume } from '@stories/examples/resume';
 import ResumeViewer from './ResumeViewer.astro';
 
 export default { title: 'Résumé/ResumeViewer', component: ResumeViewer, parameters: { layout: 'fullscreen' } };

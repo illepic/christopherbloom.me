@@ -1,4 +1,4 @@
-import { TONES } from '../../tokens/types';
+import { TONES } from '@tokens/types';
 import Window from './Window.astro';
 
 export default { title: 'Windows/Window', component: Window, argTypes: { tone: { control: 'select', options: TONES } } };

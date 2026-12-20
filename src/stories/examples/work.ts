@@ -1,11 +1,11 @@
 /** Example pieces of work, case studies and side projects for the stories. The site's own come from src/data. */
-import storybookLight from '../../assets/pictures/storybook-light.webp';
-import storybookDark from '../../assets/pictures/storybook-dark.webp';
-import knapsackThemeTable from '../../assets/pictures/knapsack-theme-table.webp';
-import knapsackFourThemes from '../../assets/pictures/knapsack-four-themes.webp';
-import mush from '../../assets/pictures/mush.webp';
-import mushDashboard from '../../assets/pictures/mush-dashboard.webp';
-import type { CaseStudy, SideProject, WorkPiece } from '../../lib/work';
+import knapsackFourThemes from '@assets/pictures/knapsack-four-themes.webp';
+import knapsackThemeTable from '@assets/pictures/knapsack-theme-table.webp';
+import mushDashboard from '@assets/pictures/mush-dashboard.webp';
+import mush from '@assets/pictures/mush.webp';
+import storybookDark from '@assets/pictures/storybook-dark.webp';
+import storybookLight from '@assets/pictures/storybook-light.webp';
+import type { CaseStudy, SideProject, WorkPiece } from '@lib/work';
 
 export const pieces: WorkPiece[] = [
   {

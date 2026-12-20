@@ -1,4 +1,4 @@
-import Card from '../display/Card.astro';
+import Card from '@components/display/Card.astro';
 import Stack from './Stack.astro';
 
 export default { title: 'Layout/Stack', component: Stack };

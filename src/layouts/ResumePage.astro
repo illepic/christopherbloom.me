@@ -1,10 +1,10 @@
 ---
 /** The page around one version of the résumé. */
 import type { ComponentProps } from 'astro/types';
-import ScreenOnly from '../components/layout/ScreenOnly.astro';
-import ResumeViewer from '../components/resume/ResumeViewer.astro';
-import Taskbar from '../components/taskbar/Taskbar.astro';
-import { taskbarLinks } from '../consts';
+import ScreenOnly from '@components/layout/ScreenOnly.astro';
+import ResumeViewer from '@components/resume/ResumeViewer.astro';
+import Taskbar from '@components/taskbar/Taskbar.astro';
+import { taskbarLinks } from '@consts';
 import Base from './Base.astro';
 
 interface Props extends ComponentProps<typeof ResumeViewer> {

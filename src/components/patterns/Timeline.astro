@@ -1,8 +1,8 @@
 ---
 /** Where I've worked, newest first: the main jobs with their details, then earlier ones on a line each. */
-import Stack from '../layout/Stack.astro';
+import Stack from '@components/layout/Stack.astro';
+import type { Resume } from '@lib/resume';
 import TimelineEntry from './TimelineEntry.astro';
-import type { Resume } from '../../lib/resume';
 
 interface Props {
   jobs: Resume['experience'];

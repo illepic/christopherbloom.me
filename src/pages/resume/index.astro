@@ -1,7 +1,7 @@
 ---
 /** The public résumé. Its rows are listed in src/data/resumes/public.yaml. */
-import ResumePage from '../../layouts/ResumePage.astro';
-import { publicResume } from '../../lib/resume';
+import ResumePage from '@layouts/ResumePage.astro';
+import { publicResume } from '@lib/resume';
 ---
 
 <ResumePage resume={await publicResume()} pdf="/christopher-bloom-resume.pdf" />

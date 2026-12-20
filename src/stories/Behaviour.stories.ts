@@ -1,4 +1,4 @@
-import tokens from '../tokens/tokens.json';
+import tokens from '@tokens/tokens.json';
 import TokenTable from './TokenTable.astro';
 
 export default { title: 'Foundations/Motion and layers', component: TokenTable, tags: ['!autodocs'] };

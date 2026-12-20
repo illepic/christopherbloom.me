@@ -1,4 +1,4 @@
-import Text from '../text/Text.astro';
+import Text from '@components/text/Text.astro';
 import ReadMore from './ReadMore.astro';
 
 export default { title: 'Controls/ReadMore', component: ReadMore };

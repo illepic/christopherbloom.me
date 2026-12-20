@@ -8,7 +8,7 @@ import { readFile } from 'node:fs/promises';
 import type { APIRoute, GetStaticPaths } from 'astro';
 import { getCollection } from 'astro:content';
 import { RESUME_PRIVATE_DIR, RESUME_VARIANTS } from 'astro:env/server';
-import { pdfName } from '../../consts';
+import { pdfName } from '@consts';
 
 const fileOf = (version: string) => `${RESUME_PRIVATE_DIR}/pdf/${pdfName(version)}`;
 

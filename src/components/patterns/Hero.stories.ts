@@ -1,5 +1,5 @@
-import { hero } from '../../stories/examples/home';
-import Button from '../controls/Button.astro';
+import Button from '@components/controls/Button.astro';
+import { hero } from '@stories/examples/home';
 import Hero from './Hero.astro';
 
 export default { title: 'Patterns/Hero', component: Hero };

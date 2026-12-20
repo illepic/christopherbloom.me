@@ -1,4 +1,4 @@
-import Button from '../controls/Button.astro';
+import Button from '@components/controls/Button.astro';
 import Section from './Section.astro';
 
 export default { title: 'Layout/Section', component: Section };

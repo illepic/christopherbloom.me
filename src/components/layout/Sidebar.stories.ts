@@ -1,4 +1,4 @@
-import Chips from '../display/Chips.astro';
+import Chips from '@components/display/Chips.astro';
 import Sidebar from './Sidebar.astro';
 
 export default { title: 'Layout/Sidebar', component: Sidebar };

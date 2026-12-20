@@ -1,8 +1,8 @@
 ---
 /** A grid of tiles, each with one big figure. Their tones take turns. */
-import Grid from '../layout/Grid.astro';
+import Grid from '@components/layout/Grid.astro';
+import type { Tone } from '@tokens/types';
 import Stat from './Stat.astro';
-import type { Tone } from '../../tokens/types';
 
 interface Props {
   items: { value: string; text: string }[];

@@ -4,18 +4,18 @@
  * stays in view. The filters are kept in the address, so a filtered list can be sent to
  * someone. Without JavaScript there are no filters and every card is shown.
  */
-import Disclosure from '../controls/Disclosure.astro';
-import FilterButton from '../controls/FilterButton.astro';
-import TaskButton from '../controls/TaskButton.astro';
-import Row from '../display/Row.astro';
-import Rows from '../display/Rows.astro';
-import Cluster from '../layout/Cluster.astro';
-import Grid from '../layout/Grid.astro';
-import Text from '../text/Text.astro';
-import Window from '../window/Window.astro';
+import Disclosure from '@components/controls/Disclosure.astro';
+import FilterButton from '@components/controls/FilterButton.astro';
+import TaskButton from '@components/controls/TaskButton.astro';
+import Row from '@components/display/Row.astro';
+import Rows from '@components/display/Rows.astro';
+import Cluster from '@components/layout/Cluster.astro';
+import Grid from '@components/layout/Grid.astro';
+import Text from '@components/text/Text.astro';
+import Window from '@components/window/Window.astro';
+import type { WorkPiece } from '@lib/work';
+import { toneAt } from '@tokens/types';
 import WorkCard from './WorkCard.astro';
-import type { WorkPiece } from '../../lib/work';
-import { toneAt } from '../../tokens/types';
 
 interface Props {
   pieces: WorkPiece[];
@@ -170,5 +170,5 @@ const groups = [
 </style>
 
 <script>
-  import '../../scripts/work-filter';
+  import '@scripts/work-filter';
 </script>

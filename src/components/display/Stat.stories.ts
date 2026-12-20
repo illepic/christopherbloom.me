@@ -1,5 +1,5 @@
-import { facts } from '../../stories/examples/home';
-import { TONES } from '../../tokens/types';
+import { facts } from '@stories/examples/home';
+import { TONES } from '@tokens/types';
 import Stat from './Stat.astro';
 
 export default {

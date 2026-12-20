@@ -1,4 +1,4 @@
-import Card from '../display/Card.astro';
+import Card from '@components/display/Card.astro';
 import Grid from './Grid.astro';
 
 export default { title: 'Layout/Grid', component: Grid };

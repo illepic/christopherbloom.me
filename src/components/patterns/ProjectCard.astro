@@ -4,16 +4,16 @@
  * paragraphs and the stack. A featured one fills its row and moves the stack beside the text.
  * The paragraphs go in the slot. Those inside a ReadMore wait behind a button on a phone.
  */
-import AddressBar from '../display/AddressBar.astro';
-import Chips from '../display/Chips.astro';
-import Screenshot from '../display/Screenshot.astro';
-import Sidebar from '../layout/Sidebar.astro';
-import Stack from '../layout/Stack.astro';
-import Heading from '../text/Heading.astro';
-import Label from '../text/Label.astro';
-import Window from '../window/Window.astro';
-import type { SideProject } from '../../lib/work';
-import type { Tone } from '../../tokens/types';
+import AddressBar from '@components/display/AddressBar.astro';
+import Chips from '@components/display/Chips.astro';
+import Screenshot from '@components/display/Screenshot.astro';
+import Sidebar from '@components/layout/Sidebar.astro';
+import Stack from '@components/layout/Stack.astro';
+import Heading from '@components/text/Heading.astro';
+import Label from '@components/text/Label.astro';
+import Window from '@components/window/Window.astro';
+import type { SideProject } from '@lib/work';
+import type { Tone } from '@tokens/types';
 
 interface Props {
   project: SideProject;

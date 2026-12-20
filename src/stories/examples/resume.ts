@@ -1,5 +1,5 @@
 /** An example résumé for the stories: a copy of the public one, made when this was written. The site's own comes from src/data. */
-import type { Resume } from '../../lib/resume';
+import type { Resume } from '@lib/resume';
 
 export const resume: Resume = {
   name: 'Christopher Bloom',

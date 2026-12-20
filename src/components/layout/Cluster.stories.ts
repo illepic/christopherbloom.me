@@ -1,4 +1,4 @@
-import Button from '../controls/Button.astro';
+import Button from '@components/controls/Button.astro';
 import Cluster from './Cluster.astro';
 
 export default { title: 'Layout/Cluster', component: Cluster };

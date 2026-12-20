@@ -1,4 +1,4 @@
-import { resume } from '../../stories/examples/resume';
+import { resume } from '@stories/examples/resume';
 import Timeline from './Timeline.astro';
 import TimelineEntry from './TimelineEntry.astro';
 import WorkBlock from './WorkBlock.astro';

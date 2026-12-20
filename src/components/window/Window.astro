@@ -5,12 +5,12 @@
  * makes the buttons and menus work. Until it runs they are inert, so without
  * JavaScript they are ornament and the content is simply there.
  */
-import IconButton from '../controls/IconButton.astro';
-import DesktopOnly from '../layout/DesktopOnly.astro';
+import IconButton from '@components/controls/IconButton.astro';
+import DesktopOnly from '@components/layout/DesktopOnly.astro';
+import type { Tone } from '@tokens/types';
 import Shelf from './Shelf.astro';
 import TitleBar from './TitleBar.astro';
 import WindowMenu from './WindowMenu.astro';
-import type { Tone } from '../../tokens/types';
 
 interface Props {
   title: string;
@@ -166,5 +166,5 @@ const { title, tone = 'purple', menu = false, pdf, filename, printBare = false, 
 </style>
 
 <script>
-  import '../../scripts/windows';
+  import '@scripts/windows';
 </script>

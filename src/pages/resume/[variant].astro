@@ -7,9 +7,9 @@
 import type { GetStaticPaths, InferGetStaticPropsType } from 'astro';
 import { getCollection } from 'astro:content';
 import { RESUME_VARIANTS } from 'astro:env/server';
-import { pdfName } from '../../consts';
-import ResumePage from '../../layouts/ResumePage.astro';
-import { resumeFrom } from '../../lib/resume';
+import { pdfName } from '@consts';
+import ResumePage from '@layouts/ResumePage.astro';
+import { resumeFrom } from '@lib/resume';
 
 export const getStaticPaths = (async () =>
   RESUME_VARIANTS ? (await getCollection('versions')).map((version) => ({ params: { variant: version.id }, props: { version } })) : []) satisfies GetStaticPaths;

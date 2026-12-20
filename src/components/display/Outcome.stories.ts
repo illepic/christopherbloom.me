@@ -1,4 +1,4 @@
-import { pieces } from '../../stories/examples/work';
+import { pieces } from '@stories/examples/work';
 import Outcome from './Outcome.astro';
 
 export default { title: 'Display/Outcome', component: Outcome };

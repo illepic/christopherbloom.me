@@ -1,12 +1,12 @@
 ---
 /** A page of the site itself: the taskbar, the page's own content, and the footer with the colophon. */
 import type { ComponentProps } from 'astro/types';
-import type Badge from '../components/display/Badge.astro';
-import SiteFooter from '../components/footer/SiteFooter.astro';
-import SkipLink from '../components/layout/SkipLink.astro';
-import Taskbar from '../components/taskbar/Taskbar.astro';
-import { STORYBOOK_URL, taskbarLinks } from '../consts';
-import { swatches, tokenCount } from '../tokens/css';
+import type Badge from '@components/display/Badge.astro';
+import SiteFooter from '@components/footer/SiteFooter.astro';
+import SkipLink from '@components/layout/SkipLink.astro';
+import Taskbar from '@components/taskbar/Taskbar.astro';
+import { STORYBOOK_URL, taskbarLinks } from '@consts';
+import { swatches, tokenCount } from '@tokens/css';
 import Base from './Base.astro';
 
 interface Props {

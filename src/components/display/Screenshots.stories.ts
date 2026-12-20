@@ -1,4 +1,4 @@
-import { cases, projects } from '../../stories/examples/work';
+import { cases, projects } from '@stories/examples/work';
 import Screenshot from './Screenshot.astro';
 import Screenshots from './Screenshots.astro';
 

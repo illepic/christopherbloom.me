@@ -1,4 +1,4 @@
-import { resume } from '../../stories/examples/resume';
+import { resume } from '@stories/examples/resume';
 import ResumeBullets from './ResumeBullets.astro';
 import ResumeFacts from './ResumeFacts.astro';
 import ResumeHeader from './ResumeHeader.astro';

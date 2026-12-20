@@ -1,4 +1,4 @@
-import IconButton from '../controls/IconButton.astro';
+import IconButton from '@components/controls/IconButton.astro';
 import TitleBar from './TitleBar.astro';
 
 /** The tone comes from the window around it. On its own it has none, so see the colours in the Window stories. */
