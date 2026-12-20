@@ -20,6 +20,16 @@
   // Five tries a minute for each visitor. The id only has to be unique in the account.
   "ratelimits": [{ "name": "CONTACT_LIMIT", "namespace_id": "1001", "simple": { "limit": 5, "period": 60 } }],
 
+  // What a preview gets. Cloudflare builds one for every branch except main and gives it its own
+  // address. A preview takes the assets and the date from above and none of the rest, so the
+  // contact form's settings are repeated here. It has no secrets, so the form refuses every
+  // message there. The limit has its own id, so a preview and the site keep separate counts.
+  "previews": {
+    "vars": { "CONTACT_FROM": "contact-form@forms.christopherbloom.me" },
+    "send_email": [{ "name": "EMAIL" }],
+    "ratelimits": [{ "name": "CONTACT_LIMIT", "namespace_id": "1002", "simple": { "limit": 5, "period": 60 } }]
+  },
+
   // Keep the Worker's own log lines, which hold no personal data, and nothing about each request.
   "observability": { "enabled": true, "logs": { "invocation_logs": false } }
 }
