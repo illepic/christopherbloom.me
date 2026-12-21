@@ -5,7 +5,7 @@ import type Badge from '@components/display/Badge.astro';
 export const hero = {
   eyebrow: 'Portland, Oregon · Forward-deployed Engineer at Knapsack',
   title: 'I build design systems and the tools that [put them to work.]',
-  lede: "I've been building for the web since 2007. At Phase2 I ran a group of 20+ engineers. At Knapsack I wrote a huge chunk of the design-token engine that Fortune 500 teams run in production, and led our move to a new authentication platform and enterprise single sign-on. These days I work agent-first, with a bunch of coding agents running in parallel and a separate agent reviewing everything before it merges."
+  lede: "I've been building for the web since 2007. At Phase2 I ran a group of 20+ engineers. At Knapsack I wrote a huge chunk of the design-token engine that Fortune 500 teams run in production, and led our move to a new authentication platform and enterprise single sign-on. These days I work agent-first. My harness orchestrates a bunch of coding agents in parallel, and a separate agent reviews everything before it merges."
 };
 
 export const shareCard = {
