@@ -3,11 +3,10 @@
 # them. Every number, piece of code and color on the page is read from the token files when the
 # site is built, so only the words can go out of date.
 
-title: The tokens behind this site
+title: This site's design tokens
 text: >-
-  Every color, size, space and typeface on this site is a design token. That's a design decision
-  with a name on it, written down once. This page walks through how I keep them, how they get
-  built, and where they end up.
+  Every color, size, space and typeface on this site is a design token. This page walks
+  through how I store them, how they get built, and where they get used.
 description: >-
   How christopherbloom.me keeps its design tokens: the Design Tokens Community Group format with a
   file for each mode, the way Figma Variables does it, built by Terrazzo into CSS variables and
@@ -57,11 +56,11 @@ import light from '@tokens/light.tokens.json';
 import paper from '@tokens/paper.tokens.json';
 import resolver from '@tokens/tokens.resolver.json';
 
-<Section number="01" title="A decision with a name" id="idea">
+<Section number="01" title="What a token is" id="idea">
 
 <Note>
 
-A design token is a decision with a name on it. `color.surface` is the color of windows and cards. `space.4` is the usual gap between two things. A component on this site never writes a color or a size by hand. It asks for the token.
+A design token is a value with a name. `color.surface` is the color of windows and cards. `space.4` is the usual gap between two things. A component on this site never writes a color or a size by hand. It asks for the token.
 
 That gets me three things. A change happens in one place. Light and dark are the same components with different values behind the names. And a design tool, a build tool and a person can all read the same file.
 
@@ -71,7 +70,7 @@ Tokens are a big part of my day job. I built most of [Knapsack's token engine](/
 
 <Card shadow>
   <Stack gap="4">
-    <Heading level={3}>One token, taken apart</Heading>
+    <Heading level={3}>One token</Heading>
     <Grid columns={2} gapWide="6" ragged>
       <CodeBlock file="light.tokens.json" lang="json" code={excerpt(light, 'color', ['$type', 'surface'])} />
       <Rows loose>
@@ -87,7 +86,7 @@ Tokens are a big part of my day job. I built most of [Knapsack's token engine](/
 
 </Section>
 
-<Section number="02" title="Four files and a map" id="files">
+<Section number="02" title="The token files" id="files">
 
 <Note>
 
@@ -137,7 +136,7 @@ The tokens live in four JSON files. They're written in the [Design Tokens Commun
 
 </Section>
 
-<Section number="03" title="Modes, the way Figma does them" id="modes">
+<Section number="03" title="Light, dark and paper" id="modes">
 
 <Note>
 
@@ -150,7 +149,7 @@ In Figma you can set a mode on any frame, and everything inside follows along. S
 <Window title="frame.fig" tone="pink">
   <ModeSwitch start="dark">
     <Stack gap="4">
-      <Heading level={3}>Same parts, different values</Heading>
+      <Heading level={3}>The same components in each theme</Heading>
       <Text>Nothing in this frame knows which theme it's in. Each part asks for a token and gets that theme's answer.</Text>
       <Stats items={[{ value: 'Aa', text: 'color.teal' }, { value: 'Aa', text: 'color.pink' }, { value: 'Aa', text: 'color.yellow' }]} />
       <Cluster>
@@ -173,7 +172,7 @@ Paper is the odd one. It's the light colors with six swapped out, so the sheet p
 
 </Section>
 
-<Section number="04" title="From file to screen" id="build">
+<Section number="04" title="How they get built" id="build">
 
 <Note>
 
@@ -182,22 +181,22 @@ Paper is the odd one. It's the light colors with six swapped out, so the sheet p
 </Note>
 
 <Steps>
-  <Step number="1" title="It starts in a file" tone="teal">
+  <Step number="1" title="The token file" tone="teal">
     <Text>The light file and the dark file each give the name a value.</Text>
     <Grid columns={2} ragged>
       <CodeBlock file="light.tokens.json" lang="json" code={excerpt(light, 'color.surface')} />
       <CodeBlock file="dark.tokens.json" lang="json" code={excerpt(dark, 'color.surface')} />
     </Grid>
   </Step>
-  <Step number="2" title="Terrazzo builds it" tone="pink">
+  <Step number="2" title="Terrazzo builds the CSS" tone="pink">
     <Text>One command, `bun run tokens`. Each theme turns into a block of CSS variables under its own selector. These are the real lines.</Text>
     <CodeBlock file="src/tokens/build/tokens.css" lang="css" code={rulesThatSet('--color-surface')} />
   </Step>
-  <Step number="3" title="A component asks for it" tone="yellow">
+  <Step number="3" title="A component uses it" tone="yellow">
     <Text>The card never sees a hex value. It asks for the surface color.</Text>
     <CodeBlock file="src/components/display/Card.astro" lang="css" code={rulesThatUse(CardSource, '--color-surface')} />
   </Step>
-  <Step number="4" title="It shows up on screen" tone="purple">
+  <Step number="4" title="On screen" tone="purple">
     <Text>And here's that card, three times, in three themes.</Text>
     <Grid columns={3}>
       {THEMES.map((theme) => (
@@ -211,7 +210,7 @@ Paper is the odd one. It's the light colors with six swapped out, so the sheet p
 
 <Card shadow>
   <Stack gap="4">
-    <Heading level={3}>The whole toolbox</Heading>
+    <Heading level={3}>The tools</Heading>
     <Rows loose>
       <Row label="Format">The [Design Tokens Community Group](https://www.designtokens.org/) format, version 2025.10, with its resolver file.</Row>
       <Row label="Build">[Terrazzo](https://terrazzo.app) turns the files into CSS variables and a typed module.</Row>
@@ -224,7 +223,7 @@ Paper is the odd one. It's the light colors with six swapped out, so the sheet p
 
 </Section>
 
-<Section number="05" title="What the format can't say" id="fluid">
+<Section number="05" title="Fluid sizes" id="fluid">
 
 <Grid columns={2} gapWide="6" ragged>
   <Stack gap="5">
@@ -263,7 +262,7 @@ The marks on the ruler are the breakpoint tokens. CSS can't read a variable insi
 
 </Section>
 
-<Section number="06" title="Where they end up" id="use">
+<Section number="06" title="Where they get used" id="use">
 
 <Note>
 
@@ -273,7 +272,7 @@ The components and layouts ask for a token {usage.uses} times. Nothing here is c
 
 <Card shadow>
   <Stack gap="4">
-    <Heading level={3}>The ones they ask for most</Heading>
+    <Heading level={3}>The most-used tokens</Heading>
     <Rows>
       {usage.ranked.slice(0, 8).map((token) => (
         <Row label={token.name}>{token.uses} times, in {token.files} files</Row>
@@ -282,7 +281,7 @@ The components and layouts ask for a token {usage.uses} times. Nothing here is c
   </Stack>
 </Card>
 
-<Heading level={3}>{typefaces.length} typefaces, each with a job</Heading>
+<Heading level={3}>{typefaces.length} typefaces</Heading>
 
 <Grid as="ul" columns={3} fillFirst>
   {typefaces.map((typeface) => <Specimen token={typeface.token} face={typeface.face} job={typeface.job} />)}
@@ -290,7 +289,7 @@ The components and layouts ask for a token {usage.uses} times. Nothing here is c
 
 <Card shadow>
   <Stack gap="4">
-    <Heading level={3}>{spaces.length} steps of space, drawn at their real size</Heading>
+    <Heading level={3}>{spaces.length} spacing steps, at real size</Heading>
     <Scale items={spaces} label="The steps of space" />
   </Stack>
 </Card>
