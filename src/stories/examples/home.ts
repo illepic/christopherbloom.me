@@ -4,13 +4,13 @@ import type Badge from '@components/display/Badge.astro';
 
 export const hero = {
   eyebrow: 'Portland, Oregon · Forward-deployed Engineer at Knapsack',
-  title: "I'm a forward-deployed engineer who writes code and [talks to people.]",
-  lede: "I've been building for the web since 2007. At Knapsack I work with customers on their design systems, and I still ship product code."
+  title: 'I build design systems and the tools that [put them to work.]',
+  lede: "I've been building for the web since 2006. I'm a Forward-deployed Engineer who works with customers on their design systems. I ship code every day."
 };
 
 export const shareCard = {
   name: 'Christopher Bloom',
-  title: "I'm a forward-deployed engineer who writes code and [talks to people.]",
+  title: 'I build design systems and the tools that [put them to work.]',
   subject: 'Design systems · Technology leadership',
   address: 'christopherbloom.me'
 };

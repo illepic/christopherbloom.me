@@ -1,6 +1,5 @@
 ---
-/** The top of the home page: who this is, in one headline, and two ways on. The words come first on a phone. */
-import Cluster from '@components/layout/Cluster.astro';
+/** The top of the home page: who this is, in one headline, and a few ways on. The words come first on a phone. */
 import Stack from '@components/layout/Stack.astro';
 import Heading from '@components/text/Heading.astro';
 import Label from '@components/text/Label.astro';
@@ -27,7 +26,7 @@ const parts = title.split(/\[(.+?)\]/);
     </Stack>
     <p class="lede">{lede}</p>
     <!-- Buttons -->
-    <Cluster><slot /></Cluster>
+    <div class="actions"><slot /></div>
   </Stack>
   <HeroArt />
 </header>
@@ -46,12 +45,26 @@ const parts = title.split(/\[(.+?)\]/);
     text-wrap: pretty;
   }
 
+  /* The buttons sit two by two, each column as wide as its longer label. */
+  .actions {
+    display: grid;
+    grid-template-columns: repeat(2, max-content);
+    gap: var(--space-3);
+  }
+
   @media (min-width: 48rem) {
     .hero {
       grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
       align-items: center;
       gap: var(--space-6);
       padding-block: var(--space-7) var(--space-6);
+    }
+  }
+
+  /* Once the column has room for four, they share one row. */
+  @media (min-width: 68rem) {
+    .actions {
+      display: flex;
     }
   }
 </style>
