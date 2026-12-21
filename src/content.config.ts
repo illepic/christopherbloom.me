@@ -103,7 +103,7 @@ const work = defineCollection({
       /** Addresses to list, when the work was many sites. */
       sites: z.array(z.string()).optional(),
       /** Nothing gets in without one. */
-      outcome: z.strictObject({ headline: z.string(), text: z.string() }),
+      outcome: z.strictObject({ headline: z.string(), text: z.string().optional() }),
       link: link.optional(),
     })
     .refine(({ start, end }) => end === undefined || (start !== undefined && end >= start), 'ends before it starts'),

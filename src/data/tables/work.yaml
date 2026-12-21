@@ -68,9 +68,8 @@ read-only-deploys:
   areas: [architecture, full-stack]
   tech: [typescript, next-js, graphql, postgresql, hasura, zod, playwright]
   problem: >-
-    Customers used to keep a second copy of everything just to preview a change. Our software was
-    made to run one site on a single server, which the customer looks after. A large enterprise
-    customer needed it to do more than that.
+    Our software ran one site per server, so customers kept a second copy of everything just to
+    preview a change. A large enterprise customer needed more than that.
   contribution: >-
     I proposed the feature from what customers needed, planned and designed it, and built nearly all
     of it.
@@ -97,9 +96,8 @@ single-sign-on:
     over SAML or OIDC. Knapsack's sign-in ran on Firebase Auth, which couldn't give us that. The
     whole platform under it had to change first.
   contribution: >-
-    I was the lead on both parts. I led the move of our entire sign-in system from Firebase Auth
-    to a top enterprise authentication platform. Then I was responsible for building single sign-on
-    on top of it.
+    I led both parts: the move from Firebase Auth to a top enterprise authentication platform, and
+    single sign-on on top of it.
   approach: >-
     I compared SAML and OIDC, built a working prototype, and wrote the migration plan before we
     moved anyone. With every user on the new platform, I built single sign-on. People type their
@@ -108,9 +106,6 @@ single-sign-on:
   steps: [Firebase Auth, enterprise platform, SAML + OIDC, customer by customer]
   outcome:
     headline: Every enterprise customer uses it
-    text: >-
-      Every Knapsack user is on the new platform, and every enterprise customer signs in with single
-      sign-on.
 
 build-speed:
   title: A customer's build, from 240 seconds to 5
@@ -235,8 +230,7 @@ customer-documents:
     The whole system is built on Astro. Each account is one YAML file, checked against a schema, and
     each kind of document is a page template. Customers answer a readiness survey, and the Anthropic
     API drafts a summary from their answers. Agent skills let sales staff who don't code make a
-    finished page themselves. I do sales engineering myself, and Enable was built to support that
-    work.
+    finished page themselves.
   steps: [survey, AI summary, playbook, customer page]
   outcome:
     headline: Hours to minutes
@@ -327,7 +321,6 @@ enterprise-sales:
     engineering leaders can judge the platform on their own work.
   outcome:
     headline: Led directly to revenue
-    text: My sales engineering has led directly to revenue for Knapsack.
 
 figma-retokenizer:
   title: A custom Figma plugin that rescued a design system
@@ -371,9 +364,9 @@ pinterest-help-center:
     I was the lead developer, working with an architect at Pinterest. I wrote all the JavaScript and
     React, did the front-end styling, and integrated the search engine, Inbenta.
   approach: >-
-    Drupal held the content. In 2018, years before most sites had AI search, we sent all of it to
-    Inbenta, a machine-learning search engine, through a JSON API. When someone typed a question,
-    the front end I built in React and Flow asked Inbenta and showed the articles it matched.
+    Drupal held the content. We sent all of it to Inbenta, a machine-learning search engine, through
+    a JSON API. When someone typed a question, the front end I built in React and Flow asked Inbenta
+    and showed the articles it matched.
   steps: [Drupal content, JSON API, Inbenta, React and Flow]
   outcome:
     headline: Webby nominee for Best Home Page
@@ -390,15 +383,15 @@ mac-cosmetics:
   tech: [javascript, sass, lodash, jquery, mustache, drupal]
   problem: >-
     M·A·C needed a whole e-commerce front end on top of a back end we could only reach through its
-    API. We had no access to their platform, and we could only use what already came with it: jQuery,
-    Lodash and Mustache. Modern frameworks of the time, like Angular and React, weren't allowed.
+    API. We could only use what came with their platform, which was jQuery, Lodash and Mustache, so
+    no Angular or React.
   contribution: >-
     I was the front-end architect. I designed and wrote the framework that the whole front end ran
     on.
   approach: >-
     I worked out an object-oriented way to build the storefront in JavaScript, with only those three
     small libraries to help. It read the API, drew dozens or hundreds of products on a page, and kept everything in step as people
-    browsed, filtered and bought. The layouts were complex and had to work on a phone first. This
+    browsed, filtered and bought. This
     was years before AI tools, so you really had to know JavaScript all the way down.
   steps: [their API, my JavaScript objects, product pages, cart]
   outcome:
@@ -424,7 +417,6 @@ jo-malone:
   approach: >-
     I wrote a small event-driven JavaScript framework for it. When someone picked a fragrance, it
     called Jo Malone's e-commerce back end and updated only the parts of the page that had changed.
-    That's basically what React does for you today, but back then I had to build it myself.
   steps: [pick a fragrance, event, API call, the page updates]
   outcome:
     headline: In use for six years
@@ -622,15 +614,9 @@ site-tokens:
   contribution: >-
     I picked the format and the structure, and directed the coding agent that made the move.
   approach: >-
-    The tokens are now in the Design Tokens Community Group's 2025.10 format. One file holds what
-    never changes: type, space, sizes and motion. Light and dark each get a file with the same 22
-    color names, which is how a Figma collection with two modes works. A resolver file, new in that
-    version of the format, lists the modes and says how the files combine. The résumé's sheet of
-    paper is a third mode, the light colors with six replaced, so the page keeps its print colors in
-    dark mode. Terrazzo reads the resolver and writes the CSS variables, plus a typed module for the pages.
-    The format has no way to say "between this size and that one", so a fluid size is three tokens
-    (a minimum, a maximum and a growth rate) and one line of CSS puts them in a clamp(). The font
-    tokens name the typefaces, and Astro loads them.
+    The tokens are in the Design Tokens Community Group's 2025.10 format: one file for what never
+    changes, and one each for light, dark and paper, the way a Figma collection has modes. Terrazzo
+    builds them into CSS variables and a typed module.
   steps: [token files, resolver, Terrazzo, CSS variables, pages and PDF]
   outcome:
     headline: One file per mode, in the standard format
@@ -659,10 +645,9 @@ lifebloom-platform:
     it under my direction, in Claude Code and T3 Code, with some work done by local Qwen models.
   approach: >-
     Discord is the only way to sign in. Your server membership and roles decide what you can see and
-    do on the site, and Battle.net confirms which characters are yours. Information moves both ways
-    in real time, so people can ask for it from the site without leaving Discord. It's one
+    do on the site, and Battle.net confirms which characters are yours. It's one
     full-stack TanStack Start app, rendered on the server, with Elysia as the whole API and
-    shadcn/ui for the interface. It runs on Render. A second agent reviews each pull request before
+    shadcn/ui for the interface. A second agent reviews each pull request before
     I merge it.
   steps: [Discord sign-in, roles and permissions, Battle.net characters, guild site]
   outcome:
@@ -738,7 +723,6 @@ wow-addons:
     I wrote an addon for each one. GitHub Actions packages and publishes every release.
   outcome:
     headline: Hundreds of downloads
-    text: All three are on CurseForge, with hundreds of downloads between them.
   link:
     label: curseforge.com/members/illepic
     href: https://www.curseforge.com/members/illepic/projects

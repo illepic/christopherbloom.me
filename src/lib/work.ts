@@ -17,7 +17,7 @@ export type WorkPiece = {
   place: string;
   period?: string;
   areas: { id: string; label: string }[];
-  outcome: { headline: string; text: string };
+  outcome: { headline: string; text?: string };
   problem?: string;
   /** What I did on it. */
   contribution: string;

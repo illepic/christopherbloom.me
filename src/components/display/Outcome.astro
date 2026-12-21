@@ -1,10 +1,10 @@
 ---
-/** What came of a piece of work: the result in a few words on a coloured band, then a sentence about it. */
+/** What came of a piece of work: the result in a few words on a colored band, then a sentence about it when there is more to say. */
 import type { Tone } from '@tokens/types';
 
 interface Props {
   headline: string;
-  text: string;
+  text?: string;
   tone?: Tone;
 }
 
@@ -14,7 +14,7 @@ const { headline, text, tone = 'yellow' } = Astro.props;
 <div class="outcome" data-tone={tone}>
   <p class="name">Outcome</p>
   <p class="headline">{headline}</p>
-  <p class="text">{text}</p>
+  {text && <p class="text">{text}</p>}
 </div>
 
 <style>

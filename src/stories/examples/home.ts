@@ -197,15 +197,15 @@ export const disciplines = [
 ];
 
 export const about = [
-  "I started building websites in 2007, and I've done both design and engineering ever since. I've been a designer-developer, an engineering director at an agency, a college instructor and a principal engineer. These days I run customer experience and services at Knapsack, and I still ship code.",
-  'I love this work and I love teaching it. I taught web development at the Art Institute of Portland, co-organized two code-mentoring meetups in Portland, and have mentored new developers one-on-one for more than ten years.',
+  "I started building websites in 2007, and I've done both design and engineering ever since. I've been a designer-developer, an engineering director at an agency, a college instructor and a principal engineer.",
+  'I love this work and I love teaching it. I taught web development at the Art Institute of Portland and have mentored new developers for more than ten years.',
   "I've got an MBA and a bachelor's in business and economics from Washington State University. I'm also on the council of the Evergreen Mountain Bike Alliance, and I volunteer building trails in southwest Washington.",
   "I'm always happy to nerd out about TypeScript, design systems and how AI is changing the way we build software."
 ];
 
 export const workPage = {
   title: 'My work',
-  text: 'These are features and projects I led or built. Each one starts with its outcome. Pick a subject, a place or a technology to narrow them down, or press a technology on any card.'
+  text: 'These are features and projects I led or built. Filter them by subject, place or technology.'
 };
 
 export const badges: ComponentProps<typeof Badge>[] = [

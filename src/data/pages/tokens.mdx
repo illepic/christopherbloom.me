@@ -212,8 +212,6 @@ Paper is the light theme with six colors changed so it prints well. My [résumé
   <Stack gap="4">
     <Heading level={3}>The tools</Heading>
     <Rows loose>
-      <Row label="Format">The [Design Tokens Community Group](https://www.designtokens.org/) format, version 2025.10, with its resolver file.</Row>
-      <Row label="Build">[Terrazzo](https://terrazzo.app) turns the files into CSS variables and a typed module.</Row>
       <Row label="Fonts">The font tokens name each typeface. Astro reads them and loads the fonts.</Row>
       <Row label="Check">`bun run check` fails when a component hard-codes a color or a length.</Row>
       <Row label="Docs"><a href={STORYBOOK_URL}>Storybook</a> shows every token beside the components that use it.</Row>
@@ -293,12 +291,6 @@ Components and layouts use a token {usage.uses} times. The counts on this page c
     <Scale items={spaces} label="The steps of space" />
   </Stack>
 </Card>
-
-<Note>
-
-The token files are on GitHub, and Storybook shows every token next to the components.
-
-</Note>
 
 <Cluster>
   <Button href="https://github.com/illepic/christopherbloom.me/tree/main/src/tokens" tone="teal">The token files</Button>
