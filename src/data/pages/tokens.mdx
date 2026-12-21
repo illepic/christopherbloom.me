@@ -5,8 +5,8 @@
 
 title: This site's design tokens
 text: >-
-  Every color, size, space and typeface on this site is a design token. This page walks
-  through how I store them, how they get built, and where they get used.
+  Every color, size, space and typeface on this site is a design token. They're kept
+  in the Design Tokens Community Group format and built with Terrazzo.
 description: >-
   How christopherbloom.me keeps its design tokens: the Design Tokens Community Group format with a
   file for each mode, the way Figma Variables does it, built by Terrazzo into CSS variables and
@@ -17,8 +17,8 @@ stats:
   themes: 'themes: light, dark and paper'
   colors: colors, with a value in each theme
   files: JSON files in the standard format
-  uses: times a component asks for a token
-  users: components and layouts that ask
+  uses: times a component uses a token
+  users: components and layouts that use them
 ---
 
 import CardSource from '@components/display/Card.astro?raw';
@@ -60,9 +60,9 @@ import resolver from '@tokens/tokens.resolver.json';
 
 <Note>
 
-A design token is a value with a name. `color.surface` is the color of windows and cards. `space.4` is the usual gap between two things. A component on this site never writes a color or a size by hand. It asks for the token.
+A design token is a named value. `color.surface` is the background color of windows and cards. `space.4` is the default gap. Components on this site don't hard-code colors or sizes. They use tokens.
 
-That gets me three things. A change happens in one place. Light and dark are the same components with different values behind the names. And a design tool, a build tool and a person can all read the same file.
+Change a token and it changes everywhere it's used. Dark mode is the same components with different token values.
 
 Tokens are a big part of my day job. I built most of [Knapsack's token engine](/work/?tech=design-tokens). This site is where I try the newest tools on my own stuff.
 
@@ -76,8 +76,8 @@ Tokens are a big part of my day job. I built most of [Knapsack's token engine](/
       <Rows loose>
         <Row label="The name">`color.surface`. Groups nest, so a name reads like a path.</Row>
         <Row label="$type">What kind of value it is. The whole `color` group shares one.</Row>
-        <Row label="$value">The value. A color carries its color space, so it isn't stuck with hex.</Row>
-        <Row label="$description">What it's for. This follows the token into Storybook and into the built CSS.</Row>
+        <Row label="$value">The value. A color includes its color space, so it isn't limited to hex.</Row>
+        <Row label="$description">What it's for. It also shows up in Storybook and in the built CSS.</Row>
         <Row label="In CSS">`var(--color-surface)`</Row>
       </Rows>
     </Grid>
@@ -90,7 +90,7 @@ Tokens are a big part of my day job. I built most of [Knapsack's token engine](/
 
 <Note>
 
-The tokens live in four JSON files. They're written in the [Design Tokens Community Group](https://www.designtokens.org/) format, version 2025.10. That's a W3C community group's spec, so another tool can read these files without knowing a thing about my site.
+The tokens are in four JSON files, in the [Design Tokens Community Group](https://www.designtokens.org/) format, version 2025.10. It's a W3C community group spec, so other tools can read the files.
 
 </Note>
 
@@ -105,19 +105,19 @@ The tokens live in four JSON files. They're written in the [Design Tokens Commun
   </Window>
   <Window title="light.tokens.json" tone="teal">
     <Stack gap="4">
-      <Text>The {countIn(light)} colors by day.</Text>
+      <Text>{countIn(light)} colors for light mode.</Text>
       <CodeBlock lang="json" code={excerpt(light, 'color.pink')} />
     </Stack>
   </Window>
   <Window title="dark.tokens.json" tone="pink">
     <Stack gap="4">
-      <Text>The same {countIn(dark)} names by night. Only the values change.</Text>
+      <Text>The same {countIn(dark)} names, with dark mode values.</Text>
       <CodeBlock lang="json" code={excerpt(dark, 'color.pink')} />
     </Stack>
   </Window>
   <Window title="paper.tokens.json" tone="yellow">
     <Stack gap="4">
-      <Text>{countIn(paper)} colors swapped out so my résumé prints well. Everything else falls through to light.</Text>
+      <Text>{countIn(paper)} colors changed for print. The rest come from light.</Text>
       <CodeBlock lang="json" code={excerpt(paper, 'color.rule')} />
     </Stack>
   </Window>
@@ -126,9 +126,9 @@ The tokens live in four JSON files. They're written in the [Design Tokens Commun
 <Grid columns={2} gapWide="6" ragged>
   <Note>
 
-  The fifth file is the map. `tokens.resolver.json` is new in this version of the format. It says which files apply in which theme, and in what order.
+  A fifth file, `tokens.resolver.json`, lists which token files make up each theme, and in what order. Resolver files are new in this version of the format.
 
-  Paper shows why the order matters. It takes the light file first, then lays the paper file over it.
+  The order matters for paper. It loads the light file, then the paper file overrides six colors.
 
   </Note>
   <CodeBlock file="tokens.resolver.json" lang="json" code={excerpt(resolver, 'modifiers.theme.contexts')} />
@@ -140,9 +140,9 @@ The tokens live in four JSON files. They're written in the [Design Tokens Commun
 
 <Note>
 
-I borrowed this part from Figma Variables. A collection there has modes, and every variable has a value in each mode. Here the collection is color, and the modes are light, dark and paper.
+This part is modeled on Figma Variables. In Figma, a collection has modes, and every variable has a value in each mode. Here the collection is color and the modes are light, dark and paper.
 
-In Figma you can set a mode on any frame, and everything inside follows along. Same here. Put `data-theme` on any element and everything inside it changes. Try it on this frame.
+In Figma you can set a mode on any frame, and everything inside it uses that mode. `data-theme` does the same thing here, on any element. Try it on this frame.
 
 </Note>
 
@@ -150,21 +150,21 @@ In Figma you can set a mode on any frame, and everything inside follows along. S
   <ModeSwitch start="dark">
     <Stack gap="4">
       <Heading level={3}>The same components in each theme</Heading>
-      <Text>Nothing in this frame knows which theme it's in. Each part asks for a token and gets that theme's answer.</Text>
+      <Text>These components have no theme logic. They use tokens, and the frame's theme sets the values.</Text>
       <Stats items={[{ value: 'Aa', text: 'color.teal' }, { value: 'Aa', text: 'color.pink' }, { value: 'Aa', text: 'color.yellow' }]} />
       <Cluster>
         <Button href="#modes" tone="teal">A button</Button>
         <Button href="#modes">And another</Button>
       </Cluster>
       <Chips items={['color.surface', 'color.ink', 'color.line', 'color.accent-text']} starred={['color.surface']} label="A few of the tokens in use here" />
-      <Card shadow><Text>This card asks for `color.surface`, `color.line` and `color.shadow`.</Text></Card>
+      <Card shadow><Text>This card uses `color.surface`, `color.line` and `color.shadow`.</Text></Card>
     </Stack>
   </ModeSwitch>
 </Window>
 
 <Note>
 
-Paper is the odd one. It's the light colors with six swapped out, so the sheet prints well on any printer. My [résumé](/resume/) wears it, on screen and in the PDF. The marked cells below are the six.
+Paper is the light theme with six colors changed so it prints well. My [résumé](/resume/) uses it on screen and in the PDF. Those six are highlighted in the table.
 
 </Note>
 
@@ -176,28 +176,28 @@ Paper is the odd one. It's the light colors with six swapped out, so the sheet p
 
 <Note>
 
-[Terrazzo](https://terrazzo.app) reads the map and writes two things: a CSS file of variables, and a typed JavaScript module. Here's `color.surface` on its way through.
+[Terrazzo](https://terrazzo.app) reads the resolver file and outputs a CSS file of variables and a typed JavaScript module. Below is `color.surface` at each step.
 
 </Note>
 
 <Steps>
   <Step number="1" title="The token file" tone="teal">
-    <Text>The light file and the dark file each give the name a value.</Text>
+    <Text>`color.surface` has a value in the light file and in the dark file.</Text>
     <Grid columns={2} ragged>
       <CodeBlock file="light.tokens.json" lang="json" code={excerpt(light, 'color.surface')} />
       <CodeBlock file="dark.tokens.json" lang="json" code={excerpt(dark, 'color.surface')} />
     </Grid>
   </Step>
   <Step number="2" title="Terrazzo builds the CSS" tone="pink">
-    <Text>One command, `bun run tokens`. Each theme turns into a block of CSS variables under its own selector. These are the real lines.</Text>
+    <Text>`bun run tokens` writes each theme as a block of CSS variables under its own selector. These lines are from the built file.</Text>
     <CodeBlock file="src/tokens/build/tokens.css" lang="css" code={rulesThatSet('--color-surface')} />
   </Step>
   <Step number="3" title="A component uses it" tone="yellow">
-    <Text>The card never sees a hex value. It asks for the surface color.</Text>
+    <Text>The card's CSS uses the variable. There's no hex value in the component.</Text>
     <CodeBlock file="src/components/display/Card.astro" lang="css" code={rulesThatUse(CardSource, '--color-surface')} />
   </Step>
   <Step number="4" title="On screen" tone="purple">
-    <Text>And here's that card, three times, in three themes.</Text>
+    <Text>The same card in each theme.</Text>
     <Grid columns={3}>
       {THEMES.map((theme) => (
         <ThemeFrame theme={theme}>
@@ -215,7 +215,7 @@ Paper is the odd one. It's the light colors with six swapped out, so the sheet p
       <Row label="Format">The [Design Tokens Community Group](https://www.designtokens.org/) format, version 2025.10, with its resolver file.</Row>
       <Row label="Build">[Terrazzo](https://terrazzo.app) turns the files into CSS variables and a typed module.</Row>
       <Row label="Fonts">The font tokens name each typeface. Astro reads them and loads the fonts.</Row>
-      <Row label="Check">`bun run check` fails when a component writes a color or a length by hand.</Row>
+      <Row label="Check">`bun run check` fails when a component hard-codes a color or a length.</Row>
       <Row label="Docs"><a href={STORYBOOK_URL}>Storybook</a> shows every token beside the components that use it.</Row>
     </Rows>
   </Stack>
@@ -229,9 +229,9 @@ Paper is the odd one. It's the light colors with six swapped out, so the sheet p
   <Stack gap="5">
     <Note>
 
-    The format holds one value for each token. It has no way to say "somewhere between this size and that one".
+    The format has one value per token, so it can't describe a size that scales between a minimum and a maximum.
 
-    So a fluid size here is three tokens: the smallest it gets, the largest, and how fast it grows. One line of CSS puts them together.
+    So each fluid size is three tokens: a minimum, a maximum and a growth rate. One line of CSS combines them with `clamp()`.
 
     </Note>
     <CodeBlock file="src/styles/global.css" lang="css" code={rulesThatSet('--font-size-h1', globalCss)} />
@@ -241,7 +241,7 @@ Paper is the odd one. It's the light colors with six swapped out, so the sheet p
 
 <Window title="resize_me.exe" tone="teal">
   <Stack gap="4">
-    <Text>Drag the slider to resize a pretend window. It starts at the width of yours. The box is doing the same sum, with the same three tokens.</Text>
+    <Text>Drag the slider to change the width of the box. It starts at your window's width. The sizes inside use the same `clamp()` and the same tokens as the site.</Text>
     <FluidDemo
       sizes={[
         { name: 'font.size.h1', variable: '--font-size-h1', sample: 'Design tokens', face: 'display' },
@@ -256,7 +256,7 @@ Paper is the odd one. It's the light colors with six swapped out, so the sheet p
 
 <Note>
 
-The marks on the ruler are the breakpoint tokens. CSS can't read a variable inside a media query, so the check makes sure every media query on the site uses one of these {breakpoints.length} widths.
+The marks on the ruler are the breakpoint tokens. CSS can't read a variable inside a media query, so `bun run check` makes sure every media query on the site uses one of these {breakpoints.length} widths.
 
 </Note>
 
@@ -266,7 +266,7 @@ The marks on the ruler are the breakpoint tokens. CSS can't read a variable insi
 
 <Note>
 
-The components and layouts ask for a token {usage.uses} times. Nothing here is counted by hand. The page reads its own source when it's built, so these numbers move when the code does.
+Components and layouts use a token {usage.uses} times. The counts on this page come from the source code at build time.
 
 </Note>
 
@@ -296,7 +296,7 @@ The components and layouts ask for a token {usage.uses} times. Nothing here is c
 
 <Note>
 
-The files are on GitHub if you want to read them, and Storybook has every token next to the components.
+The token files are on GitHub, and Storybook shows every token next to the components.
 
 </Note>
 
