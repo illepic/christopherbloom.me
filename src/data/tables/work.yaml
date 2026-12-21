@@ -129,8 +129,8 @@ build-speed:
     vetted contractor, with their security training and access to their GitHub Enterprise.
   approach: >-
     I found the cause in their repository and explained it to their engineers. I fixed it in two
-    rounds, and each went through their own code review. I learned to work this way in my agency
-    years: join the client's team, play by their rules, and fix the problem where it lives.
+    rounds, and each went through their own code review. That's how I worked at the agency too. I
+    joined the client's team and followed their process.
   steps: [240 s, 60 s, 5 s]
   outcome:
     headline: 240 seconds to 5
@@ -275,8 +275,8 @@ prop-inference:
   tech: [typescript, react, esbuild, claude-code]
   problem: >-
     Knapsack reads a customer's TypeScript to document the props of each component. The code that
-    did it was old and had never caused trouble. Then enterprise customers showed up with way more
-    code, and the cracks showed. On a site with 84 demos, that one step took about 90 seconds.
+    did it was old, and it was fine until enterprise customers showed up with way more code. On a
+    site with 84 demos, that one step took about 90 seconds.
   contribution: I led the investigation, found the cause and fixed it.
   approach: >-
     I used AI agents to trace the logic through our parsers, step by step, and find where the time
@@ -440,8 +440,8 @@ estee-lauder:
   areas: [front-end, leadership]
   tech: [atomic-design, sass, jquery, mustache, grunt, drupal]
   problem: >-
-    We had very little access to the client's platform, and it was months before they could give us
-    servers to build on. The deadline didn't move. Their teams were also used to building each page
+    We had very little access to the client's platform. It was months before they could give us
+    servers to build on, and the deadline stayed the same. Their teams were also used to building each page
     from top to bottom, straight from Photoshop.
   contribution: I was a senior front-end developer, and I led the front-end team.
   approach: >-
@@ -595,8 +595,8 @@ this-site:
   contribution: >-
     I set the direction, the rules and the look, and directed the coding agents that wrote the code.
   approach: >-
-    Design tokens in the W3C community format hold every color, size, space and speed. Components are built from the tokens, patterns from the components, and the pages only put
-    those together. Each component is in Storybook, in light and dark, next to its accessibility
+    Design tokens in the W3C community format hold every color, size, space and speed. Components are built from the tokens, and patterns are built from components. Pages only use
+    components and patterns. Each component is in Storybook, in light and dark, next to its accessibility
     checks. Storybook renders the same files the site uses, so the two can't drift apart. One command
     checks the rules: it fails if a page has markup of its own, if a style skips the tokens, or if a
     component has no story.
@@ -629,15 +629,14 @@ site-tokens:
     paper is a third mode, the light colors with six replaced, so the page keeps its print colors in
     dark mode. Terrazzo reads the resolver and writes the CSS variables, plus a typed module for the pages.
     The format has no way to say "between this size and that one", so a fluid size is three tokens
-    (smallest, largest, how fast it grows) and one line of CSS puts them in a clamp(). The font
+    (a minimum, a maximum and a growth rate) and one line of CSS puts them in a clamp(). The font
     tokens name the typefaces, and Astro loads them.
   steps: [token files, resolver, Terrazzo, CSS variables, pages and PDF]
   outcome:
     headline: One file per mode, in the standard format
     text: >-
-      Light, dark, paper and print all come from the same 115 tokens. The script I wrote to turn
-      tokens into CSS is gone, and so is its upkeep. Each token file is a plain standard file that
-      other tools can read.
+      Light, dark, paper and print all come from the same 115 tokens. Each token file is a plain
+      standard file that other tools can read.
   link:
     label: The token files on GitHub
     href: https://github.com/illepic/christopherbloom.me/tree/main/src/tokens
@@ -733,15 +732,13 @@ wow-addons:
   areas: [community]
   tech: [lua, github-actions]
   problem: >-
-    In a hard fight, a group needs to know who can protect them, who can get them back up, and
-    whether the healer can heal.
+    There were a few things in World of Warcraft that I wanted to work better for me and my group.
   contribution: I wrote all three in Lua, my first programming language.
   approach: >-
-    Each addon answers one of those questions during the fight. GitHub Actions packages and
-    publishes every release.
+    I wrote an addon for each one. GitHub Actions packages and publishes every release.
   outcome:
-    headline: Thousands of downloads
-    text: All three are on CurseForge, with thousands of downloads between them.
+    headline: Hundreds of downloads
+    text: All three are on CurseForge, with hundreds of downloads between them.
   link:
     label: curseforge.com/members/illepic
     href: https://www.curseforge.com/members/illepic/projects

@@ -60,7 +60,7 @@ import resolver from '@tokens/tokens.resolver.json';
 
 <Note>
 
-A design token is a named value. `color.surface` is the background color of windows and cards. `space.4` is the default gap. Components on this site don't hard-code colors or sizes. They use tokens.
+A design token is a named value. `color.surface` is the background color of windows and cards. `space.4` is the default gap. Components on this site use tokens instead of hard-coded colors and sizes.
 
 Change a token and it changes everywhere it's used. Dark mode is the same components with different token values.
 
@@ -150,7 +150,7 @@ In Figma you can set a mode on any frame, and everything inside it uses that mod
   <ModeSwitch start="dark">
     <Stack gap="4">
       <Heading level={3}>The same components in each theme</Heading>
-      <Text>These components have no theme logic. They use tokens, and the frame's theme sets the values.</Text>
+      <Text>These components get their colors from tokens, and the frame's theme sets the values.</Text>
       <Stats items={[{ value: 'Aa', text: 'color.teal' }, { value: 'Aa', text: 'color.pink' }, { value: 'Aa', text: 'color.yellow' }]} />
       <Cluster>
         <Button href="#modes" tone="teal">A button</Button>

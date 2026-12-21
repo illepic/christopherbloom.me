@@ -163,7 +163,7 @@ export const cases: CaseStudy[] = [
       },
       {
         label: 'Approach',
-        text: "One file of design tokens, in the W3C community format, holds every color, size, space and speed. Components are built from the tokens, patterns from the components, and the pages only put those together. Each component is in Storybook, in light and dark, next to its accessibility checks. Storybook renders the same files the site uses, so the two can't drift apart. One command checks the rules: it fails if a page has markup of its own, if a style skips the tokens, or if a component has no story."
+        text: "One file of design tokens, in the W3C community format, holds every color, size, space and speed. Components are built from the tokens, and patterns are built from components. Pages only use components and patterns. Each component is in Storybook, in light and dark, next to its accessibility checks. Storybook renders the same files the site uses, so the two can't drift apart. One command checks the rules: it fails if a page has markup of its own, if a style skips the tokens, or if a component has no story."
       },
       {
         label: 'Outcome',
@@ -304,7 +304,7 @@ export const projects: (SideProject & { text: string[] })[] = [
     kind: 'Three addons, written in Lua',
     text: [
       "Lua was my first programming language over 20 years ago, and I still enjoy noodling with WoW addons these days. EmergencyAnnounce tells your group when you use a protective cooldown. WipeInsurance shows a player who can get the group back up after a wipe (and makes it easy to save them). CantHealAnnounce tells your party when the healer can't heal, and when they can again. These are all things I wanted to improve for myself in the game.",
-      'All three are on CurseForge, with thousands of downloads between them. GitHub Actions packages and publishes each release. I also had a pull request merged into the DaylightUI addon suite.'
+      'All three are on CurseForge, with hundreds of downloads between them. GitHub Actions packages and publishes each release. I also had a pull request merged into the DaylightUI addon suite.'
     ],
     stack: [ 'Lua', 'WoW addon API', 'Ace3', 'GitHub Actions', 'CurseForge' ],
     featured: true
