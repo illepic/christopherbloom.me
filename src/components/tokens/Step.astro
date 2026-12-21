@@ -1,0 +1,74 @@
+---
+/** One step of a walk-through: a number on a tile, a heading, then a card with whatever the step made. For use inside Steps. */
+import Card from '@components/display/Card.astro';
+import Stack from '@components/layout/Stack.astro';
+import Heading from '@components/text/Heading.astro';
+import type { Tone } from '@tokens/types';
+
+interface Props {
+  /** Decoration, so it is not read out. The list numbers the steps for a screen reader. */
+  number: string;
+  title: string;
+  tone?: Tone;
+}
+
+const { number, title, tone = 'teal' } = Astro.props;
+---
+
+<li class="step">
+  <span class="step-mark" data-tone={tone} aria-hidden="true">{number}</span>
+  <div class="step-title"><Heading level={3}>{title}</Heading></div>
+  <div class="step-body">
+    <Card>
+      <Stack gap="4"><slot /></Stack>
+    </Card>
+  </div>
+</li>
+
+<style>
+  .step {
+    position: relative;
+    display: grid;
+    grid-template-columns: var(--size-target) minmax(0, 1fr);
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .step-mark {
+    display: grid;
+    place-items: center;
+    height: var(--size-target);
+    background: var(--fill);
+    color: var(--on-fill);
+    border: var(--border-width) solid var(--color-line);
+    box-shadow: var(--bevel-fill-out), var(--drop-small);
+    font-family: var(--font-family-display);
+    font-size: var(--font-size-h3);
+    line-height: var(--font-leading-flat);
+  }
+
+  .step-body {
+    grid-column: 1 / -1;
+  }
+
+  /* With room, what the step made sits beside its number, and a dashed line leads to the next step. */
+  @media (min-width: 48rem) {
+    .step {
+      column-gap: var(--space-5);
+    }
+
+    .step-body {
+      grid-column: 2;
+    }
+
+    .step:not(:last-child)::before {
+      content: '';
+      position: absolute;
+      top: calc(var(--size-target) + var(--space-3));
+      bottom: calc(var(--space-6) * -1 + var(--space-3));
+      left: calc(var(--size-target) / 2 - var(--border-width) / 2);
+      width: var(--border-width);
+      background: repeating-linear-gradient(to bottom, var(--color-line) 0 var(--space-2), transparent var(--space-2) var(--space-4));
+    }
+  }
+</style>

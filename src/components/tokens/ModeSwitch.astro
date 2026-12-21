@@ -1,0 +1,62 @@
+---
+/**
+ * A frame with a row of buttons that set its theme, as picking a mode for a frame does in Figma.
+ * `src/scripts/mode-switch.ts` makes the buttons work. Until it runs they are switched off and
+ * the frame keeps the theme it starts in.
+ */
+import TaskButton from '@components/controls/TaskButton.astro';
+import ThemeFrame from '@components/layout/ThemeFrame.astro';
+import Label from '@components/text/Label.astro';
+import { THEMES, type Theme } from '@tokens/data';
+
+interface Props {
+  /** The theme the frame starts in. */
+  start?: Theme;
+}
+
+const { start = 'dark' } = Astro.props;
+---
+
+<mode-switch class="mode-switch">
+  <div class="mode-bar" role="group" aria-label="Theme of the frame below">
+    <Label face="pixel" tone="ink">data-theme</Label>
+    {
+      THEMES.map((theme) => (
+        <TaskButton type="button" data-mode={theme} aria-pressed={theme === start ? 'true' : 'false'} disabled>
+          {theme}
+        </TaskButton>
+      ))
+    }
+  </div>
+  <ThemeFrame theme={start}><slot /></ThemeFrame>
+</mode-switch>
+
+<style>
+  .mode-switch {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-3);
+  }
+
+  .mode-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  /* The theme that is on stays pressed in. */
+  .mode-bar :global([aria-pressed='true']) {
+    background: var(--color-yellow);
+    color: var(--color-on-accent);
+    box-shadow: var(--bevel-in);
+  }
+
+  .mode-bar :global(:disabled) {
+    cursor: default;
+  }
+</style>
+
+<script>
+  import '@scripts/mode-switch';
+</script>

@@ -63,7 +63,8 @@ function build(template: HTMLElement, host: HTMLElement): HTMLElement[] {
 
   const newSheet = () => {
     const sheet = document.createElement('div');
-    sheet.className = 'sheet-page paper';
+    sheet.className = 'sheet-page';
+    sheet.dataset.theme = 'paper';
     const content = template.cloneNode(false) as HTMLElement;
     sheet.append(content);
     host.append(sheet);

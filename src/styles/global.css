@@ -104,7 +104,14 @@ a:hover {
   --font-size-h1: clamp(var(--font-size-h1-min), calc(var(--font-size-h1-grow) * 1vw), var(--font-size-h1-max));
   --font-size-numeral: clamp(var(--font-size-numeral-min), calc(var(--font-size-numeral-grow) * 1vw), var(--font-size-numeral-max));
   --space-gutter: clamp(var(--space-gutter-min), calc(var(--space-gutter-grow) * 1vw), var(--space-gutter-max));
+}
 
+/*
+ * These are made of colors, so an element that sets a theme of its own gets them again,
+ * mixed from its own colors.
+ */
+:root,
+[data-theme] {
   /* Two inset edges: one lit, one in shade. */
   --bevel-out: inset var(--border-bevel) var(--border-bevel) 0 var(--color-chrome-light),
     inset calc(var(--border-bevel) * -1) calc(var(--border-bevel) * -1) 0 var(--color-chrome-dark);
@@ -114,15 +121,19 @@ a:hover {
   /* The hard shadow under windows, cards and tiles. It is deeper on a desktop. */
   --drop-small: var(--border-shadow-small) var(--border-shadow-small) 0 var(--color-shadow);
   --drop: var(--border-shadow-small) var(--border-shadow-small) 0 var(--color-shadow);
-
-  /* The wallpaper. A picture cannot read a variable, so the two files repeat the colors of their theme. */
-  --pattern-page: url('../assets/patterns/confetti.svg');
 }
 
 @media (min-width: 48rem) {
-  :root {
+  :root,
+  [data-theme] {
     --drop: var(--border-shadow) var(--border-shadow) 0 var(--color-shadow);
   }
+}
+
+/* The wallpaper. A picture cannot read a variable, so the two files repeat the colors of their theme. Paper has none. */
+:root,
+[data-theme='light'] {
+  --pattern-page: url('../assets/patterns/confetti.svg');
 }
 
 @media (prefers-color-scheme: dark) {
@@ -131,13 +142,17 @@ a:hover {
   }
 }
 
-:root[data-theme='dark'] {
+[data-theme='dark'] {
   --pattern-page: url('../assets/patterns/starfield.svg');
+}
+
+[data-theme='paper'] {
+  --pattern-page: none;
 }
 
 @media print {
   :root,
-  :root[data-theme='dark'] {
+  [data-theme='dark'] {
     --pattern-page: url('../assets/patterns/confetti.svg');
   }
 }

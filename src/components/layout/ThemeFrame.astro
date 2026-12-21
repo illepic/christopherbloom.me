@@ -1,0 +1,31 @@
+---
+/**
+ * A part of the page in a theme of its own: light, dark or paper. Everything inside takes that
+ * theme's colors, the way a frame in Figma takes the mode it is set to.
+ */
+import type { Theme } from '@tokens/data';
+
+interface Props {
+  theme: Theme;
+}
+
+const { theme } = Astro.props;
+---
+
+<div class="theme-frame" data-theme={theme}><slot /></div>
+
+<style>
+  .theme-frame {
+    min-width: 0;
+    padding: var(--space-4);
+    background: var(--color-paper) var(--pattern-page);
+    color: var(--color-ink);
+    border: var(--border-width) solid var(--color-line);
+  }
+
+  @media (min-width: 48rem) {
+    .theme-frame {
+      padding: var(--space-5);
+    }
+  }
+</style>

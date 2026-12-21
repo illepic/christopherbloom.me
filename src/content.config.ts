@@ -325,6 +325,26 @@ const workPage = defineCollection({
   }),
 });
 
+/** The page about the design tokens. Its words are the body of the file, with the things they talk about set among them. */
+const tokensPage = defineCollection({
+  loader: glob({ base: 'src/data/pages', pattern: 'tokens.mdx' }),
+  schema: z.strictObject({
+    title: z.string(),
+    text: z.string(),
+    /** For search engines. */
+    description: z.string(),
+    /** What each figure at the top counts. The figures themselves are counted from the files. */
+    stats: z.strictObject({
+      tokens: z.string(),
+      themes: z.string(),
+      colors: z.string(),
+      files: z.string(),
+      uses: z.string(),
+      users: z.string(),
+    }),
+  }),
+});
+
 export const collections = {
   links,
   jobs,
@@ -347,4 +367,5 @@ export const collections = {
   versions,
   homePage,
   workPage,
+  tokensPage,
 };

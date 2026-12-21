@@ -1,7 +1,7 @@
 {
   "color": {
     "$type": "color",
-    "$description": "The résumé sheet, made to print: dark text and rules on white, one deep teal, no filled areas and no purple. Starts from the light colours and replaces these.",
+    "$description": "The résumé sheet, made to print: dark text and rules on white, one deep teal, no filled areas and no purple. Starts from the light colors and replaces these.",
     "ink": {
       "$value": {
         "colorSpace": "srgb",

@@ -1,0 +1,253 @@
+---
+/**
+ * A pretend window that a slider makes wider and narrower, to show what the fluid tokens and the
+ * breakpoint tokens do. The styles here do the sums with the real tokens: the same `clamp()` as
+ * the site, with the slider's width in place of the screen's. `src/scripts/fluid-demo.ts` only
+ * starts that width at the reader's own window, moves it, and writes down what came out. Until it
+ * runs the slider is switched off.
+ */
+import Label from '@components/text/Label.astro';
+
+interface Props {
+  /** The fluid sizes to show. `variable` is the start of its three variables, such as `--font-size-h1`. */
+  sizes: { name: string; variable: string; sample: string; face: 'display' | 'numeral' }[];
+  /** The start of the three variables of the page's side margin. */
+  gutter: { name: string; variable: string };
+  /** The widths where the layout changes, in px, narrowest first. */
+  breakpoints: { name: string; width: number; description: string }[];
+  /** The narrowest and the widest the pretend window gets, in px, and where it starts before the script runs. */
+  range?: { min: number; max: number; start: number };
+}
+
+const { sizes, gutter, breakpoints, range = { min: 320, max: 1600, start: 1024 } } = Astro.props;
+const three = (variable: string) => `--min:var(${variable}-min);--max:var(${variable}-max);--grow:var(${variable}-grow)`;
+const along = (width: number) => `--at:${(((width - range.min) / (range.max - range.min)) * 100).toFixed(2)}%`;
+---
+
+<fluid-demo class="fluid-demo">
+  <div class="fluid-control">
+    <label for="fluid-width"><Label tone="ink">Window width</Label></label>
+    <input id="fluid-width" type="range" min={range.min} max={range.max} step="4" value={range.start} disabled />
+    <output for="fluid-width" data-width>{range.start}px</output>
+  </div>
+
+  <ol class="fluid-ruler" aria-label="Breakpoints">
+    {
+      breakpoints.map((breakpoint) => (
+        <li style={along(breakpoint.width)} data-at={breakpoint.width}>
+          <Label face="pixel">{breakpoint.name}</Label>
+        </li>
+      ))
+    }
+  </ol>
+
+  <div class="fluid-stage">
+    <div class="fluid-page" style={three(gutter.variable)} data-fluid={gutter.name}>
+      {
+        sizes.map((size) => (
+          <p class={`fluid-sample fluid-sample--${size.face}`} style={three(size.variable)} data-fluid={size.name}>
+            {size.sample}
+          </p>
+        ))
+      }
+    </div>
+  </div>
+
+  <dl class="fluid-readout">
+    {
+      [...sizes, gutter].map((part) => (
+        <div>
+          <Label as="dt" tone="accent">{part.name}</Label>
+          <dd>
+            <output data-for={part.name}>between its two ends</output>
+          </dd>
+        </div>
+      ))
+    }
+  </dl>
+
+  <ul class="fluid-notes" aria-label="What has changed by this width">
+    {
+      breakpoints.map((breakpoint) => (
+        <li data-at={breakpoint.width}>
+          <Label>{breakpoint.name}</Label>
+          <span>{breakpoint.description}</span>
+        </li>
+      ))
+    }
+  </ul>
+</fluid-demo>
+
+<style>
+  .fluid-demo {
+    /* Where the pretend window starts. The script moves it. */
+    --window-width: var(--breakpoint-desktop);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+  }
+
+  .fluid-control {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--space-2) var(--space-3);
+  }
+
+  .fluid-control label {
+    grid-column: 1 / -1;
+  }
+
+  input {
+    width: 100%;
+    height: var(--size-target);
+    margin: 0;
+    accent-color: var(--color-teal);
+  }
+
+  output {
+    font-family: var(--font-family-mono);
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-bold);
+  }
+
+  /* The ruler under the slider. A mark stands where its width falls between the two ends. */
+  .fluid-ruler {
+    position: relative;
+    height: var(--space-7);
+    margin-inline: var(--space-2);
+    border-top: var(--border-thin) solid var(--color-line);
+  }
+
+  .fluid-ruler li {
+    position: absolute;
+    top: 0;
+    left: var(--at);
+    display: grid;
+    justify-items: center;
+    gap: var(--space-1);
+    transform: translateX(-50%);
+  }
+
+  .fluid-ruler li::before {
+    content: '';
+    width: var(--border-thin);
+    height: var(--space-2);
+    background: var(--color-muted);
+  }
+
+  /* Every other name sits lower, so two marks that are close do not run into each other. */
+  .fluid-ruler li:nth-child(even)::before {
+    height: var(--space-5);
+  }
+
+  /* A width that has been passed turns from grey to ink. */
+  .fluid-ruler li[data-passed]::before {
+    background: var(--color-line);
+  }
+
+  .fluid-ruler li[data-passed] :global(.label),
+  .fluid-notes li[data-passed],
+  .fluid-notes li[data-passed] :global(.label) {
+    color: var(--color-ink);
+  }
+
+  /* The pretend page. The hatched bands at its sides are the margin, which is fluid too. */
+  .fluid-stage {
+    background: repeating-linear-gradient(
+      -45deg,
+      var(--color-accent-soft) 0 var(--size-stripe),
+      var(--color-surface) var(--size-stripe) calc(var(--size-stripe) * 2)
+    );
+    border: var(--border-width) solid var(--color-line);
+    box-shadow: var(--bevel-in);
+  }
+
+  .fluid-page {
+    display: grid;
+    gap: var(--space-3);
+    min-width: 0;
+    margin-inline: clamp(var(--min), calc(var(--grow) * var(--window-width) / 100), var(--max));
+    padding: var(--space-4) var(--space-3);
+    overflow: hidden;
+    background: var(--color-surface);
+    border-inline: var(--border-thin) dashed var(--color-line);
+  }
+
+  .fluid-sample {
+    font-size: clamp(var(--min), calc(var(--grow) * var(--window-width) / 100), var(--max));
+    line-height: var(--font-leading-display);
+    /* A pretend window wider than the real one cuts its text off, as a real one would. */
+    white-space: nowrap;
+  }
+
+  .fluid-sample--display {
+    font-family: var(--font-family-display);
+  }
+
+  .fluid-sample--numeral {
+    font-family: var(--font-family-numeral);
+    line-height: var(--font-leading-flat);
+    color: var(--color-accent-text);
+  }
+
+  .fluid-readout {
+    display: grid;
+    gap: var(--space-2) var(--space-3);
+  }
+
+  .fluid-readout div {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0 var(--space-3);
+  }
+
+  .fluid-readout dd {
+    font-family: var(--font-family-mono);
+  }
+
+  .fluid-notes {
+    display: grid;
+    gap: var(--space-2);
+    font-size: var(--font-size-small);
+  }
+
+  .fluid-notes li {
+    display: grid;
+    gap: 0 var(--space-3);
+    color: var(--color-muted);
+  }
+
+  /* And it gets a tick. */
+  .fluid-notes li[data-passed] :global(.label)::before {
+    content: '✓ ';
+    color: var(--color-accent-text);
+  }
+
+  @media (min-width: 40rem) {
+    .fluid-notes li {
+      grid-template-columns: var(--size-label-column) minmax(0, 1fr);
+      align-items: baseline;
+    }
+  }
+
+  @media (min-width: 48rem) {
+    .fluid-readout {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .fluid-readout div {
+      display: block;
+    }
+
+    .fluid-page {
+      padding: var(--space-5) var(--space-4);
+    }
+  }
+</style>
+
+<script>
+  import '@scripts/fluid-demo';
+</script>

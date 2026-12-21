@@ -1,0 +1,75 @@
+---
+/**
+ * A piece of source code in a sunken frame, with the name of its file on top. Astro's own
+ * highlighter colors it, and the colors it is given are this site's tokens, so code changes with
+ * the theme like everything else.
+ */
+import { Code } from 'astro:components';
+import Label from '@components/text/Label.astro';
+
+interface Props {
+  code: string;
+  lang: 'json' | 'css' | 'ts' | 'html';
+  /** The file the code is from. */
+  file?: string;
+}
+
+const { code, lang, file } = Astro.props;
+---
+
+<figure class="code-block">
+  {
+    file && (
+      <figcaption>
+        <Label face="pixel" tone="ink">
+          {file}
+        </Label>
+      </figcaption>
+    )
+  }
+  <Code code={code} lang={lang} theme="css-variables" wrap />
+</figure>
+
+<style>
+  /* The highlighter reads its colors from these variables. Only colors that are safe for text are used. */
+  .code-block {
+    --astro-code-foreground: var(--color-ink);
+    --astro-code-background: var(--color-surface);
+    --astro-code-token-constant: var(--color-accent-text);
+    --astro-code-token-string: var(--color-accent-text);
+    --astro-code-token-string-expression: var(--color-accent-text);
+    --astro-code-token-comment: var(--color-muted);
+    --astro-code-token-keyword: var(--color-purple);
+    --astro-code-token-function: var(--color-purple);
+    --astro-code-token-parameter: var(--color-ink);
+    --astro-code-token-punctuation: var(--color-muted);
+    --astro-code-token-link: var(--color-accent-text);
+    min-width: 0;
+    margin: 0;
+    background: var(--color-surface);
+    border: var(--border-thin) solid var(--color-line);
+    box-shadow: var(--bevel-in);
+  }
+
+  figcaption {
+    padding: var(--space-1) var(--space-3);
+    background: var(--color-chrome);
+    border-bottom: var(--border-thin) solid var(--color-line);
+    overflow-wrap: anywhere;
+  }
+
+  .code-block :global(pre) {
+    margin: 0;
+    padding: var(--space-3);
+    font-family: var(--font-family-mono);
+    font-size: var(--font-size-label);
+    line-height: var(--font-leading-snug);
+    tab-size: 2;
+  }
+
+  @media (min-width: 48rem) {
+    .code-block :global(pre) {
+      padding: var(--space-4);
+    }
+  }
+</style>

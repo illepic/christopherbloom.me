@@ -155,7 +155,7 @@
         ],
         "hex": "#6b2a8f"
       },
-      "$description": "Coloured text and labels"
+      "$description": "Colored text and labels"
     },
     "accent-soft": {
       "$value": {
@@ -215,7 +215,7 @@
         ],
         "hex": "#5fe9e0"
       },
-      "$description": "Coloured text on inverted bands"
+      "$description": "Colored text on inverted bands"
     },
     "chrome": {
       "$value": {

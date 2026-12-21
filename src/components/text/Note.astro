@@ -1,0 +1,21 @@
+---
+/**
+ * A few paragraphs on a card, no wider than a comfortable line of text. For writing that runs
+ * longer than a sentence or two, so that nobody has to read it against the wallpaper.
+ */
+import Card from '@components/display/Card.astro';
+import Stack from '@components/layout/Stack.astro';
+---
+
+<div class="note">
+  <Card shadow>
+    <Stack gap="3"><slot /></Stack>
+  </Card>
+</div>
+
+<style>
+  /* The card's own padding and outline come on top of the line of text. */
+  .note {
+    max-width: calc(var(--size-measure) + var(--space-5) * 2 + var(--border-width) * 2);
+  }
+</style>

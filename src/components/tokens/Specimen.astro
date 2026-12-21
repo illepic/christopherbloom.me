@@ -1,0 +1,37 @@
+---
+/** One typeface on show: its name set in it, the token that names it, and what it is for. */
+import Card from '@components/display/Card.astro';
+import Stack from '@components/layout/Stack.astro';
+import Label from '@components/text/Label.astro';
+import Text from '@components/text/Text.astro';
+import { variable } from '@tokens/data';
+
+interface Props {
+  /** An item of a list, unless it stands alone. */
+  as?: 'li' | 'div';
+  /** The token, such as `font.family.display`. */
+  token: string;
+  /** The name of the typeface, which is also the sample. */
+  face: string;
+  /** What it is used for. */
+  job?: string;
+}
+
+const { as = 'li', token, face, job } = Astro.props;
+---
+
+<Card as={as}>
+  <Stack gap="2">
+    <p class="specimen" style={`font-family:var(${variable(token)})`}>{face}</p>
+    <Label>{token}</Label>
+    {job && <Text size="small">{job}</Text>}
+  </Stack>
+</Card>
+
+<style>
+  .specimen {
+    font-size: var(--font-size-h2);
+    line-height: var(--font-leading-heading);
+    overflow-wrap: anywhere;
+  }
+</style>

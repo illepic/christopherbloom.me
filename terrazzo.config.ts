@@ -4,12 +4,16 @@
  *
  * `tokens.resolver.json` says which token files apply in each theme: light, dark or paper.
  * Each entry in `permutations` picks a theme and says which CSS selector its values belong to.
+ *
+ * A theme is set with `data-theme`, on the page or on any element in it, the way a mode is set
+ * on a frame in Figma. Everything inside takes that theme's colors.
  */
 import { defineConfig } from '@terrazzo/cli';
 import css from '@terrazzo/plugin-css';
 import js from '@terrazzo/plugin-js';
 
 const colors = ['color.*'];
+const themes = ['light', 'dark', 'paper'] as const;
 
 export default defineConfig({
   tokens: ['./src/tokens/tokens.resolver.json'],
@@ -25,17 +29,21 @@ export default defineConfig({
       permutations: [
         // Every token, with the light colors.
         { input: {}, prepare: (vars) => `:root {\n  color-scheme: light dark;\n  ${vars}\n}` },
-        // Dark colors when the visitor's system is dark, unless they chose light. And when they chose dark.
+        // Dark colors when the visitor's system is dark, unless they chose light.
         {
           input: { theme: 'dark' },
           include: colors,
-          prepare: (vars) =>
-            `@media (prefers-color-scheme: dark) {\n  :root:not([data-theme="light"]) {\n    ${vars}\n  }\n}\n\n:root[data-theme="dark"] {\n  ${vars}\n}`,
+          prepare: (vars) => `@media (prefers-color-scheme: dark) {\n  :root:not([data-theme="light"]) {\n    ${vars}\n  }\n}`,
         },
-        // Anything drawn as a sheet of paper is light, whatever the theme.
-        { input: { theme: 'paper' }, include: colors, prepare: (vars) => `.paper {\n  color-scheme: light;\n  ${vars}\n}` },
+        // A theme that was chosen: by the visitor for the whole page, or by a component for what is inside it.
+        // Paper is the sheet the résumé is drawn on, which is light whatever the page is.
+        ...themes.map((theme) => ({
+          input: { theme },
+          include: colors,
+          prepare: (vars: string) => `[data-theme="${theme}"] {\n  color-scheme: ${theme === 'dark' ? 'dark' : 'light'};\n  ${vars}\n}`,
+        })),
         // Print is always light.
-        { input: {}, include: colors, prepare: (vars) => `@media print {\n  :root,\n  :root[data-theme="dark"] {\n    ${vars}\n  }\n}` },
+        { input: {}, include: colors, prepare: (vars) => `@media print {\n  :root,\n  [data-theme="dark"] {\n    ${vars}\n  }\n}` },
       ],
     }),
     js({ filename: 'tokens.js', properties: ['$value', '$description'] }),

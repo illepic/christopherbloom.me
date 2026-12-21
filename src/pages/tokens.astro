@@ -1,0 +1,52 @@
+---
+/**
+ * How this site keeps and uses its design tokens. The words are in src/data/pages/tokens.mdx,
+ * with the things they talk about set among them. The page only puts components together.
+ */
+import { getCollection, render } from 'astro:content';
+import Stats from '@components/display/Stats.astro';
+import Ticker from '@components/display/Ticker.astro';
+import Page from '@components/layout/Page.astro';
+import Stack from '@components/layout/Stack.astro';
+import PageIntro from '@components/patterns/PageIntro.astro';
+import Term from '@components/text/Term.astro';
+import Text from '@components/text/Text.astro';
+import TestCard from '@components/tokens/TestCard.astro';
+import Window from '@components/window/Window.astro';
+import SitePage from '@layouts/SitePage.astro';
+import { fileCount, usage } from '@lib/tokens';
+import { swatches, THEMES, tokenCount, tokens } from '@tokens/data';
+
+const [entry] = await getCollection('tokensPage');
+const { data: page } = entry;
+const { Content } = await render(entry);
+
+// The figures are counted from the files. The page's own file says what each one counts.
+const stats = [
+  { value: tokenCount, text: page.stats.tokens },
+  { value: THEMES.length, text: page.stats.themes },
+  { value: swatches.length, text: page.stats.colors },
+  { value: fileCount, text: page.stats.files },
+  { value: usage.uses, text: page.stats.uses },
+  { value: usage.files, text: page.stats.users },
+].map(({ value, text }) => ({ value: value.toLocaleString('en-US'), text }));
+
+// Every sixth token name, for the marquee.
+const names = Object.keys(tokens).filter((_, index) => index % 6 === 0);
+---
+
+<SitePage title="Design tokens: Christopher Bloom" description={page.description}>
+  <Stack gap="6" gapWide="8">
+    <Page>
+      <Stack gap="5" gapWide="6">
+        <PageIntro title={page.title} text={page.text} />
+        <Window title="test_card.bmp" tone="teal"><TestCard items={swatches} /></Window>
+        <Stats items={stats} />
+      </Stack>
+    </Page>
+
+    <Ticker words={names} />
+
+    <Page><Content components={{ p: Text, code: Term }} /></Page>
+  </Stack>
+</SitePage>

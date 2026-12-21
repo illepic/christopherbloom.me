@@ -1,0 +1,114 @@
+---
+/**
+ * Every color token with its value in each theme, laid out like a collection of variables in
+ * Figma: a row for each name, a column for each mode. A paper value that differs from light is marked.
+ */
+import { THEMES, variable, type Swatch } from '@tokens/data';
+
+interface Props {
+  items: Swatch[];
+}
+
+const { items } = Astro.props;
+---
+
+<div class="scroll" role="region" aria-label="Color tokens in each theme" tabindex="0">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Token</th>
+        {THEMES.map((theme) => <th scope="col">{theme}</th>)}
+        <th scope="col">Used for</th>
+      </tr>
+    </thead>
+    <tbody>
+      {
+        items.map((swatch) => (
+          <tr>
+            <th scope="row">
+              <code>{swatch.name}</code>
+              <small>{variable(swatch.name)}</small>
+            </th>
+            {THEMES.map((theme) => (
+              <td class:list={{ changed: theme === 'paper' && swatch.paper !== swatch.light }}>
+                <i style={`background:${swatch[theme]}`} />
+                {swatch[theme]}
+              </td>
+            ))}
+            <td>{swatch.description}</td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</div>
+
+<style>
+  .scroll {
+    overflow-x: auto;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--color-surface);
+    border: var(--border-width) solid var(--color-line);
+    font-size: var(--font-size-small);
+  }
+
+  th,
+  td {
+    padding: var(--space-2) var(--space-3);
+    border-bottom: var(--border-hair) solid var(--color-chrome-dark);
+    text-align: left;
+    vertical-align: middle;
+  }
+
+  thead th {
+    background: var(--color-chrome);
+    font-family: var(--font-family-mono);
+    font-size: var(--font-size-label);
+    text-transform: uppercase;
+    letter-spacing: var(--font-tracking-label);
+  }
+
+  tbody th {
+    font-weight: var(--font-weight-regular);
+  }
+
+  code {
+    font-family: var(--font-family-mono);
+    font-weight: var(--font-weight-bold);
+  }
+
+  small {
+    display: block;
+    color: var(--color-muted);
+    font-family: var(--font-family-mono);
+  }
+
+  td {
+    font-family: var(--font-family-mono);
+    white-space: nowrap;
+  }
+
+  td:last-child {
+    min-width: var(--size-menu);
+    font-family: var(--font-family-body);
+    white-space: normal;
+  }
+
+  .changed {
+    background: var(--color-accent-soft);
+    font-weight: var(--font-weight-bold);
+  }
+
+  i {
+    display: inline-block;
+    width: var(--space-5);
+    height: var(--space-5);
+    margin-right: var(--space-2);
+    border: var(--border-thin) solid var(--color-line);
+    vertical-align: middle;
+  }
+</style>

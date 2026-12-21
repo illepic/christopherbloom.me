@@ -29,6 +29,7 @@ const corner = {
   links: [
     { label: 'Top', href: '#main' },
     { label: 'Work', href: '/work/' },
+    { label: 'Tokens', href: '/tokens/' },
     { label: 'Projects', href: `${home}#projects` },
     { label: 'Career', href: `${home}#career` },
     { label: 'About', href: `${home}#about` },
@@ -55,7 +56,7 @@ const corner = {
   <main id="main"><slot /></main>
 
   <SiteFooter sign="Always under construction" corner={corner} swatches={swatches}>
-    This page and my PDF résumé render from the same {tokenCount} design tokens, kept in the standard token format. Everything on
+    This page and my PDF résumé render from the same {tokenCount} <a href="/tokens/">design tokens</a>, kept in the standard token format. Everything on
     the page is a component, documented in <a href={STORYBOOK_URL}>Storybook</a>. Built with Astro. Set in Dela Gothic
     One, Knewave, Monoton, Silkscreen, Space Grotesk and Space Mono, with Times New Roman where it belongs. © {
       built.getFullYear()

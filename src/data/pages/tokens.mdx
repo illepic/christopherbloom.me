@@ -1,0 +1,310 @@
+---
+# The page about the design tokens. The words are below, with the things they talk about set among
+# them. Every number, piece of code and color on the page is read from the token files when the
+# site is built, so only the words can go out of date.
+
+title: The tokens behind this site
+text: >-
+  Every color, size, space and typeface on this site is a design token. That's a design decision
+  with a name on it, written down once. This page walks through how I keep them, how they get
+  built, and where they end up.
+description: >-
+  How christopherbloom.me keeps its design tokens: the Design Tokens Community Group format with a
+  file for each mode, the way Figma Variables does it, built by Terrazzo into CSS variables and
+  used by every component.
+# What each figure at the top counts.
+stats:
+  tokens: design tokens
+  themes: 'themes: light, dark and paper'
+  colors: colors, with a value in each theme
+  files: JSON files in the standard format
+  uses: times a component asks for a token
+  users: components and layouts that ask
+---
+
+import CardSource from '@components/display/Card.astro?raw';
+import Button from '@components/controls/Button.astro';
+import Card from '@components/display/Card.astro';
+import Chips from '@components/display/Chips.astro';
+import CodeBlock from '@components/display/CodeBlock.astro';
+import Flow from '@components/display/Flow.astro';
+import Row from '@components/display/Row.astro';
+import Rows from '@components/display/Rows.astro';
+import Stats from '@components/display/Stats.astro';
+import Cluster from '@components/layout/Cluster.astro';
+import Grid from '@components/layout/Grid.astro';
+import Section from '@components/layout/Section.astro';
+import Stack from '@components/layout/Stack.astro';
+import ThemeFrame from '@components/layout/ThemeFrame.astro';
+import Heading from '@components/text/Heading.astro';
+import Note from '@components/text/Note.astro';
+import Text from '@components/text/Text.astro';
+import FluidDemo from '@components/tokens/FluidDemo.astro';
+import ModeSwitch from '@components/tokens/ModeSwitch.astro';
+import ModeTable from '@components/tokens/ModeTable.astro';
+import Scale from '@components/tokens/Scale.astro';
+import Specimen from '@components/tokens/Specimen.astro';
+import Step from '@components/tokens/Step.astro';
+import Steps from '@components/tokens/Steps.astro';
+import Window from '@components/window/Window.astro';
+import { STORYBOOK_URL } from '@consts';
+import { breakpoints, countIn, excerpt, rulesThatSet, rulesThatUse, spaces, typefaces, usage } from '@lib/tokens';
+import globalCss from '@styles/global.css?raw';
+import base from '@tokens/base.tokens.json';
+import dark from '@tokens/dark.tokens.json';
+import { swatches, THEMES } from '@tokens/data';
+import light from '@tokens/light.tokens.json';
+import paper from '@tokens/paper.tokens.json';
+import resolver from '@tokens/tokens.resolver.json';
+
+<Section number="01" title="A decision with a name" id="idea">
+
+<Note>
+
+A design token is a decision with a name on it. `color.surface` is the color of windows and cards. `space.4` is the usual gap between two things. A component on this site never writes a color or a size by hand. It asks for the token.
+
+That gets me three things. A change happens in one place. Light and dark are the same components with different values behind the names. And a design tool, a build tool and a person can all read the same file.
+
+Tokens are a big part of my day job. I built most of [Knapsack's token engine](/work/?tech=design-tokens). This site is where I try the newest tools on my own stuff.
+
+</Note>
+
+<Card shadow>
+  <Stack gap="4">
+    <Heading level={3}>One token, taken apart</Heading>
+    <Grid columns={2} gapWide="6" ragged>
+      <CodeBlock file="light.tokens.json" lang="json" code={excerpt(light, 'color', ['$type', 'surface'])} />
+      <Rows loose>
+        <Row label="The name">`color.surface`. Groups nest, so a name reads like a path.</Row>
+        <Row label="$type">What kind of value it is. The whole `color` group shares one.</Row>
+        <Row label="$value">The value. A color carries its color space, so it isn't stuck with hex.</Row>
+        <Row label="$description">What it's for. This follows the token into Storybook and into the built CSS.</Row>
+        <Row label="In CSS">`var(--color-surface)`</Row>
+      </Rows>
+    </Grid>
+  </Stack>
+</Card>
+
+</Section>
+
+<Section number="02" title="Four files and a map" id="files">
+
+<Note>
+
+The tokens live in four JSON files. They're written in the [Design Tokens Community Group](https://www.designtokens.org/) format, version 2025.10. That's a W3C community group's spec, so another tool can read these files without knowing a thing about my site.
+
+</Note>
+
+<Flow steps={['token files', 'resolver', 'Terrazzo', 'CSS variables', 'components', 'page and PDF']} label="From the token files to the page" />
+
+<Grid columns={2} gapWide="6" ragged>
+  <Window title="base.tokens.json" tone="purple">
+    <Stack gap="4">
+      <Text>{countIn(base)} tokens that are the same in every theme: type, space, borders, sizes, motion, layers and breakpoints.</Text>
+      <CodeBlock lang="json" code={excerpt(base, 'size', ['$type', 'page'])} />
+    </Stack>
+  </Window>
+  <Window title="light.tokens.json" tone="teal">
+    <Stack gap="4">
+      <Text>The {countIn(light)} colors by day.</Text>
+      <CodeBlock lang="json" code={excerpt(light, 'color.pink')} />
+    </Stack>
+  </Window>
+  <Window title="dark.tokens.json" tone="pink">
+    <Stack gap="4">
+      <Text>The same {countIn(dark)} names by night. Only the values change.</Text>
+      <CodeBlock lang="json" code={excerpt(dark, 'color.pink')} />
+    </Stack>
+  </Window>
+  <Window title="paper.tokens.json" tone="yellow">
+    <Stack gap="4">
+      <Text>{countIn(paper)} colors swapped out so my résumé prints well. Everything else falls through to light.</Text>
+      <CodeBlock lang="json" code={excerpt(paper, 'color.rule')} />
+    </Stack>
+  </Window>
+</Grid>
+
+<Grid columns={2} gapWide="6" ragged>
+  <Note>
+
+  The fifth file is the map. `tokens.resolver.json` is new in this version of the format. It says which files apply in which theme, and in what order.
+
+  Paper shows why the order matters. It takes the light file first, then lays the paper file over it.
+
+  </Note>
+  <CodeBlock file="tokens.resolver.json" lang="json" code={excerpt(resolver, 'modifiers.theme.contexts')} />
+</Grid>
+
+</Section>
+
+<Section number="03" title="Modes, the way Figma does them" id="modes">
+
+<Note>
+
+I borrowed this part from Figma Variables. A collection there has modes, and every variable has a value in each mode. Here the collection is color, and the modes are light, dark and paper.
+
+In Figma you can set a mode on any frame, and everything inside follows along. Same here. Put `data-theme` on any element and everything inside it changes. Try it on this frame.
+
+</Note>
+
+<Window title="frame.fig" tone="pink">
+  <ModeSwitch start="dark">
+    <Stack gap="4">
+      <Heading level={3}>Same parts, different values</Heading>
+      <Text>Nothing in this frame knows which theme it's in. Each part asks for a token and gets that theme's answer.</Text>
+      <Stats items={[{ value: 'Aa', text: 'color.teal' }, { value: 'Aa', text: 'color.pink' }, { value: 'Aa', text: 'color.yellow' }]} />
+      <Cluster>
+        <Button href="#modes" tone="teal">A button</Button>
+        <Button href="#modes">And another</Button>
+      </Cluster>
+      <Chips items={['color.surface', 'color.ink', 'color.line', 'color.accent-text']} starred={['color.surface']} label="A few of the tokens in use here" />
+      <Card shadow><Text>This card asks for `color.surface`, `color.line` and `color.shadow`.</Text></Card>
+    </Stack>
+  </ModeSwitch>
+</Window>
+
+<Note>
+
+Paper is the odd one. It's the light colors with six swapped out, so the sheet prints well on any printer. My [résumé](/resume/) wears it, on screen and in the PDF. The marked cells below are the six.
+
+</Note>
+
+<ModeTable items={swatches} />
+
+</Section>
+
+<Section number="04" title="From file to screen" id="build">
+
+<Note>
+
+[Terrazzo](https://terrazzo.app) reads the map and writes two things: a CSS file of variables, and a typed JavaScript module. Here's `color.surface` on its way through.
+
+</Note>
+
+<Steps>
+  <Step number="1" title="It starts in a file" tone="teal">
+    <Text>The light file and the dark file each give the name a value.</Text>
+    <Grid columns={2} ragged>
+      <CodeBlock file="light.tokens.json" lang="json" code={excerpt(light, 'color.surface')} />
+      <CodeBlock file="dark.tokens.json" lang="json" code={excerpt(dark, 'color.surface')} />
+    </Grid>
+  </Step>
+  <Step number="2" title="Terrazzo builds it" tone="pink">
+    <Text>One command, `bun run tokens`. Each theme turns into a block of CSS variables under its own selector. These are the real lines.</Text>
+    <CodeBlock file="src/tokens/build/tokens.css" lang="css" code={rulesThatSet('--color-surface')} />
+  </Step>
+  <Step number="3" title="A component asks for it" tone="yellow">
+    <Text>The card never sees a hex value. It asks for the surface color.</Text>
+    <CodeBlock file="src/components/display/Card.astro" lang="css" code={rulesThatUse(CardSource, '--color-surface')} />
+  </Step>
+  <Step number="4" title="It shows up on screen" tone="purple">
+    <Text>And here's that card, three times, in three themes.</Text>
+    <Grid columns={3}>
+      {THEMES.map((theme) => (
+        <ThemeFrame theme={theme}>
+          <Card shadow><Text>A card in {theme}.</Text></Card>
+        </ThemeFrame>
+      ))}
+    </Grid>
+  </Step>
+</Steps>
+
+<Card shadow>
+  <Stack gap="4">
+    <Heading level={3}>The whole toolbox</Heading>
+    <Rows loose>
+      <Row label="Format">The [Design Tokens Community Group](https://www.designtokens.org/) format, version 2025.10, with its resolver file.</Row>
+      <Row label="Build">[Terrazzo](https://terrazzo.app) turns the files into CSS variables and a typed module.</Row>
+      <Row label="Fonts">The font tokens name each typeface. Astro reads them and loads the fonts.</Row>
+      <Row label="Check">`bun run check` fails when a component writes a color or a length by hand.</Row>
+      <Row label="Docs"><a href={STORYBOOK_URL}>Storybook</a> shows every token beside the components that use it.</Row>
+    </Rows>
+  </Stack>
+</Card>
+
+</Section>
+
+<Section number="05" title="What the format can't say" id="fluid">
+
+<Grid columns={2} gapWide="6" ragged>
+  <Stack gap="5">
+    <Note>
+
+    The format holds one value for each token. It has no way to say "somewhere between this size and that one".
+
+    So a fluid size here is three tokens: the smallest it gets, the largest, and how fast it grows. One line of CSS puts them together.
+
+    </Note>
+    <CodeBlock file="src/styles/global.css" lang="css" code={rulesThatSet('--font-size-h1', globalCss)} />
+  </Stack>
+  <CodeBlock file="base.tokens.json" lang="json" code={excerpt(base, 'font.size.h1')} />
+</Grid>
+
+<Window title="resize_me.exe" tone="teal">
+  <Stack gap="4">
+    <Text>Drag the slider to resize a pretend window. It starts at the width of yours. The box is doing the same sum, with the same three tokens.</Text>
+    <FluidDemo
+      sizes={[
+        { name: 'font.size.h1', variable: '--font-size-h1', sample: 'Design tokens', face: 'display' },
+        { name: 'font.size.h2', variable: '--font-size-h2', sample: 'A section heading', face: 'display' },
+        { name: 'font.size.numeral', variable: '--font-size-numeral', sample: '05', face: 'numeral' },
+      ]}
+      gutter={{ name: 'space.gutter', variable: '--space-gutter' }}
+      breakpoints={breakpoints}
+    />
+  </Stack>
+</Window>
+
+<Note>
+
+The marks on the ruler are the breakpoint tokens. CSS can't read a variable inside a media query, so the check makes sure every media query on the site uses one of these {breakpoints.length} widths.
+
+</Note>
+
+</Section>
+
+<Section number="06" title="Where they end up" id="use">
+
+<Note>
+
+The components and layouts ask for a token {usage.uses} times. Nothing here is counted by hand. The page reads its own source when it's built, so these numbers move when the code does.
+
+</Note>
+
+<Card shadow>
+  <Stack gap="4">
+    <Heading level={3}>The ones they ask for most</Heading>
+    <Rows>
+      {usage.ranked.slice(0, 8).map((token) => (
+        <Row label={token.name}>{token.uses} times, in {token.files} files</Row>
+      ))}
+    </Rows>
+  </Stack>
+</Card>
+
+<Heading level={3}>{typefaces.length} typefaces, each with a job</Heading>
+
+<Grid as="ul" columns={3} fillFirst>
+  {typefaces.map((typeface) => <Specimen token={typeface.token} face={typeface.face} job={typeface.job} />)}
+</Grid>
+
+<Card shadow>
+  <Stack gap="4">
+    <Heading level={3}>{spaces.length} steps of space, drawn at their real size</Heading>
+    <Scale items={spaces} label="The steps of space" />
+  </Stack>
+</Card>
+
+<Note>
+
+The files are on GitHub if you want to read them, and Storybook has every token next to the components.
+
+</Note>
+
+<Cluster>
+  <Button href="https://github.com/illepic/christopherbloom.me/tree/main/src/tokens" tone="teal">The token files</Button>
+  <Button href={STORYBOOK_URL}>Storybook</Button>
+  <Button href="/work/">The rest of my work</Button>
+</Cluster>
+
+</Section>

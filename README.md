@@ -2,14 +2,14 @@
 
 Personal site and résumé for Christopher Bloom, built with [Astro](https://astro.build).
 
-One set of content and one set of design tokens produce four things: the home page, the work page at `/work/`, the HTML résumé at `/resume/`, and every résumé PDF. The components the pages are built from are documented in a [Storybook](https://storybook.christopherbloom.me/) on its own subdomain.
+One set of content and one set of design tokens produce five things: the home page, the work page at `/work/`, the tokens page at `/tokens/`, the HTML résumé at `/resume/`, and every résumé PDF. The components the pages are built from are documented in a [Storybook](https://storybook.christopherbloom.me/) on its own subdomain.
 
 ## How it fits together
 
 | What | Where |
 | --- | --- |
 | Design tokens (colour, type, space, size, motion, breakpoints) in Design Tokens Community Group format 2025.10: one file for what never changes, one for each theme, one for the résumé's sheet of paper, and a resolver file that says how they combine | `src/tokens/` |
-| How [Terrazzo](https://terrazzo.app) builds the tokens into CSS custom properties, with light, dark, paper and print values, and into a typed module. `bun run tokens` builds them, and so does every other command first. The output is not committed | `terrazzo.config.ts`, output in `src/tokens/build/` |
+| How [Terrazzo](https://terrazzo.app) builds the tokens into CSS custom properties, with light, dark, paper and print values, and into a typed module. `data-theme` on the page or on any element picks the theme for everything inside it. `bun run tokens` builds them, and so does every other command first. The output is not committed | `terrazzo.config.ts`, output in `src/tokens/build/` |
 | What is put together from tokens in plain CSS: fluid sizes, bevels, shadows, tones and the wallpaper | `src/styles/global.css` |
 | All the content, as Astro content collections: linked tables of facts, and the files that pick from them for each page and résumé | `src/data/`, described by `src/content.config.ts` |
 | The code that looks up what a page shows in those collections | `src/lib/` |
@@ -21,6 +21,7 @@ One set of content and one set of design tokens produce four things: the home pa
 | Token pages and the welcome page shown in Storybook, and the example content its stories use | `src/stories/` |
 | Storybook configuration | `.storybook/` |
 | The filters on the work page | `src/scripts/work-filter.ts` |
+| The tokens page: its words and layout in one MDX file, what it reads out of the token files and the components' own source at build time, and its two small scripts (the theme switch and the width slider) | `src/data/pages/tokens.mdx`, `src/lib/tokens.ts`, `src/scripts/mode-switch.ts`, `src/scripts/fluid-demo.ts` |
 | The contact form's server code | `worker/` |
 | Résumé layout, shared by screen and PDF | `src/components/resume/` |
 | Versions for a specific audience (not in git) | the folder named in `.env` |

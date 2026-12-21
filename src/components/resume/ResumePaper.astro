@@ -1,6 +1,7 @@
 ---
 /**
  * White paper in both themes, with the colours and the type of the résumé. Everything on the résumé goes on it.
+ * It sets the paper theme for what is inside.
  * `src/scripts/paginate.ts` cuts it into Letter sheets, so the class names here are ones it knows.
  */
 interface Props {
@@ -13,7 +14,7 @@ interface Props {
 const { pages = 2, framed = false } = Astro.props;
 ---
 
-<article class:list={['resume-doc paper', { framed }]} data-pages={pages}>
+<article class:list={['resume-doc', { framed }]} data-theme="paper" data-pages={pages}>
   <div class="resume"><slot /></div>
 </article>
 
