@@ -345,6 +345,17 @@ const tokensPage = defineCollection({
   }),
 });
 
+/** The about page. Its words are the body of the file. */
+const aboutPage = defineCollection({
+  loader: glob({ base: 'src/data/pages', pattern: 'about.mdx' }),
+  schema: z.strictObject({
+    title: z.string(),
+    text: z.string(),
+    /** For search engines. */
+    description: z.string(),
+  }),
+});
+
 export const collections = {
   links,
   jobs,
@@ -368,4 +379,5 @@ export const collections = {
   homePage,
   workPage,
   tokensPage,
+  aboutPage,
 };

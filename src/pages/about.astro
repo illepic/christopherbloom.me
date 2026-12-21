@@ -1,0 +1,19 @@
+---
+/** More about me than the home page has room for. The words are in src/data/pages/about.mdx. The page only puts components together. */
+import { getCollection, render } from 'astro:content';
+import Page from '@components/layout/Page.astro';
+import PageIntro from '@components/patterns/PageIntro.astro';
+import Text from '@components/text/Text.astro';
+import SitePage from '@layouts/SitePage.astro';
+
+const [entry] = await getCollection('aboutPage');
+const { data: page } = entry;
+const { Content } = await render(entry);
+---
+
+<SitePage title="About: Christopher Bloom" description={page.description}>
+  <Page>
+    <PageIntro title={page.title} text={page.text} />
+    <Content components={{ p: Text }} />
+  </Page>
+</SitePage>

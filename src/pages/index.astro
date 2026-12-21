@@ -65,6 +65,7 @@ const reach = home.reach && { ...home.reach, href: (await getEntry(home.reach.li
       <Stack gap="4" gapWide="5">
         <Hero {...home.hero}>
           <Button href="#work" tone="teal">See the work</Button>
+          <Button href="/about/">About me</Button>
           <Button href="/resume/">Résumé</Button>
           <Button href={STORYBOOK_URL}>Storybook</Button>
         </Hero>
@@ -128,6 +129,7 @@ const reach = home.reach && { ...home.reach, href: (await getEntry(home.reach.li
       <Section number="07" title="About me" id="about">
         <Window title="about_me.html" tone="teal" menu><Prose paragraphs={home.about} lead /></Window>
         <Cluster>
+          <Button href="/about/">More about me</Button>
           {profiles.map((link) => <Button href={link.href} rel="me">{link.label}</Button>)}
           <Button href="/resume/" tone="teal">Résumé</Button>
         </Cluster>

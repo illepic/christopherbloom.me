@@ -4,13 +4,10 @@
 hero:
   eyebrow: Portland, Oregon · Forward-deployed Engineer at Knapsack
   # The words inside [brackets] are set in the brush script.
-  title: I build design systems and the tools that [put them to work.]
+  title: I'm a forward-deployed engineer who writes code and [talks to people.]
   lede: >-
-    I've been building for the web since 2007. At Phase2 I ran a group of 20+ engineers. At Knapsack
-    I wrote a huge chunk of the design-token engine that Fortune 500 teams run in production, and
-    led our move to a new authentication platform and enterprise single sign-on. These days I work
-    agent-first, leveraging the latest technologies to magnify my capability as a forward-deployed
-    engineer.
+    I've been building for the web since 2007. At Knapsack I work with customers on their design
+    systems, and I still ship product code.
 
 # The picture that goes with a link to the site. It also shows my name and the hero's title.
 share:
@@ -114,13 +111,6 @@ about:
   - >-
     I started building websites in 2007, and I've done both design and engineering ever since. I've been a designer-developer, an engineering director at an agency, a college
     instructor and a principal engineer.
-  - >-
-    I love this work and I love teaching it. I taught web development at the Art Institute of
-    Portland and have mentored new developers for more than ten years.
-  - >-
-    I've got an MBA and a bachelor's in business and economics from Washington State University.
-    I'm also on the council of the Evergreen Mountain Bike Alliance, and I volunteer building trails
-    in southwest Washington.
   - >-
     I'm always happy to nerd out about TypeScript, design systems and how AI is changing the way we
     build software.

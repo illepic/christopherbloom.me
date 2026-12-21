@@ -2,7 +2,7 @@
 
 Personal site and résumé for Christopher Bloom, built with [Astro](https://astro.build).
 
-One set of content and one set of design tokens produce five things: the home page, the work page at `/work/`, the tokens page at `/tokens/`, the HTML résumé at `/resume/`, and every résumé PDF. The components the pages are built from are documented in a [Storybook](https://storybook.christopherbloom.me/) on its own subdomain.
+One set of content and one set of design tokens produce six things: the home page, the work page at `/work/`, the tokens page at `/tokens/`, the about page at `/about/`, the HTML résumé at `/resume/`, and every résumé PDF. The components the pages are built from are documented in a [Storybook](https://storybook.christopherbloom.me/) on its own subdomain.
 
 ## How it fits together
 
@@ -22,6 +22,7 @@ One set of content and one set of design tokens produce five things: the home pa
 | Storybook configuration | `.storybook/` |
 | The filters on the work page | `src/scripts/work-filter.ts` |
 | The tokens page: its words and layout in one MDX file, what it reads out of the token files and the components' own source at build time, and its two small scripts (the theme switch and the width slider) | `src/data/pages/tokens.mdx`, `src/lib/tokens.ts`, `src/scripts/mode-switch.ts`, `src/scripts/fluid-demo.ts` |
+| The about page: its words in one MDX file | `src/data/pages/about.mdx` |
 | The contact form's server code | `worker/` |
 | Résumé layout, shared by screen and PDF | `src/components/resume/` |
 | Versions for a specific audience (not in git) | the folder named in `.env` |
