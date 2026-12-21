@@ -45,7 +45,7 @@ token-engine:
   tech: [typescript, design-tokens, tokens-studio, graphql]
   problem: >-
     A big design system has thousands of tokens across brands and light and dark modes. Designers
-    keep them in Figma, engineers use them in code, and the two copies drift apart.
+    keep them in Figma and engineers use them in code, so the two copies drift apart.
   contribution: >-
     I built most of the token engine over five years: output formats, validation, the Tokens Studio
     parser, and collections and modes.
@@ -371,9 +371,9 @@ pinterest-help-center:
     I was the lead developer, working with an architect at Pinterest. I wrote all the JavaScript and
     React, did the front-end styling, and integrated the search engine, Inbenta.
   approach: >-
-    Drupal held the content. We sent all of it to Inbenta, a machine-learning search engine, through
-    a JSON API. When someone typed a question, the front end I built in React and Flow asked Inbenta
-    and showed the articles it matched. This was 2018, years before most sites had AI search.
+    Drupal held the content. In 2018, years before most sites had AI search, we sent all of it to
+    Inbenta, a machine-learning search engine, through a JSON API. When someone typed a question,
+    the front end I built in React and Flow asked Inbenta and showed the articles it matched.
   steps: [Drupal content, JSON API, Inbenta, React and Flow]
   outcome:
     headline: Webby nominee for Best Home Page
@@ -399,7 +399,7 @@ mac-cosmetics:
     I worked out an object-oriented way to build the storefront in JavaScript, with only those three
     small libraries to help. It read the API, drew dozens or hundreds of products on a page, and kept everything in step as people
     browsed, filtered and bought. The layouts were complex and had to work on a phone first. This
-    was years before AI tools. You really had to know JavaScript all the way down.
+    was years before AI tools, so you really had to know JavaScript all the way down.
   steps: [their API, my JavaScript objects, product pages, cart]
   outcome:
     headline: All of maccosmetics.com ran on it
@@ -424,7 +424,7 @@ jo-malone:
   approach: >-
     I wrote a small event-driven JavaScript framework for it. When someone picked a fragrance, it
     called Jo Malone's e-commerce back end and updated only the parts of the page that had changed.
-    That's basically what React does for you today. Back then I had to build it myself.
+    That's basically what React does for you today, but back then I had to build it myself.
   steps: [pick a fragrance, event, API call, the page updates]
   outcome:
     headline: In use for six years
@@ -446,7 +446,7 @@ estee-lauder:
   contribution: I was a senior front-end developer, and I led the front-end team.
   approach: >-
     We talked them into trying Atomic Design: build small components once, as a design system, and
-    make the pages from those. Then we built the entire front end as a standalone prototype, with no
+    reuse them on every page. Then we built the entire front end as a standalone prototype, with no
     Drupal at all. When the servers were finally ready, we applied the finished components to
     Drupal.
   steps: [small components, standalone prototype, Drupal, launch]
@@ -569,7 +569,7 @@ sony-music:
     coordinated quality assurance.
   approach: >-
     We sliced up each Photoshop file and built it as a custom Drupal 6 theme: the HTML, CSS and
-    JavaScript, and the PHP templates. No two sites looked alike.
+    JavaScript, and the PHP templates.
   steps: [Photoshop file, HTML and CSS, Drupal theme, launch]
   sites:
     [
@@ -591,7 +591,7 @@ this-site:
   tech: [storybook, astro, typescript, design-tokens, playwright, cloudflare, claude-code]
   problem: >-
     It felt wrong to talk about design systems on a site that wasn't built from one. I wanted every
-    part of this site to be something you can open, try and read the code of.
+    part of this site to be something you can open in Storybook and read the code for.
   contribution: >-
     I set the direction, the rules and the look, and directed the coding agents that wrote the code.
   approach: >-

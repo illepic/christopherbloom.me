@@ -45,11 +45,10 @@ ticker:
   - Teaching and mentoring
 
 now: >-
-  At Knapsack I wear a few hats: technical lead on enterprise sales, running customer experience and
-  services, and still shipping product code. Any given week I'm building demos on a prospect's own
-  components, jumping into customers' repos to get their components, tokens and AI tools into
-  production, and merging features into our own platform. Pretty much all of it gets built with AI
-  coding agents.
+  At Knapsack I wear a few hats. I'm the technical lead on enterprise sales and I run customer
+  experience and services, and I still ship product code. Most weeks I'm building demos on a
+  prospect's own components or jumping into a customer's repo to get their design system and AI
+  tools into production. Pretty much all of it gets built with AI coding agents.
 
 # The technology list: only things I have shipped with.
 tech:

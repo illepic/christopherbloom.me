@@ -43,7 +43,7 @@ export const pieces: WorkPiece[] = [
       { id: 'performance', label: 'Performance and reliability' }
     ],
     tech: [ 'TypeScript', 'Design tokens', 'Tokens Studio', 'GraphQL' ],
-    problem: 'A big design system has thousands of tokens across brands and light and dark modes. Designers keep them in Figma, engineers use them in code, and the two copies drift apart.',
+    problem: 'A big design system has thousands of tokens across brands and light and dark modes. Designers keep them in Figma and engineers use them in code, so the two copies drift apart.',
     contribution: 'I built most of the token engine over five years: output formats, validation, the Tokens Studio parser, and collections and modes.',
     approach: 'Its collections and modes mirror Figma Variables, so designers and engineers work with the same structure. It checks every token, then writes CSS, SCSS and Less.',
     steps: [ 'Figma Variables', 'validate', 'collections + modes', 'CSS · SCSS · Less' ],
@@ -100,7 +100,7 @@ export const pieces: WorkPiece[] = [
     tech: [ 'Drupal', 'PHP', 'Photoshop', 'JavaScript', 'CSS', 'Sass', 'jQuery', 'MySQL' ],
     problem: "Sony Music's artists each needed a site of their own, and new ones kept coming. Every design was a custom one from Sony's own artists, and it arrived as a Photoshop file.",
     contribution: 'I was the main liaison to Sony Music. I also led the theming teams on the larger sites and coordinated quality assurance.',
-    approach: 'We sliced up each Photoshop file and built it as a custom Drupal 6 theme: the HTML, CSS and JavaScript, and the PHP templates. No two sites looked alike.',
+    approach: 'We sliced up each Photoshop file and built it as a custom Drupal 6 theme: the HTML, CSS and JavaScript, and the PHP templates.',
     steps: [ 'Photoshop file', 'HTML and CSS', 'Drupal theme', 'launch' ],
     sites: [
       'michaeljackson.com',
@@ -155,7 +155,7 @@ export const cases: CaseStudy[] = [
     rows: [
       {
         label: 'Constraint',
-        text: "It felt wrong to talk about design systems on a site that wasn't built from one. I wanted every part of this site to be something you can open, try and read the code of."
+        text: "It felt wrong to talk about design systems on a site that wasn't built from one. I wanted every part of this site to be something you can open in Storybook and read the code for."
       },
       {
         label: 'My role',
@@ -204,7 +204,7 @@ export const cases: CaseStudy[] = [
     rows: [
       {
         label: 'Constraint',
-        text: 'A big design system has thousands of tokens across brands and light and dark modes. Designers keep them in Figma, engineers use them in code, and the two copies drift apart.'
+        text: 'A big design system has thousands of tokens across brands and light and dark modes. Designers keep them in Figma and engineers use them in code, so the two copies drift apart.'
       },
       {
         label: 'My role',

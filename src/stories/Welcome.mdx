@@ -8,7 +8,7 @@ This is the component library for [my site](https://christopherbloom.me/). Every
 
 ## How it's put together
 
-1. **Tokens.** One JSON file in the Design Tokens Community Group format holds every colour, size, space, speed and breakpoint. A small script turns it into CSS custom properties for light, dark and paper. The **Foundations** pages read that same file.
+1. **Tokens.** JSON files in the Design Tokens Community Group format hold every color, size, space, speed and breakpoint. [Terrazzo](https://terrazzo.app) builds them into CSS custom properties for light, dark and paper. The **Foundations** pages read those same files.
 2. **Layout and text.** Stack, Cluster, Grid, Heading, Label and Text take care of all the spacing and type. No component sets its own outer margin.
 3. **Components.** Buttons, chips, windows, menus and form fields. Each one is an Astro file with typed props, and its styles sit in the same file.
 4. **Patterns.** Larger pieces made from the others, such as a case study or a side project card.
@@ -22,10 +22,10 @@ My PDF résumé is made of components too, and takes its values from the same to
 
 - A page uses a plain element, a class or a style of its own.
 - A component takes props without a type, or has no story.
-- A style has a colour, a length or a time that is not a token.
+- A style has a color, a length or a time that is not a token.
 - A media query uses a width that is not a breakpoint token.
 
-Props that choose a space or a colour take their options from the tokens file, so `gap="10"` is a type error.
+Props that choose a space or a color take their options from the tokens file, so `gap="10"` is a type error.
 
 ## Things to try
 

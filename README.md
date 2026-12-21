@@ -8,7 +8,7 @@ One set of content and one set of design tokens produce five things: the home pa
 
 | What | Where |
 | --- | --- |
-| Design tokens (colour, type, space, size, motion, breakpoints) in Design Tokens Community Group format 2025.10: one file for what never changes, one for each theme, one for the résumé's sheet of paper, and a resolver file that says how they combine | `src/tokens/` |
+| Design tokens (color, type, space, size, motion, breakpoints) in Design Tokens Community Group format 2025.10: one file for what never changes, one for each theme, one for the résumé's sheet of paper, and a resolver file that says how they combine | `src/tokens/` |
 | How [Terrazzo](https://terrazzo.app) builds the tokens into CSS custom properties, with light, dark, paper and print values, and into a typed module. `data-theme` on the page or on any element picks the theme for everything inside it. `bun run tokens` builds them, and so does every other command first. The output is not committed | `terrazzo.config.ts`, output in `src/tokens/build/` |
 | What is put together from tokens in plain CSS: fluid sizes, bevels, shadows, tones and the wallpaper | `src/styles/global.css` |
 | All the content, as Astro content collections: linked tables of facts, and the files that pick from them for each page and résumé | `src/data/`, described by `src/content.config.ts` |
@@ -63,7 +63,7 @@ Everything on the site is an Astro component in `src/components/`, with a `.stor
 
 - Pages only put components together. They have no plain elements, classes or styles.
 - Props are typed. One that chooses a space, a size or a tone takes its options from the tokens (`src/tokens/types.ts`).
-- Styles sit in the component's own file and take every colour, length and time from the tokens. Sizes relative to the text or the screen (`em`, `%`, `fr`) are fine. A value that cannot be a token has a comment that starts with `raw:` and says why.
+- Styles sit in the component's own file and take every color, length and time from the tokens. Sizes relative to the text or the screen (`em`, `%`, `fr`) are fine. A value that cannot be a token has a comment that starts with `raw:` and says why.
 - Media queries only use the widths in the `breakpoint` tokens.
 - Every component has a story, or is listed in the story of the component it is part of.
 

@@ -15,7 +15,7 @@ export const shareCard = {
   address: 'christopherbloom.me'
 };
 
-export const now = "At Knapsack I wear a few hats: technical lead on enterprise sales, running customer experience and services, and still shipping product code. Any given week I'm building demos on a prospect's own components, jumping into customers' repos to get their components, tokens and AI tools into production, and merging features into our own platform. Pretty much all of it gets built with AI coding agents.";
+export const now = "At Knapsack I wear a few hats. I'm the technical lead on enterprise sales and I run customer experience and services, and I still ship product code. Most weeks I'm building demos on a prospect's own components or jumping into a customer's repo to get their design system and AI tools into production. Pretty much all of it gets built with AI coding agents.";
 
 export const ticker = [
   'Forward-deployed engineering',
@@ -177,7 +177,7 @@ export const disciplines = [
   {
     icon: 'agents',
     title: 'Agent-first engineering',
-    text: 'I write the spec, run many Claude Code agents in parallel, and have a separate agent review their work before it merges. It works because I spent two decades writing this kind of code by hand, so I know what good looks like.'
+    text: 'I write the spec, run many Claude Code agents in parallel, and have a separate agent review their work before it merges. It works because I spent two decades writing this kind of code by hand, so I can tell when an agent gets it wrong.'
   },
   {
     icon: 'design-to-code',
@@ -187,7 +187,7 @@ export const disciplines = [
   {
     icon: 'full-stack',
     title: 'Full-stack TypeScript',
-    text: 'Strict TypeScript, front to back. TanStack Start and Next.js as the full-stack frameworks, React in the browser, and Effect, Elysia, Bun, Drizzle and PostgreSQL on the server.'
+    text: "I write strict TypeScript on the front end and the back end, usually React with TanStack Start or Next.js as the full-stack framework. On the server it's Effect, Elysia, Bun, Drizzle and PostgreSQL."
   },
   {
     icon: 'architecture',
