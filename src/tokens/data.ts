@@ -1,8 +1,8 @@
 /** The built tokens as data, for the places a page shows them: the strip of colors in the footer, and a count. */
 import { resolver, type Tokens } from './build/tokens.js';
 
-const light = resolver.apply({ theme: 'light', surface: 'screen' });
-const dark = resolver.apply({ theme: 'dark', surface: 'screen' });
+const light = resolver.apply({ theme: 'light' });
+const dark = resolver.apply({ theme: 'dark' });
 
 type ColorName = Extract<keyof Tokens, `color.${string}`>;
 const colors = Object.keys(light).filter((name): name is ColorName => name.startsWith('color.'));

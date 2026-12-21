@@ -62,7 +62,7 @@ for (const file of components) {
 
 /* ---------- 4. Values, 5. Custom properties ---------- */
 
-const tokens = resolver.apply({ theme: 'light', surface: 'screen' });
+const tokens = resolver.apply({ theme: 'light' });
 const names = Object.keys(tokens);
 const widths = new Set(
   names

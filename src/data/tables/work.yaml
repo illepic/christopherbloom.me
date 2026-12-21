@@ -626,8 +626,8 @@ site-tokens:
     never changes: type, space, sizes and motion. Light and dark each get a file with the same 22
     color names, which is how a Figma collection with two modes works. A resolver file, new in that
     version of the format, lists the modes and says how the files combine. The résumé's sheet of
-    paper is a second set of modes on top of the theme, so the page keeps its print colors in dark
-    mode. Terrazzo reads the resolver and writes the CSS variables, plus a typed module for the pages.
+    paper is a third mode, the light colors with six replaced, so the page keeps its print colors in
+    dark mode. Terrazzo reads the resolver and writes the CSS variables, plus a typed module for the pages.
     The format has no way to say "between this size and that one", so a fluid size is three tokens
     (smallest, largest, how fast it grows) and one line of CSS puts them in a clamp(). The font
     tokens name the typefaces, and Astro loads them.

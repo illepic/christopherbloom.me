@@ -2,7 +2,7 @@
   "$schema": "https://www.designtokens.org/schemas/2025.10/resolver.json",
   "name": "christopherbloom.me",
   "version": "2025.10",
-  "description": "Which token files apply, and when. The theme is light or dark. The surface is the screen, or the sheet of paper the résumé is drawn on.",
+  "description": "Which token files apply, and when. The theme is light, dark or paper. Paper is the sheet the résumé is drawn on.",
   "sets": {
     "base": {
       "description": "Type, space, sizes, motion and layers. The same in every theme.",
@@ -15,7 +15,7 @@
   },
   "modifiers": {
     "theme": {
-      "description": "Two moods from one family of colors.",
+      "description": "Light and dark are two moods from one family of colors. Paper is light with a few colors replaced so that they print well.",
       "contexts": {
         "light": [
           {
@@ -26,21 +26,17 @@
           {
             "$ref": "dark.tokens.json"
           }
-        ]
-      },
-      "default": "light"
-    },
-    "surface": {
-      "description": "Paper changes a few colors so that they print well.",
-      "contexts": {
-        "screen": [],
+        ],
         "paper": [
+          {
+            "$ref": "light.tokens.json"
+          },
           {
             "$ref": "paper.tokens.json"
           }
         ]
       },
-      "default": "screen"
+      "default": "light"
     }
   },
   "resolutionOrder": [
@@ -49,9 +45,6 @@
     },
     {
       "$ref": "#/modifiers/theme"
-    },
-    {
-      "$ref": "#/modifiers/surface"
     }
   ]
 }

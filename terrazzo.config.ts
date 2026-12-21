@@ -1,9 +1,9 @@
 /**
- * Turns the design tokens in `src/tokens` into CSS variables, in `src/styles/tokens.css`.
+ * Turns the design tokens in `src/tokens` into CSS variables (`src/tokens/build/tokens.css`) and a
+ * typed module (`src/tokens/build/tokens.js`).
  *
- * `tokens.resolver.json` says which token files apply in each theme and on each surface.
- * Each entry in `permutations` picks one of those combinations and says which CSS selector
- * it belongs to.
+ * `tokens.resolver.json` says which token files apply in each theme: light, dark or paper.
+ * Each entry in `permutations` picks a theme and says which CSS selector its values belong to.
  */
 import { defineConfig } from '@terrazzo/cli';
 import css from '@terrazzo/plugin-css';
@@ -33,7 +33,7 @@ export default defineConfig({
             `@media (prefers-color-scheme: dark) {\n  :root:not([data-theme="light"]) {\n    ${vars}\n  }\n}\n\n:root[data-theme="dark"] {\n  ${vars}\n}`,
         },
         // Anything drawn as a sheet of paper is light, whatever the theme.
-        { input: { surface: 'paper' }, include: colors, prepare: (vars) => `.paper {\n  color-scheme: light;\n  ${vars}\n}` },
+        { input: { theme: 'paper' }, include: colors, prepare: (vars) => `.paper {\n  color-scheme: light;\n  ${vars}\n}` },
         // Print is always light.
         { input: {}, include: colors, prepare: (vars) => `@media print {\n  :root,\n  :root[data-theme="dark"] {\n    ${vars}\n  }\n}` },
       ],
