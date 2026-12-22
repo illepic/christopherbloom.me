@@ -11,7 +11,7 @@
     "dev": "bun run tokens && astro dev",
     "dev:variants": "bun run tokens && RESUME_VARIANTS=true astro dev",
     "build": "bun run tokens && astro build && bun scripts/check-private.ts dist",
-    "build:storybook": "bun run tokens && storybook build --output-dir storybook-static && rm -f storybook-static/christopher-bloom-resume.pdf && bun scripts/check-private.ts storybook-static",
+    "build:storybook": "bun run tokens && storybook build --output-dir storybook-static && astro sync && rm -f storybook-static/christopher-bloom-resume.pdf && bun scripts/check-private.ts storybook-static",
     "storybook": "bun run tokens && storybook dev --port 6006",
     "preview": "astro preview",
     "check": "bun run tokens && astro check --minimumSeverity warning && bun run check:components",
