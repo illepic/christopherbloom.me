@@ -6,8 +6,8 @@ hero:
   # The words inside [brackets] are set in the brush script.
   title: I build design systems and the tools that [put them to work.]
   lede: >-
-    I'm a Forward-deployed Engineer who works with customers on their design systems. I ship code
-    every day.
+    I'm a Forward-deployed Engineer. I work inside customers' teams to get their design systems built
+    and into production. I ship code every day.
 
 # The picture that goes with a link to the site. It also shows my name and the hero's title.
 share:
