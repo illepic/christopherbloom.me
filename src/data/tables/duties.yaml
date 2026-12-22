@@ -39,7 +39,7 @@ build-speed:
 ai-engagement:
   work: [ai-engagement]
   text: >-
-    Tech lead on an AI design-system engagement at a Fortune Global 500 pharmaceutical company, and
+    Tech lead on an AI design system engagement at a Fortune Global 500 pharmaceutical company, and
     owner of the rollout that connected their design system to AI tools over MCP.
 
 changelog-pipeline:
@@ -125,7 +125,7 @@ wilson-center:
 
 particle:
   work: [particle]
-  text: Top contributor to Particle, an open-source design-system starter (300+ stars).
+  text: Top contributor to Particle, an open-source design system starter (300+ stars).
 
 internship-program:
   work: [internship-program]

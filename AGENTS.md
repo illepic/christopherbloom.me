@@ -36,7 +36,7 @@ The way people talk is uneven. Some sentences run long and some are plain, and a
 - Colloquial. Contractions and everyday words: "a bunch of", "pretty much", "figured out", "nerd out".
 - Not hyper-professional. No phrases from a company bio, like "passionate about", "proven track record" or "best-in-class".
 - Résumé bullets in `src/data/tables/duties.yaml` are the exception. They stay formal.
-- American spelling. "Addon" is one word.
+- American spelling. "Addon" is one word. "Design system" is two words and never hyphenated, also before a noun: "a design system platform".
 - When he gives the wording, use it as given.
 
 ### Say it plainly

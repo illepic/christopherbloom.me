@@ -56,7 +56,7 @@ token-engine:
   outcome:
     headline: In production at Fortune 500 companies
     text: >-
-      Fortune 500 design-system teams run it in production. Converting one customer's 11,000 tokens
+      Fortune 500 design system teams run it in production. Converting one customer's 11,000 tokens
       went from 2,200 ms to 822 ms.
 
 read-only-deploys:
@@ -313,7 +313,7 @@ enterprise-sales:
   areas: [leadership, design-systems]
   tech: [react, web-components, angular, vue, mcp]
   problem: >-
-    An enterprise team wants to see a design-system platform work with its own components before it
+    An enterprise team wants to see a design system platform work with its own components before it
     buys one.
   contribution: I'm the technical lead on enterprise sales.
   approach: >-
@@ -493,7 +493,7 @@ wilson-center:
     text: The site launched successfully, and the internal team was trained in how it was built.
 
 particle:
-  title: Particle, the design-system tool I led at Phase2
+  title: Particle, the design system tool I led at Phase2
   job: phase2
   roles: [phase2-director, phase2-lead, phase2-senior]
   start: 2015

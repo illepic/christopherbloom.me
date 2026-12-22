@@ -12,7 +12,7 @@ export const resume: Resume = {
     { label: 'github.com/illepic', href: 'https://github.com/illepic' }
   ],
   summary: [
-    'Front-end architect and engineering lead with nearly 20 years in web platforms and design systems. At Phase2 I directed a group of more than 20 engineers. At Knapsack, a design-system platform that Fortune 500 teams run in production, I built most of the design-token engine, led the move to a new authentication platform and enterprise single sign-on, and did sales engineering that led directly to revenue.',
+    'Front-end architect and engineering lead with nearly 20 years in web platforms and design systems. At Phase2 I directed a group of more than 20 engineers. At Knapsack, a design system platform that Fortune 500 teams run in production, I built most of the design-token engine, led the move to a new authentication platform and enterprise single sign-on, and did sales engineering that led directly to revenue.',
     'I work agent-first. I write the spec, run many Claude Code agents in parallel, and have a separate agent review their work before it merges. The results are accurate and production-quality because I wrote this kind of code by hand for two decades.',
     'I love this work and I love teaching it. I bring that energy to every team and every demo.'
   ],
@@ -38,7 +38,7 @@ export const resume: Resume = {
     {
       org: 'Knapsack',
       place: 'Portland, Oregon',
-      about: 'Design-system platform for enterprise teams',
+      about: 'Design system platform for enterprise teams',
       period: '2021 to present',
       roles: [
         { title: 'Forward-deployed Engineer', period: '2025 to present' },
@@ -49,7 +49,7 @@ export const resume: Resume = {
           label: 'Technical leadership',
           bullets: [
             "Technical lead on enterprise sales since 2025, with demos on prospects' own components that led directly to revenue. Has also led customer experience and services since 2026.",
-            'Tech lead on an AI design-system engagement at a Fortune Global 500 pharmaceutical company, and owner of the rollout that connected their design system to AI tools over MCP.',
+            'Tech lead on an AI design system engagement at a Fortune Global 500 pharmaceutical company, and owner of the rollout that connected their design system to AI tools over MCP.',
             "Reviewed more than 1,000 of my colleagues' pull requests and mentored engineers on the team."
           ],
           tech: [
@@ -140,7 +140,7 @@ export const resume: Resume = {
           bullets: [
             "Directed a group of more than 20 engineers while staying hands-on, and created the company's first internship program: ten hires in two rounds.",
             'Represented the company on stage at DrupalCon and Decoupled Days.',
-            'Top contributor to Particle, an open-source design-system starter (300+ stars).',
+            'Top contributor to Particle, an open-source design system starter (300+ stars).',
             'Established the Atomic Design approach used across the company to connect design with development.'
           ],
           tech: [

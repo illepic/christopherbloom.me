@@ -49,7 +49,7 @@ export const pieces: WorkPiece[] = [
     steps: [ 'Figma Variables', 'validate', 'collections + modes', 'CSS · SCSS · Less' ],
     outcome: {
       headline: 'In production at Fortune 500 companies',
-      text: "Fortune 500 design-system teams run it in production. Converting one customer's 11,000 tokens went from 2,200 ms to 822 ms."
+      text: "Fortune 500 design system teams run it in production. Converting one customer's 11,000 tokens went from 2,200 ms to 822 ms."
     }
   },
   {
@@ -216,7 +216,7 @@ export const cases: CaseStudy[] = [
       },
       {
         label: 'Outcome',
-        text: "Fortune 500 design-system teams run it in production. Converting one customer's 11,000 tokens went from 2,200 ms to 822 ms."
+        text: "Fortune 500 design system teams run it in production. Converting one customer's 11,000 tokens went from 2,200 ms to 822 ms."
       }
     ],
     flow: [ 'Figma Variables', 'validate', 'collections + modes', 'CSS · SCSS · Less' ],
