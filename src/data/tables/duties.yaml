@@ -163,6 +163,19 @@ colleague-reviews:
   text: >-
     Reviewed more than 1,000 of my colleagues' pull requests and mentored engineers on the team.
 
+agent-standards:
+  job: knapsack
+  text: >-
+    Helped set the team's standards for AI-assisted engineering. Agents coordinate on Vercel Board,
+    shared skills and restrictions limit what they may do, a person approves anything sensitive, and
+    all work passes the same AI review gates.
+
+second-product:
+  job: knapsack
+  text: >-
+    On Knapsack's second product, built checkout and billing on a major online payment processor,
+    the model for teams, roles and permissions, and much of the interface.
+
 agent-first-code:
   job: knapsack
   work: [strict-typescript]

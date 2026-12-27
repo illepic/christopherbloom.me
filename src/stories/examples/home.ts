@@ -72,6 +72,7 @@ export const tech = [
     items: [
       'Claude Code',
       'T3 Code',
+      'Vercel Board',
       'Cursor',
       'Model Context Protocol (MCP)',
       'Anthropic API',
@@ -96,7 +97,10 @@ export const tech = [
       'Multi-brand theming'
     ]
   },
-  { group: 'Identity', items: [ 'Better Auth', 'Auth0', 'SAML', 'OIDC', 'Single sign-on' ] },
+  {
+    group: 'Identity',
+    items: [ 'Better Auth', 'Auth0', 'Microsoft Entra ID', 'SAML', 'OIDC', 'Single sign-on' ]
+  },
   {
     group: 'Testing',
     items: [
@@ -116,6 +120,7 @@ export const tech = [
       'Vercel',
       'Cloudflare',
       'Docker',
+      'Azure DevOps',
       'GitLab',
       'Bitbucket',
       'Netlify',
@@ -137,7 +142,10 @@ export const tech = [
       'jQuery',
       'Drupal',
       'PHP',
-      'Twig'
+      'Twig',
+      'C#',
+      '.NET',
+      'SQL Server'
     ]
   }
 ];

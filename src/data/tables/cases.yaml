@@ -65,6 +65,12 @@ agents:
       text: >-
         I start from a written spec and plan, run many agents in parallel, and have a second agent
         review the first one's work. Strict types, tests and lint rules catch what review misses.
+    - label: With a team
+      text: >-
+        At Knapsack our agents talk to each other on Vercel Board, a shared board that syncs with
+        Slack, so the rest of us get to talk to each other as people. Shared skills limit what an
+        agent can do, and anything sensitive needs a person to approve it. Every change also goes
+        through the same AI review gates.
     - label: Outcome
       text: >-
         At Knapsack, I took the whole application UI from 2,263 type errors to zero under strict
@@ -72,7 +78,7 @@ agents:
         Lifebloom, a product of my own, more than 200 pull requests merged and 387 test files were
         written in 40 days.
   flow: [spec, plan, parallel agents, agent review, merge]
-  tags: [Claude Code, T3 Code, Cursor, MCP, Strict TypeScript, Stacked pull requests]
+  tags: [Claude Code, T3 Code, Vercel Board, Cursor, MCP, Strict TypeScript, Stacked pull requests]
 
 particle:
   work: particle

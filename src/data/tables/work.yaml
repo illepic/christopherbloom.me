@@ -152,6 +152,8 @@ ai-engagement:
     the machine-to-machine access in our enterprise authentication platform and wrote the guide for
     connecting through the gateway. I also wrote the script that moved their content out of Figma,
     and ran working sessions with their developers and their agency to get the first patterns live.
+    We also built a system that turns their Figma designs into code through a strict series of
+    prompts, and handed it to their engineers as their guide for taking the work in-house.
   steps: [AI tool, customer's gateway, authentication platform, Knapsack MCP server, design system]
   outcome:
     headline: Accepted as complete

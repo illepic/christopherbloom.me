@@ -62,7 +62,7 @@ tech:
   - group: AI agents
     items:
       [
-        Claude Code, T3 Code, Cursor, Model Context Protocol (MCP), Anthropic API,
+        Claude Code, T3 Code, Vercel Board, Cursor, Model Context Protocol (MCP), Anthropic API,
         Agent skills and subagents, Vercel eve, Jev,
       ]
   - group: Design systems
@@ -72,7 +72,7 @@ tech:
         Code Connect, Tokens Studio, Style Dictionary, DTCG token format, Multi-brand theming,
       ]
   - group: Identity
-    items: [Better Auth, Auth0, SAML, OIDC, Single sign-on]
+    items: [Better Auth, Auth0, Microsoft Entra ID, SAML, OIDC, Single sign-on]
   - group: Testing
     items:
       [
@@ -82,11 +82,15 @@ tech:
   - group: Delivery
     items:
       [
-        Stacked pull requests, GitHub Actions, Vercel, Cloudflare, Docker, GitLab, Bitbucket,
+        Stacked pull requests, GitHub Actions, Vercel, Cloudflare, Docker, Azure DevOps, GitLab, Bitbucket,
         Netlify, Render, OpenTelemetry, Sentry, PostHog,
       ]
   - group: Before 2021
-    items: [Atomic Design, Pattern Lab, Redux, RxJS, StencilJS, Elm, jQuery, Drupal, PHP, Twig]
+    items:
+      [
+        Atomic Design, Pattern Lab, Redux, RxJS, StencilJS, Elm, jQuery, Drupal, PHP, Twig, 'C#', .NET,
+        SQL Server,
+      ]
 
 # These get a star, and come first in their group.
 starred:

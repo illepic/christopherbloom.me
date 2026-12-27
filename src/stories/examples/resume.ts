@@ -79,8 +79,8 @@ export const resume: Resume = {
             'Vitest',     'Playwright',
             'Hasura',     'Apollo',
             'SAML',       'OIDC',
-            'Zod',        'pnpm',
-            'Vite'
+            'Microsoft Entra ID', 'Zod',
+            'pnpm',       'Vite'
           ]
         },
         {
@@ -92,6 +92,7 @@ export const resume: Resume = {
           tech: [
             'Claude Code',
             'T3 Code',
+            'Vercel Board',
             'Cursor',
             'Anthropic API',
             'MCP',
