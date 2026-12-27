@@ -52,7 +52,6 @@ const slug = (text: string) =>
     .replace(/^(.{1,28})(_.*)?$/, '$1');
 
 const profiles = resume.links.filter((link) => !link.href.includes('christopherbloom.me'));
-const reach = home.reach && { ...home.reach, href: (await getEntry(home.reach.link))!.data.href };
 ---
 
 <SitePage
@@ -133,18 +132,6 @@ const reach = home.reach && { ...home.reach, href: (await getEntry(home.reach.li
           {profiles.map((link) => <Button href={link.href} rel="me">{link.label}</Button>)}
           <Button href="/resume/" tone="teal">Résumé</Button>
         </Cluster>
-        {
-          reach && (
-            <Stack gap="3">
-              <Text>{reach.text}</Text>
-              <Cluster>
-                <Button href={reach.href} tone="teal" rel="me">
-                  {reach.label}
-                </Button>
-              </Cluster>
-            </Stack>
-          )
-        }
         <ContactForm />
       </Section>
     </Page>
