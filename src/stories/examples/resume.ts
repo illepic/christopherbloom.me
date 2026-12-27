@@ -228,7 +228,7 @@ export const resume: Resume = {
       org: 'Omega Business Solutions',
       title: 'Web App Developer and Designer',
       period: '2007 to 2008',
-      note: 'Built web applications in C# and .NET.'
+      note: 'Extended SAP Business One with C#, .NET and SQL Server.'
     }
   ],
   projects: [

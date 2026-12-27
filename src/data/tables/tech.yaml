@@ -15,6 +15,7 @@ better-auth: { name: Better Auth }
 bitbucket: { name: Bitbucket }
 build-performance: { name: Build performance }
 bun: { name: Bun }
+c-sharp: { name: 'C#' }
 casl: { name: CASL }
 chai: { name: Chai }
 claude-code: { name: Claude Code }
@@ -27,6 +28,7 @@ cursor: { name: Cursor }
 design-tokens: { name: Design tokens }
 discord-api: { name: Discord API }
 docker: { name: Docker }
+dot-net: { name: '.NET' }
 drizzle: { name: Drizzle }
 drupal: { name: Drupal }
 effect: { name: Effect }
