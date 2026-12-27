@@ -101,7 +101,7 @@ mac-cosmetics:
   work: [mac-cosmetics]
   text: >-
     maccosmetics.com: as front-end architect, designed and wrote the JavaScript framework that the
-    whole storefront ran on. React and Angular weren't allowed.
+    whole storefront ran on. Third-party frameworks weren't allowed.
 
 jo-malone:
   work: [jo-malone]

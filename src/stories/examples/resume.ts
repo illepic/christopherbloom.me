@@ -158,7 +158,7 @@ export const resume: Resume = {
           label: 'Architecture for commerce and consumer sites',
           bullets: [
             'help.pinterest.com: as lead developer, built the React and Flow front end for a machine-learning search over the Drupal help center, and integrated the search engine, Inbenta. Webby Awards nominee for Best Home Page (2019).',
-            "maccosmetics.com: as front-end architect, designed and wrote the JavaScript framework that the whole storefront ran on. React and Angular weren't allowed.",
+            "maccosmetics.com: as front-end architect, designed and wrote the JavaScript framework that the whole storefront ran on. Third-party frameworks weren't allowed.",
             'esteelauder.com: led the front-end team on its mobile-first rebuild. We built it first as a working prototype made of small components, months before there were servers.',
             'jomalone.com: built the interactive Fragrance Combiner, which ran for six years.',
             "weightwatchers.com: as front-end architect, led the client's CMS team and brought prototypes and A/B tests into their process. One test of a front-page button brought in substantially more revenue."
