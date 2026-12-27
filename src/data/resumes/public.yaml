@@ -17,7 +17,7 @@ strengths:
     full-stack-typescript, web-languages, sales-engineering, teaching,
   ]
 
-facts: [phase2-engineers, internship-hires, talks, colleague-reviews, type-errors, build-time]
+facts: [phase2-engineers, internship-hires, talks, customer-meetings, type-errors, build-time]
 
 # In full, with their duties. Order here is the order on the page.
 jobs:
@@ -59,7 +59,7 @@ jobs:
   - job: phase2
     sections:
       - title: Engineering and thought leadership
-        duties: [phase2-group, conference-stage, particle, atomic-design]
+        duties: [phase2-group, particle, atomic-design]
         tech:
           [
             atomic-design, particle, typescript, react, vue, web-components, tailwind-css,
@@ -88,11 +88,11 @@ jobs:
 earlier: [orchestra, art-institute, omega]
 
 projects:
-  - duty: lifebloom-platform
+  - duty: this-site
     tech:
       [
-        react, tanstack-start, effect, elysia, bun, postgresql, playwright, drizzle, tailwind-css,
-        better-auth, discord-api, shadcn-ui, casl, zod,
+        storybook, w3c-design-tokens, terrazzo, css-variables, astro, typescript, zod, playwright,
+        bun, cloudflare, claude-code,
       ]
   - duty: mush-app
     tech:

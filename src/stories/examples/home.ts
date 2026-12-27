@@ -167,7 +167,7 @@ export const disciplines = [
   {
     icon: 'tokens',
     title: 'Design systems engineering',
-    text: "I built most of Knapsack's design-token engine. I work on component libraries and multi-brand theming in React, web components, Vue and Angular. The site has its own design system too. You can poke around all of it in Storybook."
+    text: "I built most of Knapsack's design token engine. I work on component libraries and multi-brand theming in React, web components, Vue and Angular. The site has its own design system too. You can poke around all of it in Storybook."
   },
   {
     icon: 'leadership',

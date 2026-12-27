@@ -15,7 +15,7 @@ strict-typescript:
 token-engine:
   work: [token-engine]
   text: >-
-    Built most of the platform's design-token engine: output formats, validation, a Tokens Studio
+    Built most of the platform's design token engine: output formats, validation, a Tokens Studio
     parser, and collections and modes that mirror Figma Variables.
 
 read-only-deploys:
@@ -100,8 +100,8 @@ pinterest-help-center:
 mac-cosmetics:
   work: [mac-cosmetics]
   text: >-
-    maccosmetics.com: as front-end architect, wrote a custom JavaScript framework out of necessity.
-    The entire front-end application was built on it.
+    maccosmetics.com: as front-end architect, designed and wrote the JavaScript framework that the
+    whole storefront ran on. React and Angular weren't allowed.
 
 jo-malone:
   work: [jo-malone]
@@ -109,13 +109,16 @@ jo-malone:
 
 estee-lauder:
   work: [estee-lauder]
-  text: "esteelauder.com: led the front-end team that launched its mobile-first rebuild."
+  text: >-
+    esteelauder.com: led the front-end team on its mobile-first rebuild. We built it first as a
+    working prototype made of small components, months before there were servers.
 
 weight-watchers:
   work: [weight-watchers]
   text: >-
-    weightwatchers.com: as front-end architect, led the client's CMS team and brought prototyping
-    into their delivery process.
+    weightwatchers.com: as front-end architect, led the client's CMS team and brought prototypes
+    and A/B tests into their process. One test of a front-page button brought in substantially more
+    revenue.
 
 wilson-center:
   work: [wilson-center]
@@ -143,6 +146,12 @@ lifebloom-platform:
     A live, multi-tenant platform for online gaming communities. I designed its architecture and its
     agent workflow: specs, parallel agents and independent agent review.
 
+this-site:
+  work: [this-site]
+  text: >-
+    My portfolio, built from its own design system: design tokens in the W3C format and more than
+    100 components, each in Storybook in light and dark with its accessibility checks.
+
 mush-app:
   work: [mush-app]
   text: >-
@@ -164,8 +173,8 @@ agent-first-code:
 figma-tools:
   work: [figma-importer, figma-retokenizer]
   text: >-
-    Built Knapsack's Figma Variables importer, and a Figma plugin that re-tokenizes a global apparel
-    brand's variables.
+    Built Knapsack's Figma Variables importer, which reports broken references before export, and a
+    Figma plugin that took a global apparel brand from about 100,000 design tokens to a few thousand.
 
 phase2-group:
   job: phase2

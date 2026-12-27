@@ -32,8 +32,8 @@ export const pieces: WorkPiece[] = [
   },
   {
     id: 'token-engine',
-    title: "Knapsack's design-token engine",
-    name: "Knapsack's design-token engine",
+    title: "Knapsack's design token engine",
+    name: "Knapsack's design token engine",
     where: { id: 'knapsack', label: 'Knapsack' },
     place: 'Knapsack',
     period: '2021 to 2026',
@@ -199,7 +199,7 @@ export const cases: CaseStudy[] = [
     fresh: true
   },
   {
-    title: "Knapsack's design-token engine",
+    title: "Knapsack's design token engine",
     context: 'Knapsack · 2021 to 2026',
     rows: [
       {

@@ -6,7 +6,7 @@ export const One = { args: { level: 1, slots: { default: 'Design systems' } } };
 
 export const Two = { args: { level: 2, slots: { default: 'Selected work' } } };
 
-export const Three = { args: { level: 3, slots: { default: "Knapsack's design-token engine" } } };
+export const Three = { args: { level: 3, slots: { default: "Knapsack's design token engine" } } };
 
 /** The body face in bold, for a heading inside some text. */
 export const Four = { args: { level: 4, slots: { default: 'Technical leadership' } } };

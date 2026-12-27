@@ -36,7 +36,7 @@ strict-typescript:
       stacked pull requests.
 
 token-engine:
-  title: Knapsack's design-token engine
+  title: Knapsack's design token engine
   job: knapsack
   roles: [knapsack-forward-deployed, knapsack-principal]
   start: 2021
@@ -578,6 +578,7 @@ sony-music:
 
 this-site:
   title: This site's design system
+  name: christopherbloom.me
   start: 2026
   areas: [design-systems, front-end, agents]
   tech: [storybook, astro, typescript, design-tokens, playwright, cloudflare, claude-code]

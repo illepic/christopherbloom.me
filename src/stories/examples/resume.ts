@@ -12,7 +12,7 @@ export const resume: Resume = {
     { label: 'github.com/illepic', href: 'https://github.com/illepic' }
   ],
   summary: [
-    'Front-end architect and engineering lead with nearly 20 years in web platforms and design systems. At Phase2 I directed a group of more than 20 engineers. At Knapsack, a design system platform that Fortune 500 teams run in production, I built most of the design-token engine, led the move to a new authentication platform and enterprise single sign-on, and did sales engineering that led directly to revenue.',
+    'Front-end architect and engineering lead with nearly 20 years in web platforms and design systems. At Phase2 I directed a group of more than 20 engineers. At Knapsack, a design system platform that Fortune 500 teams run in production, I built most of the design token engine, led the move to a new authentication platform and enterprise single sign-on, and did sales engineering that led directly to revenue.',
     'I work agent-first. I write the spec, run many Claude Code agents in parallel, and have a separate agent review their work before it merges. The results are accurate and production-quality because I wrote this kind of code by hand for two decades.',
     'I love this work and I love teaching it. I bring that energy to every team and every demo.'
   ],
@@ -30,7 +30,7 @@ export const resume: Resume = {
     { value: '20+', text: 'engineers in the group I led at Phase2' },
     { value: '10', text: 'hires from the internship program I created' },
     { value: '21', text: 'conference and meetup talks' },
-    { value: '1,000+', text: 'pull requests reviewed' },
+    { value: '400+', text: 'meetings with customers and prospects' },
     { value: '2,263 to 0', text: 'type errors in the Knapsack application' },
     { value: '240 s to 5 s', text: 'build time for a Global 500 customer' }
   ],
@@ -67,7 +67,7 @@ export const resume: Resume = {
         {
           label: 'Architecture',
           bullets: [
-            "Built most of the platform's design-token engine: output formats, validation, a Tokens Studio parser, and collections and modes that mirror Figma Variables.",
+            "Built most of the platform's design token engine: output formats, validation, a Tokens Studio parser, and collections and modes that mirror Figma Variables.",
             'Led the move of the entire sign-in system from Firebase Auth to a top enterprise authentication platform, then built single sign-on (SAML, OIDC) on it for every enterprise customer.',
             "Designed and built read-only deploys, so one workspace can serve several fixed versions of a site, even behind a customer's firewall."
           ],
@@ -107,7 +107,7 @@ export const resume: Resume = {
           label: 'Design systems and performance',
           bullets: [
             "Cut a customer's workspace build from 240 seconds to 5, and conversion of their 11,000 design tokens from 2,200 ms to 822 ms.",
-            "Built Knapsack's Figma Variables importer, and a Figma plugin that re-tokenizes a global apparel brand's variables."
+            "Built Knapsack's Figma Variables importer, which reports broken references before export, and a Figma plugin that took a global apparel brand from about 100,000 design tokens to a few thousand."
           ],
           tech: [
             'Figma Variables',
@@ -139,7 +139,6 @@ export const resume: Resume = {
           label: 'Engineering and thought leadership',
           bullets: [
             "Directed a group of more than 20 engineers while staying hands-on, and created the company's first internship program: ten hires in two rounds.",
-            'Represented the company on stage at DrupalCon and Decoupled Days.',
             'Top contributor to Particle, an open-source design system starter (300+ stars).',
             'Established the Atomic Design approach used across the company to connect design with development.'
           ],
@@ -159,10 +158,10 @@ export const resume: Resume = {
           label: 'Architecture for commerce and consumer sites',
           bullets: [
             'help.pinterest.com: as lead developer, built the React and Flow front end for a machine-learning search over the Drupal help center, and integrated the search engine, Inbenta. Webby Awards nominee for Best Home Page (2019).',
-            'maccosmetics.com: as front-end architect, wrote a custom JavaScript framework out of necessity. The entire front-end application was built on it.',
-            'esteelauder.com: led the front-end team that launched its mobile-first rebuild.',
+            "maccosmetics.com: as front-end architect, designed and wrote the JavaScript framework that the whole storefront ran on. React and Angular weren't allowed.",
+            'esteelauder.com: led the front-end team on its mobile-first rebuild. We built it first as a working prototype made of small components, months before there were servers.',
             'jomalone.com: built the interactive Fragrance Combiner, which ran for six years.',
-            "weightwatchers.com: as front-end architect, led the client's CMS team and brought prototyping into their delivery process."
+            "weightwatchers.com: as front-end architect, led the client's CMS team and brought prototypes and A/B tests into their process. One test of a front-page button brought in substantially more revenue."
           ],
           tech: [
             'JavaScript',  'HTML',
@@ -229,17 +228,16 @@ export const resume: Resume = {
   ],
   projects: [
     {
-      name: 'Lifebloom Guild Hosting',
-      link: { label: 'bloom.rocks', href: 'https://bloom.rocks/' },
-      text: 'A live, multi-tenant platform for online gaming communities. I designed its architecture and its agent workflow: specs, parallel agents and independent agent review.',
+      name: 'christopherbloom.me',
+      link: { label: 'storybook.christopherbloom.me', href: 'https://storybook.christopherbloom.me/' },
+      text: 'My portfolio, built from its own design system: design tokens in the W3C format and more than 100 components, each in Storybook in light and dark with its accessibility checks.',
       tech: [
-        'React',        'TanStack Start',
-        'Effect',       'Elysia',
-        'Bun',          'PostgreSQL',
-        'Playwright',   'Drizzle',
-        'Tailwind CSS', 'Better Auth',
-        'Discord API',  'shadcn/ui',
-        'CASL',         'Zod'
+        'Storybook',     'W3C design tokens',
+        'Terrazzo',      'CSS variables',
+        'Astro',         'TypeScript',
+        'Zod',           'Playwright',
+        'Bun',           'Cloudflare',
+        'Claude Code'
       ]
     },
     {

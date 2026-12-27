@@ -19,6 +19,10 @@ colleague-reviews:
   value: 1,000+
   text: pull requests reviewed
 
+customer-meetings:
+  value: 400+
+  text: meetings with customers and prospects
+
 sites-and-apps:
   value: 100+
   text: sites and apps I've worked on
