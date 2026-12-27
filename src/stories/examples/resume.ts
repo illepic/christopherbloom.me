@@ -30,7 +30,7 @@ export const resume: Resume = {
     { value: '20+', text: 'engineers in the group I led at Phase2' },
     { value: '10', text: 'hires from the internship program I created' },
     { value: '21', text: 'conference and meetup talks' },
-    { value: '400+', text: 'meetings with customers and prospects' },
+    { value: '400+', text: 'engagements with customers and prospects' },
     { value: '2,263 to 0', text: 'type errors in the Knapsack application' },
     { value: '240 s to 5 s', text: 'build time for a Global 500 customer' }
   ],
