@@ -7,6 +7,8 @@ anthropic-api: { name: Anthropic API }
 apollo: { name: Apollo }
 astro: { name: Astro }
 atomic-design: { name: Atomic Design }
+azure: { name: Azure }
+azure-devops: { name: Azure DevOps }
 babel: { name: Babel }
 battle-net-api: { name: Battle.net API }
 better-auth: { name: Better Auth }
@@ -30,6 +32,7 @@ drupal: { name: Drupal }
 effect: { name: Effect }
 elm: { name: Elm }
 elysia: { name: Elysia }
+entra-id: { name: Microsoft Entra ID }
 embedded-delivery: { name: Embedded delivery }
 esbuild: { name: esbuild }
 expo: { name: Expo }
