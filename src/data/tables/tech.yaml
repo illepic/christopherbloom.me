@@ -121,5 +121,6 @@ web-standards: { name: Web standards }
 webdriverio: { name: WebdriverIO }
 webpack: { name: webpack }
 websockets: { name: WebSockets }
+windows-wsl: { name: Windows and WSL }
 xstate: { name: XState }
 zod: { name: Zod }
