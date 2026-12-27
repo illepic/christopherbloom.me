@@ -110,6 +110,7 @@ twig: { name: Twig }
 typescript: { name: TypeScript }
 vagrant: { name: Vagrant }
 vercel: { name: Vercel }
+vercel-board: { name: Vercel Board }
 vercel-eve: { name: Vercel eve }
 vite: { name: Vite }
 vitest: { name: Vitest }
