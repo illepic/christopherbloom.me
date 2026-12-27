@@ -27,6 +27,11 @@ sites-and-apps:
   value: 100+
   text: sites and apps I've worked on
 
+agent-pull-requests:
+  value: "264"
+  text: agent pull requests merged in 40 days
+  work: lifebloom-platform
+
 type-errors:
   value: 2,263 to 0
   text: type errors in the Knapsack application
