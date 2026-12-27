@@ -52,6 +52,7 @@ bun run storybook    # local Storybook at http://localhost:6006
 bun run build        # the deployed site, in dist/
 bun run build:storybook   # the deployed Storybook, in storybook-static/
 bun run pdf          # build and print every résumé PDF
+bun run links        # put the versions that have a private address online
 bun run check        # types, and the rules for components
 bun run test         # tests for the contact form's server code
 bun run share        # the picture that goes with a link to the site, public/share.png
@@ -94,6 +95,20 @@ Different readers need a different emphasis: a customer's vendor-vetting team, a
 4. To see it in the browser, run `bun run dev:variants` and open `/resume/<name>/`. Its download button gives the PDF from step 3.
 
 These pages are built only when `RESUME_VARIANTS` is set, which only those two commands do. The deployed site never contains them, and `bun run build` checks that nothing private is in what it built.
+
+## Putting a version online at a private address
+
+A version can have its own page online, at an address nobody can guess: `christopherbloom.me/r/<code>/`.
+
+1. Add a `code` line to the version's file, with at least 16 random lowercase letters and digits. `openssl rand -hex 8` makes one.
+2. Run `bun run pdf`, so the page's download button has the PDF.
+3. Run `bun run links`. It builds the pages on this machine and uploads them to a third Worker, `christopherbloom-links` (`wrangler.links.jsonc`). The first time, run `bunx wrangler login` before it.
+
+To take a page down, remove its `code` line and run `bun run links` again.
+
+The code is the only lock. Anyone who has the address can read the page and pass it on. The pages ask search engines to stay out, and they send no referrer to the sites they link to.
+
+Cloudflare never builds this Worker, because the files it needs are outside git. Its route, `christopherbloom.me/r/*`, runs before the site's own Worker, so the site still answers every other address. `astro.links.config.mjs` puts the pages' scripts and fonts under `/r/` too, and `links/public/.assetsignore` keeps the rest of the build off the Worker.
 
 ## Why the PDF is plain underneath
 

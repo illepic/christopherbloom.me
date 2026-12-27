@@ -30,6 +30,9 @@ src/tokens/build/
 # local PDF build: never committed, never deployed
 .pdf-build/
 
+# local build of the private résumé links: uploaded from this machine, never committed
+.links-build/
+
 # local build of the picture that goes with a link to the site
 .share-build/
 

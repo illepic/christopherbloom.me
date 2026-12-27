@@ -21,6 +21,8 @@
     "pdf": "bun run pdf:build && bun run pdf:print",
     "pdf:build": "bun run tokens && RESUME_VARIANTS=true astro build --outDir .pdf-build",
     "pdf:print": "bun scripts/pdf.ts",
+    "links": "bun run links:build && bunx wrangler deploy --config wrangler.links.jsonc",
+    "links:build": "bun run tokens && RESUME_VARIANTS=true astro build --config astro.links.config.mjs",
     "screens": "bun run build && bun scripts/screenshot.ts",
     "share": "bun run tokens && SHARE_CARD=true astro build --outDir .share-build && bun scripts/share.ts",
     "browser": "playwright-core install chromium",

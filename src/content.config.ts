@@ -263,6 +263,11 @@ const resume = z.strictObject({
   nonprofit: z.array(reference('nonprofit')),
   /** How many Letter pages it should fill. */
   pages: z.number().int().min(1).default(2),
+  /** Puts the version online at /r/<code>/. Long and random, because the code is the only lock. */
+  code: z
+    .string()
+    .regex(/^[a-z0-9]{16,}$/)
+    .optional(),
 });
 
 /** The public résumé. */

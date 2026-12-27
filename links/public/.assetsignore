@@ -1,0 +1,4 @@
+# The build holds the whole site. Only the private pages and the page for a wrong address go online.
+/*
+!/r
+!/404.html
