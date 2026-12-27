@@ -224,7 +224,12 @@ export const resume: Resume = {
       period: '2011 to 2014',
       note: 'Built and taught three courses in web development.'
     },
-    { org: 'Omega Business Solutions', title: 'Web App Developer and Designer', period: '2007 to 2008' }
+    {
+      org: 'Omega Business Solutions',
+      title: 'Web App Developer and Designer',
+      period: '2007 to 2008',
+      note: 'Built web applications in C# and .NET.'
+    }
   ],
   projects: [
     {
