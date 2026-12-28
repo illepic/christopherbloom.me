@@ -3,11 +3,9 @@
 import { getCollection, getEntries, getEntry, render } from 'astro:content';
 import ContactForm from '@components/contact/ContactForm.astro';
 import Button from '@components/controls/Button.astro';
-import ReadMore from '@components/controls/ReadMore.astro';
 import Rows from '@components/display/Rows.astro';
 import Stats from '@components/display/Stats.astro';
 import Cluster from '@components/layout/Cluster.astro';
-import Grid from '@components/layout/Grid.astro';
 import Page from '@components/layout/Page.astro';
 import Section from '@components/layout/Section.astro';
 import Stack from '@components/layout/Stack.astro';
@@ -15,7 +13,6 @@ import CaseStudy from '@components/patterns/CaseStudy.astro';
 import Hero from '@components/patterns/Hero.astro';
 import IconCard from '@components/patterns/IconCard.astro';
 import IconCards from '@components/patterns/IconCards.astro';
-import ProjectCard from '@components/patterns/ProjectCard.astro';
 import TechStack from '@components/patterns/TechStack.astro';
 import TextFile from '@components/patterns/TextFile.astro';
 import Timeline from '@components/patterns/Timeline.astro';
@@ -24,20 +21,17 @@ import Text from '@components/text/Text.astro';
 import Window from '@components/window/Window.astro';
 import SitePage from '@layouts/SitePage.astro';
 import { publicResume } from '@lib/resume';
-import { caseStudy, sideProject } from '@lib/work';
+import { caseStudy } from '@lib/work';
 import { toneAt } from '@tokens/types';
 
 const [{ data: home }] = await getCollection('homePage');
 const [{ data: workPage }] = await getCollection('workPage');
 const resume = await publicResume();
-const [facts, disciplines, community, cases, projects] = await Promise.all([
+const [facts, disciplines, community, cases] = await Promise.all([
   getEntries(home.facts),
   getEntries(home.disciplines).then((entries) => Promise.all(entries.map(async (entry) => ({ ...entry.data, ...(await render(entry)) })))),
   getEntries(home.community),
   getEntries(home.cases).then((entries) => Promise.all(entries.map(caseStudy))),
-  getEntries(home.projects).then((entries) =>
-    Promise.all(entries.map(async (entry) => ({ project: await sideProject(entry), ...(await render(entry)) }))),
-  ),
 ]);
 
 // A file name from a title: whole words, 28 characters at most.
@@ -96,18 +90,6 @@ const profiles = resume.links.filter((link) => !link.href.includes('christopherb
             ))
           }
         </Stack>
-      </Section>
-
-      <Section number="04" title="Side projects" id="projects">
-        <Grid gap="6" gapWide="7" columnGap="6" ragged>
-          {
-            projects.map(({ project, Content }, index) => (
-              <ProjectCard project={project} file={`${slug(project.name)}.exe`} tone={toneAt(index + 1)}>
-                <Content components={{ p: Text, More: ReadMore }} />
-              </ProjectCard>
-            ))
-          }
-        </Grid>
       </Section>
 
       <Section number="05" title="Where I've worked" id="career">

@@ -305,7 +305,6 @@ const homePage = defineCollection({
     tech: z.array(z.strictObject({ group: z.string(), items: z.array(z.string()) })),
     disciplines: z.array(reference('disciplines')),
     cases: z.array(reference('cases')),
-    projects: z.array(reference('projects')),
     community: z.array(reference('community')),
     /** A paragraph each. */
     about: z.array(z.string()),
@@ -323,6 +322,8 @@ const workPage = defineCollection({
     /** The button on the home page that leads here. */
     cta: z.string(),
     pieces: z.array(reference('work')),
+    /** Side projects, shown in full under the pieces. */
+    projects: z.array(reference('projects')),
   }),
 });
 

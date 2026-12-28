@@ -41,3 +41,6 @@ pieces:
   - yacolt-burn
   - wow-addons
   - downfall-site
+
+# Side projects, shown in full under the pieces.
+projects: [lifebloom, mush, yacolt-burn, wow-addons]

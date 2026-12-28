@@ -1,15 +1,26 @@
 ---
-/** Features and projects, each with its outcome. The words are in src/data/pages/work.yaml and src/data/tables/work.yaml. */
-import { getCollection, getEntries } from 'astro:content';
+/** Features and projects, each with its outcome, then the side projects in full. The words are in src/data/pages/work.yaml, src/data/tables/work.yaml and src/data/projects. */
+import { getCollection, getEntries, render } from 'astro:content';
+import ReadMore from '@components/controls/ReadMore.astro';
+import Grid from '@components/layout/Grid.astro';
 import Page from '@components/layout/Page.astro';
+import Section from '@components/layout/Section.astro';
 import Stack from '@components/layout/Stack.astro';
 import PageIntro from '@components/patterns/PageIntro.astro';
+import ProjectCard from '@components/patterns/ProjectCard.astro';
 import WorkExplorer from '@components/patterns/WorkExplorer.astro';
+import Text from '@components/text/Text.astro';
 import SitePage from '@layouts/SitePage.astro';
-import { workPiece } from '@lib/work';
+import { sideProject, workPiece } from '@lib/work';
+import { toneAt } from '@tokens/types';
 
 const [{ data: page }] = await getCollection('workPage');
-const pieces = await Promise.all((await getEntries(page.pieces)).map(workPiece));
+const [pieces, projects] = await Promise.all([
+  getEntries(page.pieces).then((entries) => Promise.all(entries.map(workPiece))),
+  getEntries(page.projects).then((entries) =>
+    Promise.all(entries.map(async (entry) => ({ id: entry.id, project: await sideProject(entry), ...(await render(entry)) }))),
+  ),
+]);
 ---
 
 <SitePage title="Work: Christopher Bloom" description={page.description}>
@@ -17,6 +28,17 @@ const pieces = await Promise.all((await getEntries(page.pieces)).map(workPiece))
     <Stack gap="6">
       <PageIntro title={page.title} text={page.text} />
       <WorkExplorer pieces={pieces} />
+      <Section number="01" title="Side projects" id="projects">
+        <Grid gap="6" gapWide="7" columnGap="6" ragged>
+          {
+            projects.map(({ id, project, Content }, index) => (
+              <ProjectCard project={project} file={`${id}.exe`} tone={toneAt(index + 1)}>
+                <Content components={{ p: Text, More: ReadMore }} />
+              </ProjectCard>
+            ))
+          }
+        </Grid>
+      </Section>
     </Stack>
   </Page>
 </SitePage>
