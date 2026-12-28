@@ -305,7 +305,6 @@ const homePage = defineCollection({
     tech: z.array(z.strictObject({ group: z.string(), items: z.array(z.string()) })),
     disciplines: z.array(reference('disciplines')),
     cases: z.array(reference('cases')),
-    community: z.array(reference('community')),
     /** A paragraph each. */
     about: z.array(z.string()),
   }),
@@ -355,6 +354,8 @@ const aboutPage = defineCollection({
     text: z.string(),
     /** For search engines. */
     description: z.string(),
+    /** Talks, podcasts and mentoring, listed at the end of the page. */
+    community: z.array(reference('community')),
   }),
 });
 

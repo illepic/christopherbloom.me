@@ -3,7 +3,6 @@
 import { getCollection, getEntries, getEntry, render } from 'astro:content';
 import ContactForm from '@components/contact/ContactForm.astro';
 import Button from '@components/controls/Button.astro';
-import Rows from '@components/display/Rows.astro';
 import Stats from '@components/display/Stats.astro';
 import Cluster from '@components/layout/Cluster.astro';
 import Page from '@components/layout/Page.astro';
@@ -26,10 +25,9 @@ import { toneAt } from '@tokens/types';
 const [{ data: home }] = await getCollection('homePage');
 const [{ data: workPage }] = await getCollection('workPage');
 const resume = await publicResume();
-const [facts, disciplines, community, cases] = await Promise.all([
+const [facts, disciplines, cases] = await Promise.all([
   getEntries(home.facts),
   getEntries(home.disciplines).then((entries) => Promise.all(entries.map(async (entry) => ({ ...entry.data, ...(await render(entry)) })))),
-  getEntries(home.community),
   getEntries(home.cases).then((entries) => Promise.all(entries.map(caseStudy))),
 ]);
 
@@ -91,11 +89,7 @@ const profiles = resume.links.filter((link) => !link.href.includes('christopherb
         </Stack>
       </Section>
 
-      <Section number="06" title="Talks, podcasts and mentoring" id="speaking">
-        <Window title="talks_and_teaching.txt" tone="yellow"><Rows items={community.map(({ data }) => data)} loose /></Window>
-      </Section>
-
-      <Section number="07" title="About me" id="about">
+      <Section number="04" title="About me" id="about">
         <Window title="about_me.html" tone="teal" menu><Prose paragraphs={home.about} lead /></Window>
         <Cluster>
           <Button href="/about/">More about me</Button>

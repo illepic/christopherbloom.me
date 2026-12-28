@@ -1,19 +1,33 @@
 ---
 /** More about me than the home page has room for. The words are in src/data/pages/about.mdx. The page only puts components together. */
-import { getCollection, render } from 'astro:content';
+import { getCollection, getEntries, render } from 'astro:content';
+import Button from '@components/controls/Button.astro';
+import Rows from '@components/display/Rows.astro';
+import Cluster from '@components/layout/Cluster.astro';
 import Page from '@components/layout/Page.astro';
+import Section from '@components/layout/Section.astro';
 import PageIntro from '@components/patterns/PageIntro.astro';
 import Text from '@components/text/Text.astro';
+import Window from '@components/window/Window.astro';
 import SitePage from '@layouts/SitePage.astro';
 
 const [entry] = await getCollection('aboutPage');
 const { data: page } = entry;
 const { Content } = await render(entry);
+const community = await getEntries(page.community);
 ---
 
 <SitePage title="About: Christopher Bloom" description={page.description}>
   <Page>
     <PageIntro title={page.title} text={page.text} />
     <Content components={{ p: Text }} />
+    <Section number="06" title="Talks, podcasts and mentoring" id="speaking">
+      <Window title="talks_and_teaching.txt" tone="yellow"><Rows items={community.map(({ data }) => data)} loose /></Window>
+      <Cluster>
+        <Button href="/work/" tone="teal">See my work</Button>
+        <Button href="/resume/">Résumé</Button>
+        <Button href="/#about">Get in touch</Button>
+      </Cluster>
+    </Section>
   </Page>
 </SitePage>
