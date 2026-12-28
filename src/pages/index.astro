@@ -23,7 +23,6 @@ import Timeline from '@components/patterns/Timeline.astro';
 import Prose from '@components/text/Prose.astro';
 import Text from '@components/text/Text.astro';
 import Window from '@components/window/Window.astro';
-import { STORYBOOK_URL } from '@consts';
 import SitePage from '@layouts/SitePage.astro';
 import { publicResume } from '@lib/resume';
 import { caseStudy, sideProject } from '@lib/work';
@@ -64,9 +63,7 @@ const profiles = resume.links.filter((link) => !link.href.includes('christopherb
       <Stack gap="4" gapWide="5">
         <Hero {...home.hero}>
           <Button href="#work" tone="teal">Work</Button>
-          <Button href="/about/">About</Button>
           <Button href="/resume/">Résumé</Button>
-          <Button href={STORYBOOK_URL}>Storybook</Button>
         </Hero>
         <Stats items={facts.map(({ data }) => data)} />
       </Stack>
