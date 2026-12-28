@@ -361,6 +361,19 @@ const aboutPage = defineCollection({
   }),
 });
 
+/** The contact page. The form's own words are in its component. */
+const contactPage = defineCollection({
+  loader: glob({ base: 'src/data/pages', pattern: 'contact.yaml' }),
+  schema: z.strictObject({
+    title: z.string(),
+    text: z.string(),
+    /** For search engines. */
+    description: z.string(),
+    /** The button on other pages that leads here. */
+    cta: z.string(),
+  }),
+});
+
 export const collections = {
   links,
   jobs,
@@ -385,4 +398,5 @@ export const collections = {
   workPage,
   tokensPage,
   aboutPage,
+  contactPage,
 };

@@ -1,0 +1,9 @@
+# The contact page: its own words. The form's are in src/components/contact/ContactForm.astro.
+
+title: Contact me
+text: >-
+  Have a question about my work, or just want to say hi? Drop me a note and I'll get back to you.
+description: >-
+  Send Christopher Bloom a message. It goes to his inbox, and he replies by email.
+# The button on other pages that leads here.
+cta: Contact me

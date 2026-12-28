@@ -1,7 +1,6 @@
 ---
 /** The home page. It only puts components together: every piece of markup and style belongs to one of them. Its words are in src/data/pages/home.yaml. */
 import { getCollection, getEntries, getEntry, render } from 'astro:content';
-import ContactForm from '@components/contact/ContactForm.astro';
 import Button from '@components/controls/Button.astro';
 import Stats from '@components/display/Stats.astro';
 import Cluster from '@components/layout/Cluster.astro';
@@ -24,6 +23,7 @@ import { toneAt } from '@tokens/types';
 
 const [{ data: home }] = await getCollection('homePage');
 const [{ data: workPage }] = await getCollection('workPage');
+const [{ data: contactPage }] = await getCollection('contactPage');
 const resume = await publicResume();
 const [facts, disciplines, cases] = await Promise.all([
   getEntries(home.facts),
@@ -95,8 +95,8 @@ const profiles = resume.links.filter((link) => !link.href.includes('christopherb
           <Button href="/about/">More about me</Button>
           {profiles.map((link) => <Button href={link.href} rel="me">{link.label}</Button>)}
           <Button href="/resume/" tone="teal">Résumé</Button>
+          <Button href="/contact/">{contactPage.cta}</Button>
         </Cluster>
-        <ContactForm />
       </Section>
     </Page>
   </Stack>

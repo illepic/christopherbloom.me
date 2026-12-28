@@ -1,0 +1,20 @@
+---
+/** The contact page: a few words and the form. The words are in src/data/pages/contact.yaml. The page only puts components together. */
+import { getCollection } from 'astro:content';
+import ContactForm from '@components/contact/ContactForm.astro';
+import Page from '@components/layout/Page.astro';
+import Stack from '@components/layout/Stack.astro';
+import PageIntro from '@components/patterns/PageIntro.astro';
+import SitePage from '@layouts/SitePage.astro';
+
+const [{ data: page }] = await getCollection('contactPage');
+---
+
+<SitePage title="Contact: Christopher Bloom" description={page.description}>
+  <Page>
+    <Stack gap="6">
+      <PageIntro title={page.title} text={page.text} />
+      <ContactForm />
+    </Stack>
+  </Page>
+</SitePage>

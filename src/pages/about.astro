@@ -15,6 +15,7 @@ const [entry] = await getCollection('aboutPage');
 const { data: page } = entry;
 const { Content } = await render(entry);
 const community = await getEntries(page.community);
+const [{ data: contactPage }] = await getCollection('contactPage');
 ---
 
 <SitePage title="About: Christopher Bloom" description={page.description}>
@@ -26,7 +27,7 @@ const community = await getEntries(page.community);
       <Cluster>
         <Button href="/work/" tone="teal">See my work</Button>
         <Button href="/resume/">Résumé</Button>
-        <Button href="/#about">Get in touch</Button>
+        <Button href="/contact/">{contactPage.cta}</Button>
       </Cluster>
     </Section>
   </Page>

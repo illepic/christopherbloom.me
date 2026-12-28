@@ -11,7 +11,7 @@ The site is static. This folder is the one exception: a small Cloudflare Worker 
 | `delivery.ts` | Sends the message. Another way of sending means one more function here |
 | `page.ts` | The plain page for a form sent without its script |
 
-The form itself is `src/components/contact/ContactForm.astro`, with `src/scripts/contact-form.ts`.
+The form itself is `src/components/contact/ContactForm.astro`, with `src/scripts/contact-form.ts`. It is on the page at `/contact/`.
 
 ## Turning it on
 
@@ -38,7 +38,7 @@ Until every step is done, visitors see no form. Do the steps in this order.
 
 7. **Send yourself a message** from the live site, and reply to it. If it is not in the inbox, look in spam.
 
-To take the form off the site, delete `PUBLIC_TURNSTILE_SITE_KEY` and build again.
+To take the form off the site, delete `PUBLIC_TURNSTILE_SITE_KEY` and build again. The page at `/contact/` then has its title and nothing under it.
 
 ### Why a subdomain
 
