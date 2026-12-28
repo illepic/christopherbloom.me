@@ -22,57 +22,22 @@ now: >-
   prospect's own components or jumping into a customer's repo to get their design system and AI
   tools into production. Pretty much all of it gets built with AI coding agents.
 
-# The technology list: only things I have shipped with.
+# The technology list: what I use most. Only things I have shipped with.
 tech:
   - group: Languages
-    items: [TypeScript, JavaScript, HTML, CSS, Sass, SQL, Lua]
+    items: [TypeScript]
   - group: Front end
-    items:
-      [
-        React, TanStack Start, TanStack Query, Tailwind CSS, XState, Next.js, Web components, Vue,
-        Angular, shadcn/ui, Astro, Vite, webpack, React Native, Expo,
-      ]
+    items: [React, TanStack Start, TanStack Query, Tailwind CSS, XState]
   - group: Back end
-    items: [Effect, Elysia, Bun, Drizzle, PostgreSQL, Node.js, GraphQL, Apollo, Hasura, Zod]
+    items: [Effect, Elysia, Bun, Drizzle, PostgreSQL]
   - group: AI agents
-    items:
-      [
-        Claude Code, T3 Code, Vercel Board, Cursor, Model Context Protocol (MCP), Anthropic API,
-        Agent skills and subagents, Vercel eve, Jev,
-      ]
+    items: [Claude Code]
   - group: Design systems
-    items:
-      [
-        Design tokens, Figma Variables, Storybook, Figma Plugin API, Figma REST API, Figma MCP,
-        Code Connect, Tokens Studio, Style Dictionary, DTCG token format, Multi-brand theming,
-      ]
+    items: [Design tokens, Figma Variables]
   - group: Identity
-    items: [Better Auth, Auth0, Microsoft Entra ID, SAML, OIDC, Single sign-on]
+    items: [Better Auth]
   - group: Testing
-    items:
-      [
-        Playwright, Vitest, React Testing Library, Accessibility testing (axe), Strict TypeScript,
-        Biome,
-      ]
-  - group: Delivery
-    items:
-      [
-        Stacked pull requests, GitHub Actions, Vercel, Cloudflare, Docker, Azure DevOps, GitLab, Bitbucket,
-        Netlify, Render, OpenTelemetry, Sentry, PostHog,
-      ]
-  - group: Before 2021
-    items:
-      [
-        Atomic Design, Pattern Lab, Redux, RxJS, StencilJS, Elm, jQuery, Drupal, PHP, Twig, 'C#', .NET,
-        SQL Server,
-      ]
-
-# These get a star, and come first in their group.
-starred:
-  [
-    TypeScript, React, TanStack Start, TanStack Query, Tailwind CSS, XState, Design tokens,
-    Figma Variables, Claude Code, Effect, Elysia, Bun, Drizzle, PostgreSQL, Better Auth, Playwright,
-  ]
+    items: [Playwright]
 
 disciplines: [design-systems, leadership, agent-first, design-to-code, full-stack, architecture]
 

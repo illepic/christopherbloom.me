@@ -303,8 +303,6 @@ const homePage = defineCollection({
     now: z.string(),
     /** Only things I have shipped with. */
     tech: z.array(z.strictObject({ group: z.string(), items: z.array(z.string()) })),
-    /** These get a star, and come first in their group. */
-    starred: z.array(z.string()),
     disciplines: z.array(reference('disciplines')),
     cases: z.array(reference('cases')),
     projects: z.array(reference('projects')),
