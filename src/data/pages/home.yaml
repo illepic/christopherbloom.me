@@ -42,9 +42,8 @@ tech:
   - group: Design systems
     items:
       [
-        Design tokens, Figma Variables, knapsack.cloud, Storybook, Figma Plugin and REST APIs,
-        Figma MCP,
-        Code Connect, Tokens Studio, Style Dictionary, DTCG token format, Multi-brand theming,
+        Design tokens, Figma Variables, knapsack.cloud, Storybook, Multi-brand theming,
+        Figma Plugin and REST APIs, Figma MCP, Tokens Studio, Style Dictionary, DTCG token format,
       ]
   - group: Identity
     items: [Better Auth, Auth0, Microsoft Entra ID, SAML, OIDC, Single sign-on]
