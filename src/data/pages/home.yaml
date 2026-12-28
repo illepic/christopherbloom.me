@@ -42,7 +42,8 @@ tech:
   - group: Design systems
     items:
       [
-        Design tokens, Figma Variables, Storybook, Figma Plugin and REST APIs, Figma MCP,
+        Design tokens, Figma Variables, knapsack.cloud, Storybook, Figma Plugin and REST APIs,
+        Figma MCP,
         Code Connect, Tokens Studio, Style Dictionary, DTCG token format, Multi-brand theming,
       ]
   - group: Identity
@@ -70,7 +71,7 @@ tech:
 starred:
   [
     TypeScript, React, TanStack Start, TanStack Query, Tailwind CSS, XState, Design tokens,
-    Figma Variables, Claude Code, Effect, Elysia, Bun, Drizzle, PostgreSQL, Better Auth, Playwright,
+    Figma Variables, knapsack.cloud, Claude Code, Effect, Elysia, Bun, Drizzle, PostgreSQL, Better Auth, Playwright,
   ]
 
 disciplines: [design-systems, leadership, agent-first, design-to-code, full-stack, architecture]
