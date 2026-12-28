@@ -300,8 +300,6 @@ const homePage = defineCollection({
     /** The picture that goes with a link to the site. */
     share: z.strictObject({ subject: z.string(), address: z.string() }),
     facts: z.array(reference('facts')),
-    /** Words that scroll past under the hero: skills and technologies. No employers, clients or projects. */
-    ticker: z.array(z.string()),
     now: z.string(),
     /** Only things I have shipped with. */
     tech: z.array(z.strictObject({ group: z.string(), items: z.array(z.string()) })),

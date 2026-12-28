@@ -16,31 +16,6 @@ share:
 
 facts: [phase2-engineers, customer-engagements, years-building]
 
-# Words that scroll past under the hero: skills mixed with technologies. No employers, clients or projects.
-ticker:
-  - Forward-deployed engineering
-  - React
-  - Design systems
-  - Claude Code
-  - Agent-first engineering
-  - TanStack Start
-  - Design tokens
-  - MCP
-  - Enterprise single sign-on
-  - Full-stack TypeScript
-  - Figma Variables
-  - Multi-tenant architecture
-  - T3 Code
-  - Custom Figma plugins
-  - Effect
-  - Design systems for AI
-  - Web components
-  - Front-end architecture
-  - PostgreSQL
-  - Sales engineering
-  - Astro
-  - Teaching and mentoring
-
 now: >-
   At Knapsack I wear a few hats. I'm the technical lead on enterprise sales and I run customer
   experience and services, and I still ship product code. Most weeks I'm building demos on a
