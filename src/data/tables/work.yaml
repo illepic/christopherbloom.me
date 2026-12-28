@@ -99,11 +99,12 @@ single-sign-on:
     I led both parts: the move from Firebase Auth to a top enterprise authentication platform, and
     single sign-on on top of it.
   approach: >-
-    I compared SAML and OIDC, built a working prototype, and wrote the migration plan before we
-    moved anyone. With every user on the new platform, I built single sign-on. People type their
+    I compared SAML and OIDC, built a working prototype, and wrote the migration plan before we moved anyone. We built an entire parallel sign-in flow right
+    next to Firebase while we prepared, and the cutover was seamless. With every user on the new
+    platform, I built single sign-on. People type their
     email first, and the login page sends them to their own company's identity provider. Then I set
     it up with each customer's identity team.
-  steps: [Firebase Auth, enterprise platform, SAML + OIDC, customer by customer]
+  steps: [Firebase Auth, parallel sign-in flow, cutover, single sign-on, customer by customer]
   outcome:
     headline: Every enterprise customer uses it
 
@@ -393,9 +394,10 @@ mac-cosmetics:
   approach: >-
     I worked out an object-oriented way to build the storefront in JavaScript, with only those three
     small libraries to help. It read the API, drew dozens or hundreds of products on a page, and kept everything in step as people
-    browsed, filtered, and bought. This
-    was years before AI tools, so you really had to know JavaScript all the way down.
-  steps: [their API, my JavaScript objects, product pages, cart]
+    browsed, filtered, and bought. This was years before AI tools, so you really had to know JavaScript all the way down. The whole
+    front-end and theming team worked in Pattern Lab for months before the real application
+    existed, and that made the launch much faster.
+  steps: [Pattern Lab prototype, my JavaScript framework, application arrives, match the HTML, launch]
   outcome:
     headline: All of maccosmetics.com ran on it
     text: >-
@@ -419,7 +421,9 @@ jo-malone:
   approach: >-
     I wrote a small event-driven JavaScript framework for it. When someone picked a fragrance, it
     called Jo Malone's e-commerce back end and updated only the parts of the page that had changed.
-  steps: [pick a fragrance, event, API call, the page updates]
+    We built it first in Pattern Lab, months before there was hosting for the real site. Once
+    the application was up, we only had to make its HTML line up with the prototype.
+  steps: [Pattern Lab prototype, Fragrance Combiner, hosting arrives, match the Drupal HTML, live]
   outcome:
     headline: In use for six years
     text: >-
@@ -440,10 +444,11 @@ estee-lauder:
   contribution: I was a senior front-end developer, and I led the front-end team.
   approach: >-
     We talked them into trying Atomic Design: build small components once, as a design system, and
-    reuse them on every page. Then we built the entire front end as a standalone prototype, with no
-    Drupal at all. When the servers were finally ready, we applied the finished components to
-    Drupal.
-  steps: [small components, standalone prototype, Drupal, launch]
+    reuse them on every page. Then the whole front-end and theming team built the entire front end as a standalone prototype
+    in Pattern Lab, with no Drupal at all. When the servers were finally ready, applying the
+    styles and JavaScript from the prototype was as simple as making sure Drupal's HTML lined up
+    with it.
+  steps: [small components, Pattern Lab prototype, servers arrive, match the Drupal HTML, launch]
   outcome:
     headline: Months of work done before the servers existed
     text: >-
@@ -648,11 +653,12 @@ lifebloom-platform:
     it under my direction, in Claude Code and T3 Code, with some work done by local Qwen models.
   approach: >-
     Discord is the only way to sign in. Your server membership and roles decide what you can see and
-    do on the site, and Battle.net confirms which characters are yours. It's one
+    do on the site, and Battle.net confirms which characters are yours. Together the two make a guild claim, which
+    gives every member of the guild their rights on the new site. It's one
     full-stack TanStack Start app, rendered on the server, with Elysia as the whole API and
     shadcn/ui for the interface. A second agent reviews each pull request before
     I merge it.
-  steps: [Discord sign-in, roles and permissions, Battle.net characters, guild site]
+  steps: [Discord OAuth, Battle.net OAuth, guild claim, members get their access]
   outcome:
     headline: Live, with many guilds on it
     text: >-
@@ -682,7 +688,7 @@ mush-app:
     Start app with an Elysia API, and a lot of it is maps: trail data in PostGIS, drawn with
     MapLibre, next to several outside APIs. The web app and the native app I'm building share the
     same logic.
-  steps: [vehicles, racks, bikes, who drives where]
+  steps: [sign in, "add your vehicle, rack, and bikes", sign up for a ride, offer your seats and rack spaces, friends ride with you]
   outcome:
     headline: Popular with riders in two states
     text: A lot of mountain bikers in Washington and Oregon use it to plan their group rides.
