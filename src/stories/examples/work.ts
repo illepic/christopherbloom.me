@@ -45,7 +45,7 @@ export const pieces: WorkPiece[] = [
     tech: [ 'TypeScript', 'Design tokens', 'Tokens Studio', 'GraphQL' ],
     problem: 'A big design system has thousands of tokens across brands and light and dark modes. Designers keep them in Figma and engineers use them in code, so the two copies drift apart.',
     contribution: 'I built most of the token engine over five years: output formats, validation, the Tokens Studio parser, and collections and modes.',
-    approach: 'Its collections and modes mirror Figma Variables, so designers and engineers work with the same structure. It checks every token, then writes CSS, SCSS and Less.',
+    approach: 'Its collections and modes mirror Figma Variables, so designers and engineers work with the same structure. It checks every token, then writes CSS, SCSS, and Less.',
     steps: [ 'Figma Variables', 'validate', 'collections + modes', 'CSS · SCSS · Less' ],
     outcome: {
       headline: 'In production at Fortune 500 companies',
@@ -54,8 +54,8 @@ export const pieces: WorkPiece[] = [
   },
   {
     id: 'read-only-deploys',
-    title: 'Read-only deploys: live, test and draft sites from one workspace',
-    name: 'Read-only deploys: live, test and draft sites from one workspace',
+    title: 'Read-only deploys: live, test, and draft sites from one workspace',
+    name: 'Read-only deploys: live, test, and draft sites from one workspace',
     where: { id: 'knapsack', label: 'Knapsack' },
     place: 'Knapsack',
     period: '2026',
@@ -63,7 +63,7 @@ export const pieces: WorkPiece[] = [
     tech: [ 'TypeScript', 'Next.js', 'GraphQL', 'PostgreSQL', 'Hasura', 'Zod', 'Playwright' ],
     problem: 'Customers used to keep a second copy of everything just to preview a change. Our software was made to run one site on a single server, which the customer looks after. A large enterprise customer needed it to do more than that.',
     contribution: 'I proposed the feature from what customers needed, planned and designed it, and built nearly all of it.',
-    approach: 'I made our software multi-tenant. Now one workspace runs the live site, the test site and the draft side by side, each at its own address, and only the draft can be edited. I worked through every layer: the database, the API, page loading, address checks and end-to-end tests.',
+    approach: 'I made our software multi-tenant. Now one workspace runs the live site, the test site, and the draft side by side, each at its own address, and only the draft can be edited. I worked through every layer: the database, the API, page loading, address checks, and end-to-end tests.',
     steps: [ 'one workspace', 'draft', 'test site', 'live site' ],
     outcome: {
       headline: 'Live 11 weeks after kickoff',
@@ -100,7 +100,7 @@ export const pieces: WorkPiece[] = [
     tech: [ 'Drupal', 'PHP', 'Photoshop', 'JavaScript', 'CSS', 'Sass', 'jQuery', 'MySQL' ],
     problem: "Sony Music's artists each needed a site of their own, and new ones kept coming. Every design was a custom one from Sony's own artists, and it arrived as a Photoshop file.",
     contribution: 'I was the main liaison to Sony Music. I also led the theming teams on the larger sites and coordinated quality assurance.',
-    approach: 'We sliced up each Photoshop file and built it as a custom Drupal 6 theme: the HTML, CSS and JavaScript, and the PHP templates.',
+    approach: 'We sliced up each Photoshop file and built it as a custom Drupal 6 theme: the HTML, CSS, and JavaScript, and the PHP templates.',
     steps: [ 'Photoshop file', 'HTML and CSS', 'Drupal theme', 'launch' ],
     sites: [
       'michaeljackson.com',
@@ -137,7 +137,7 @@ export const pieces: WorkPiece[] = [
     areas: [ { id: 'leadership', label: 'Leadership and teaching' } ],
     tech: [],
     problem: "Graduates of coding bootcamps had the skills, but they didn't have real client work to show for it.",
-    contribution: 'I created the program and led it. I designed the coding curriculum, the reviews and the way interns were managed, and I taught nearly all of the technical training.',
+    contribution: 'I created the program and led it. I designed the coding curriculum, the reviews, and the way interns were managed, and I taught nearly all of the technical training.',
     approach: 'We partnered with Epicodus, a coding school in Portland, and interviewed its graduates for a 16-week paid internship. Interns learned our tools and our process, and I worked hard to get them onto real client projects.',
     steps: [ 'interview', '16 weeks paid', 'client work', 'hired' ],
     outcome: {
@@ -159,11 +159,11 @@ export const cases: CaseStudy[] = [
       },
       {
         label: 'My role',
-        text: 'I set the direction, the rules and the look, and directed the coding agents that wrote the code.'
+        text: 'I set the direction, the rules, and the look, and directed the coding agents that wrote the code.'
       },
       {
         label: 'Approach',
-        text: "One file of design tokens, in the W3C community format, holds every color, size, space and speed. Components are built from the tokens, and patterns are built from components. Pages only use components and patterns. Each component is in Storybook, in light and dark, next to its accessibility checks. Storybook renders the same files the site uses, so the two can't drift apart. One command checks the rules: it fails if a page has markup of its own, if a style skips the tokens, or if a component has no story."
+        text: "One file of design tokens, in the W3C community format, holds every color, size, space, and speed. Components are built from the tokens, and patterns are built from components. Pages only use components and patterns. Each component is in Storybook, in light and dark, next to its accessibility checks. Storybook renders the same files the site uses, so the two can't drift apart. One command checks the rules: it fails if a page has markup of its own, if a style skips the tokens, or if a component has no story."
       },
       {
         label: 'Outcome',
@@ -212,7 +212,7 @@ export const cases: CaseStudy[] = [
       },
       {
         label: 'Approach',
-        text: 'Its collections and modes mirror Figma Variables, so designers and engineers work with the same structure. It checks every token, then writes CSS, SCSS and Less.'
+        text: 'Its collections and modes mirror Figma Variables, so designers and engineers work with the same structure. It checks every token, then writes CSS, SCSS, and Less.'
       },
       {
         label: 'Outcome',
@@ -224,7 +224,7 @@ export const cases: CaseStudy[] = [
     pictures: [
       {
         src: knapsackThemeTable,
-        alt: 'The theme collection in Knapsack: a table of variables with a column each for arcadiaLight, arcadiaDark, basisLight, basisDark and Knapsack. The rows are grouped into action, background, brand and text. The action color points to brand.color in every column, and its swatch is purple, orange or red depending on the brand',
+        alt: 'The theme collection in Knapsack: a table of variables with a column each for arcadiaLight, arcadiaDark, basisLight, basisDark, and Knapsack. The rows are grouped into action, background, brand, and text. The action color points to brand.color in every column, and its swatch is purple, orange, or red depending on the brand',
         caption: "Five themes in Knapsack's demo. The action color points to the brand color, so it follows each brand."
       },
       {
@@ -249,7 +249,7 @@ export const cases: CaseStudy[] = [
       },
       {
         label: 'Approach',
-        text: 'I wrote a custom Figma plugin just for this customer. It runs inside Figma, lists every variable the design uses, and then removes, merges and simplifies them and points the design at the new set. I tested it on their real file, working with their designer every day.'
+        text: 'I wrote a custom Figma plugin just for this customer. It runs inside Figma, lists every variable the design uses, and then removes, merges, and simplifies them and points the design at the new set. I tested it on their real file, working with their designer every day.'
       },
       {
         label: 'Outcome',
@@ -268,8 +268,8 @@ export const projects: (SideProject & { text: string[] })[] = [
     link: { label: 'mush.bike', href: 'https://mush.bike/' },
     kind: 'Group rides and shuttles for mountain bikers',
     text: [
-      "Mush is where mountain bikers in Washington and Oregon plan group rides. You add your vehicle, rack and bike once. When you RSVP to a ride, Mush works out the shuttle: who drives, whose bike goes on which rack, and how many seats are left. It's a fully featured web app, with event chat, trail maps and trail work parties.",
-      "It started in 2025 as an app called Shuttle, on Next.js, tRPC and Prisma. In 2026 I rebuilt it on Bun, TanStack Start, Elysia, Drizzle and Effect, with PostGIS for the trail maps. XState machines run the chat, RSVP and planning flows. I'm building a native app in Expo too, and it shares those machines with the web app. One package generates the mobile theme from the web stylesheet, so the two stay in step.",
+      "Mush is where mountain bikers in Washington and Oregon plan group rides. You add your vehicle, rack, and bike once. When you RSVP to a ride, Mush works out the shuttle: who drives, whose bike goes on which rack, and how many seats are left. It's a fully featured web app, with event chat, trail maps, and trail work parties.",
+      "It started in 2025 as an app called Shuttle, on Next.js, tRPC, and Prisma. In 2026 I rebuilt it on Bun, TanStack Start, Elysia, Drizzle, and Effect, with PostGIS for the trail maps. XState machines run the chat, RSVP, and planning flows. I'm building a native app in Expo too, and it shares those machines with the web app. One package generates the mobile theme from the web stylesheet, so the two stay in step.",
       'I wrote most of the first month of the rebuild by hand. By July, coding agents were writing nearly all of it under my direction.'
     ],
     stack: [
@@ -287,13 +287,13 @@ export const projects: (SideProject & { text: string[] })[] = [
     pictures: [
       {
         src: mush,
-        alt: 'The Post Canyon page in Mush, in dark mode: a relief map with green, blue and black trails winding through the hills, and markers for each parking area',
+        alt: 'The Post Canyon page in Mush, in dark mode: a relief map with green, blue, and black trails winding through the hills, and markers for each parking area',
         caption: 'The trails at Post Canyon, near Hood River, and where to park.'
       },
       {
         src: mushDashboard,
-        alt: 'The Mush dashboard in dark mode: a greeting, the next rides, recent activity, a count of bikes, vehicles and racks, and a list of riding friends',
-        caption: 'The dashboard: your next rides, your gear and your crew. The names of the crew are made up.'
+        alt: 'The Mush dashboard in dark mode: a greeting, the next rides, recent activity, a count of bikes, vehicles, and racks, and a list of riding friends',
+        caption: 'The dashboard: your next rides, your gear, and your crew. The names of the crew are made up.'
       }
     ],
     featured: true

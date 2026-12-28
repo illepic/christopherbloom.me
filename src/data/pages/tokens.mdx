@@ -5,7 +5,7 @@
 
 title: This site's design tokens
 text: >-
-  Every color, size, space and typeface on this site is a design token. They're kept
+  Every color, size, space, and typeface on this site is a design token. They're kept
   in the Design Tokens Community Group format and built with Terrazzo.
 description: >-
   How christopherbloom.me keeps its design tokens: the Design Tokens Community Group format with a
@@ -14,7 +14,7 @@ description: >-
 # What each figure at the top counts.
 stats:
   tokens: design tokens
-  themes: 'themes: light, dark and paper'
+  themes: 'themes: light, dark, and paper'
   colors: colors, with a value in each theme
   files: JSON files in the standard format
   uses: times a component uses a token
@@ -99,7 +99,7 @@ The tokens are in four JSON files, in the [Design Tokens Community Group](https:
 <Grid columns={2} gapWide="6" ragged>
   <Window title="base.tokens.json" tone="purple">
     <Stack gap="4">
-      <Text>{countIn(base)} tokens that are the same in every theme: type, space, borders, sizes, motion, layers and breakpoints.</Text>
+      <Text>{countIn(base)} tokens that are the same in every theme: type, space, borders, sizes, motion, layers, and breakpoints.</Text>
       <CodeBlock lang="json" code={excerpt(base, 'size', ['$type', 'page'])} />
     </Stack>
   </Window>
@@ -136,11 +136,11 @@ The tokens are in four JSON files, in the [Design Tokens Community Group](https:
 
 </Section>
 
-<Section number="03" title="Light, dark and paper" id="modes">
+<Section number="03" title="Light, dark, and paper" id="modes">
 
 <Note>
 
-This part is modeled on Figma Variables. In Figma, a collection has modes, and every variable has a value in each mode. Here the collection is color and the modes are light, dark and paper.
+This part is modeled on Figma Variables. In Figma, a collection has modes, and every variable has a value in each mode. Here the collection is color and the modes are light, dark, and paper.
 
 In Figma you can set a mode on any frame, and everything inside it uses that mode. `data-theme` does the same thing here, on any element. Try it on this frame.
 
@@ -229,7 +229,7 @@ Paper is the light theme with six colors changed so it prints well. My [résumé
 
     The format has one value per token, so it can't describe a size that scales between a minimum and a maximum.
 
-    So each fluid size is three tokens: a minimum, a maximum and a growth rate. One line of CSS combines them with `clamp()`.
+    So each fluid size is three tokens: a minimum, a maximum, and a growth rate. One line of CSS combines them with `clamp()`.
 
     </Note>
     <CodeBlock file="src/styles/global.css" lang="css" code={rulesThatSet('--font-size-h1', globalCss)} />

@@ -21,7 +21,7 @@ const community = await getEntries(page.community);
   <Page>
     <PageIntro title={page.title} text={page.text} />
     <Content components={{ p: Text }} />
-    <Section number="06" title="Talks, podcasts and mentoring" id="speaking">
+    <Section number="06" title="Talks, podcasts, and mentoring" id="speaking">
       <Window title="talks_and_teaching.txt" tone="yellow"><Rows items={community.map(({ data }) => data)} loose /></Window>
       <Cluster>
         <Button href="/work/" tone="teal">See my work</Button>

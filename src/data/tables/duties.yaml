@@ -45,7 +45,7 @@ ai-engagement:
 changelog-pipeline:
   work: [changelog-pipeline]
   text: >-
-    Wrote Knapsack's changelog pipeline on the Anthropic API, with draft, style and review stages
+    Wrote Knapsack's changelog pipeline on the Anthropic API, with draft, style, and review stages
     and schema-checked output.
 
 figma-importer:
@@ -138,13 +138,13 @@ sony-music:
   work: [sony-music]
   text: >-
     Main liaison to Sony Music for dozens of artist sites, including michaeljackson.com,
-    whitneyhouston.com, ozzy.com, kingsofleon.com and avrillavigne.com.
+    whitneyhouston.com, ozzy.com, kingsofleon.com, and avrillavigne.com.
 
 lifebloom-platform:
   work: [lifebloom-platform]
   text: >-
     A live, multi-tenant platform for online gaming communities. I designed its architecture and its
-    agent workflow: specs, parallel agents and independent agent review.
+    agent workflow: specs, parallel agents, and independent agent review.
 
 this-site:
   work: [this-site]
@@ -174,7 +174,7 @@ second-product:
   job: knapsack
   text: >-
     On Knapsack's second product, built checkout and billing on a major online payment processor,
-    the model for teams, roles and permissions, and much of the interface.
+    the model for teams, roles, and permissions, and much of the interface.
 
 agent-first-code:
   job: knapsack
@@ -214,7 +214,7 @@ theming-teams:
 
 custom-themes:
   job: superstar
-  text: Built custom themes end to end, from HTML, CSS and JavaScript to PHP templates.
+  text: Built custom themes end to end, from HTML, CSS, and JavaScript to PHP templates.
 
 business-growth:
   job: superstar

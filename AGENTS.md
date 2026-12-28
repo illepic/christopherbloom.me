@@ -49,7 +49,8 @@ The way people talk is uneven. Some sentences run long and some are plain, and a
 - No sentence that announces what the page is about to do ("This page walks through…").
 - Nothing acts like a person. A component does not "ask for" a token, and a résumé does not "wear" a theme.
 - No slogans or sayings.
-- No long dashes. Use a comma, a colon or two sentences.
+- No long dashes. Use a comma, a colon, or two sentences.
+- Use the Oxford comma in a list of three or more: "subject, place, or technology". A pair takes none: "design and engineering".
 
 ### Lines that were rewritten
 

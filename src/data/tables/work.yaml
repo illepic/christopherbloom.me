@@ -51,7 +51,7 @@ token-engine:
     parser, and collections and modes.
   approach: >-
     Its collections and modes mirror Figma Variables, so designers and engineers work with the same
-    structure. It checks every token, then writes CSS, SCSS and Less.
+    structure. It checks every token, then writes CSS, SCSS, and Less.
   steps: [Figma Variables, validate, collections + modes, CSS · SCSS · Less]
   outcome:
     headline: In production at Fortune 500 companies
@@ -60,7 +60,7 @@ token-engine:
       went from 2,200 ms to 822 ms.
 
 read-only-deploys:
-  title: "Read-only deploys: live, test and draft sites from one workspace"
+  title: "Read-only deploys: live, test, and draft sites from one workspace"
   job: knapsack
   roles: [knapsack-forward-deployed]
   start: 2026
@@ -74,9 +74,9 @@ read-only-deploys:
     I proposed the feature from what customers needed, planned and designed it, and built nearly all
     of it.
   approach: >-
-    I made our software multi-tenant. Now one workspace runs the live site, the test site and the
+    I made our software multi-tenant. Now one workspace runs the live site, the test site, and the
     draft side by side, each at its own address, and only the draft can be edited. I worked through
-    every layer: the database, the API, page loading, address checks and end-to-end tests.
+    every layer: the database, the API, page loading, address checks, and end-to-end tests.
   steps: [one workspace, draft, test site, live site]
   outcome:
     headline: Live 11 weeks after kickoff
@@ -225,7 +225,7 @@ customer-documents:
       playwright,
     ]
   problem: >-
-    Sales and customer teams need account plans, playbooks, battlecards and assessments for each
+    Sales and customer teams need account plans, playbooks, battlecards, and assessments for each
     account. Ours were separate HTML files, and each one took hours to make.
   contribution: I created Enable and built the application. A colleague wrote much of the content.
   approach: >-
@@ -273,7 +273,7 @@ prop-inference:
     Knapsack reads a customer's TypeScript to document the props of each component. The code that
     did it was old, and it was fine until enterprise customers showed up with way more code. On a
     site with 84 demos, that one step took about 90 seconds.
-  contribution: I led the investigation, found the cause and fixed it.
+  contribution: I led the investigation, found the cause, and fixed it.
   approach: >-
     I used AI agents to trace the logic through our parsers, step by step, and find where the time
     went. The parsers were reading the same libraries again for every component. Now each library is
@@ -295,7 +295,7 @@ hosting-upgrade:
     Some enterprise customers run Knapsack on their own hardware, inside their own network. The
     other sites are ours to look after, and we run them on Heroku. The version of Heroku under them
     shuts down in April 2027, so they needed a major upgrade, and quickly.
-  contribution: I led the upgrade. I audited every site, wrote the runbook and did the rebuilds.
+  contribution: I led the upgrade. I audited every site, wrote the runbook, and did the rebuilds.
   approach: >-
     I upgraded each site in place, by rebuilding the exact commit it was already running. Where that
     could change how a site behaved, I built it on both versions first and compared the files and
@@ -341,7 +341,7 @@ figma-retokenizer:
     on the plugin and shaped the result by hand.
   approach: >-
     I wrote a custom Figma plugin just for this customer. It runs inside Figma, lists every variable
-    the design uses, and then removes, merges and simplifies them and points the design at the new
+    the design uses, and then removes, merges, and simplifies them and points the design at the new
     set. I tested it on their real file, working with their designer every day.
   steps: [list every variable, remove duplicates, restructure, point the design at the new set]
   outcome:
@@ -385,7 +385,7 @@ mac-cosmetics:
   tech: [javascript, sass, lodash, jquery, mustache, drupal]
   problem: >-
     M·A·C needed a whole e-commerce front end on top of a back end we could only reach through its
-    API. We could only use what came with their platform, which was jQuery, Lodash and Mustache, so
+    API. We could only use what came with their platform, which was jQuery, Lodash, and Mustache, so
     no Angular or React.
   contribution: >-
     I was the front-end architect. I designed and wrote the framework that the whole front end ran
@@ -393,7 +393,7 @@ mac-cosmetics:
   approach: >-
     I worked out an object-oriented way to build the storefront in JavaScript, with only those three
     small libraries to help. It read the API, drew dozens or hundreds of products on a page, and kept everything in step as people
-    browsed, filtered and bought. This
+    browsed, filtered, and bought. This
     was years before AI tools, so you really had to know JavaScript all the way down.
   steps: [their API, my JavaScript objects, product pages, cart]
   outcome:
@@ -503,14 +503,14 @@ particle:
   areas: [design-systems, architecture, leadership, community]
   tech: [pattern-lab, atomic-design, webpack, twig, drupal, javascript, sass, tailwind-css, php]
   problem: >-
-    Front-end developers used to wait for a database, a server and a whole PHP environment before
+    Front-end developers used to wait for a database, a server, and a whole PHP environment before
     they could write any CSS. Design work sat still until all of that was ready.
   contribution: >-
     I was Particle's lead and its main developer. I wrote 779 commits, more than anyone else on the
     project, and published 29 of its 35 releases.
   approach: >-
-    Pattern Lab gave teams a place to build a design system in code: atoms, molecules, organisms and
-    templates. Particle connected it to the real site. The same Twig templates, JavaScript and Sass
+    Pattern Lab gave teams a place to build a design system in code: atoms, molecules, organisms, and
+    templates. Particle connected it to the real site. The same Twig templates, JavaScript, and Sass
     ran in Pattern Lab and in Drupal, so we could build and review the front end on day one.
     Storybook later made this way of working the standard.
   steps: [atoms, molecules, organisms, templates, Drupal]
@@ -533,7 +533,7 @@ internship-program:
     Graduates of coding bootcamps had the skills, but they didn't have real client work to show for
     it.
   contribution: >-
-    I created the program and led it. I designed the coding curriculum, the reviews and the way
+    I created the program and led it. I designed the coding curriculum, the reviews, and the way
     interns were managed, and I taught nearly all of the technical training.
   approach: >-
     We partnered with Epicodus, a coding school in Portland, and interviewed its graduates for a
@@ -562,7 +562,7 @@ sony-music:
     I was the main liaison to Sony Music. I also led the theming teams on the larger sites and
     coordinated quality assurance.
   approach: >-
-    We sliced up each Photoshop file and built it as a custom Drupal 6 theme: the HTML, CSS and
+    We sliced up each Photoshop file and built it as a custom Drupal 6 theme: the HTML, CSS, and
     JavaScript, and the PHP templates.
   steps: [Photoshop file, HTML and CSS, Drupal theme, launch]
   sites:
@@ -588,9 +588,9 @@ this-site:
     It felt wrong to talk about design systems on a site that wasn't built from one. I wanted every
     part of this site to be something you can open in Storybook and read the code for.
   contribution: >-
-    I set the direction, the rules and the look, and directed the coding agents that wrote the code.
+    I set the direction, the rules, and the look, and directed the coding agents that wrote the code.
   approach: >-
-    Design tokens in the W3C community format hold every color, size, space and speed. Components are built from the tokens, and patterns are built from components. Pages only use
+    Design tokens in the W3C community format hold every color, size, space, and speed. Components are built from the tokens, and patterns are built from components. Pages only use
     components and patterns. Each component is in Storybook, in light and dark, next to its accessibility
     checks. Storybook renders the same files the site uses, so the two can't drift apart. One command
     checks the rules: it fails if a page has markup of its own, if a style skips the tokens, or if a
@@ -618,13 +618,13 @@ site-tokens:
     I picked the format and the structure, and directed the coding agent that made the move.
   approach: >-
     The tokens are in the Design Tokens Community Group's 2025.10 format: one file for what never
-    changes, and one each for light, dark and paper, the way a Figma collection has modes. Terrazzo
+    changes, and one each for light, dark, and paper, the way a Figma collection has modes. Terrazzo
     builds them into CSS variables and a typed module.
   steps: [token files, resolver, Terrazzo, CSS variables, pages and PDF]
   outcome:
     headline: One file per mode, in the standard format
     text: >-
-      Light, dark, paper and print all come from the same 115 tokens. Each token file is a plain
+      Light, dark, paper, and print all come from the same 115 tokens. Each token file is a plain
       standard file that other tools can read.
   link:
     label: The token files on GitHub
@@ -642,7 +642,7 @@ lifebloom-platform:
     ]
   problem: >-
     Most World of Warcraft guilds have no home on the internet beyond their Discord server. Their
-    roster, raid plans and loot are scattered across other places.
+    roster, raid plans, and loot are scattered across other places.
   contribution: >-
     I designed the architecture and wrote detailed scopes and plans. Fleets of coding agents build
     it under my direction, in Claude Code and T3 Code, with some work done by local Qwen models.
@@ -656,7 +656,7 @@ lifebloom-platform:
   outcome:
     headline: Live, with many guilds on it
     text: >-
-      Guilds get a roster, a raid calendar, loot tracking and recruitment in one place. Each guild
+      Guilds get a roster, a raid calendar, loot tracking, and recruitment in one place. Each guild
       has its own permissions and theme, and a lot of people use it.
   link:
     label: bloom.rocks
@@ -674,11 +674,11 @@ mush-app:
       claude-code,
     ]
   problem: >-
-    I kept trying to get my bike friends together, with several vehicles, different racks and a lot
+    I kept trying to get my bike friends together, with several vehicles, different racks, and a lot
     of bikes. Someone always had to work out who was driving where, when, and with whose bike.
   contribution: I designed it and built it, by hand at first and then with coding agents.
   approach: >-
-    Riders add their vehicle, rack and bike once, and Mush works out the shuttle. It's a TanStack
+    Riders add their vehicle, rack, and bike once, and Mush works out the shuttle. It's a TanStack
     Start app with an Elysia API, and a lot of it is maps: trail data in PostGIS, drawn with
     MapLibre, next to several outside APIs. The web app and the native app I'm building share the
     same logic.

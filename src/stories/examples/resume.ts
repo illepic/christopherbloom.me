@@ -24,7 +24,7 @@ export const resume: Resume = {
     'Full-stack TypeScript',
     'JavaScript, React, HTML, CSS',
     'Enterprise sales engineering',
-    'Speaking, teaching and mentoring'
+    'Speaking, teaching, and mentoring'
   ],
   highlights: [
     { value: '20+', text: 'engineers in the group I led at Phase2' },
@@ -87,7 +87,7 @@ export const resume: Resume = {
           label: 'Agent-first engineering',
           bullets: [
             'Ships product code agent-first with Claude Code and T3 Code. Moved the whole application UI to strict TypeScript in 18 stacked pull requests.',
-            "Wrote Knapsack's changelog pipeline on the Anthropic API, with draft, style and review stages and schema-checked output."
+            "Wrote Knapsack's changelog pipeline on the Anthropic API, with draft, style, and review stages and schema-checked output."
           ],
           tech: [
             'Claude Code',
@@ -188,9 +188,9 @@ export const resume: Resume = {
       work: [
         {
           bullets: [
-            'Main liaison to Sony Music for dozens of artist sites, including michaeljackson.com, whitneyhouston.com, ozzy.com, kingsofleon.com and avrillavigne.com.',
+            'Main liaison to Sony Music for dozens of artist sites, including michaeljackson.com, whitneyhouston.com, ozzy.com, kingsofleon.com, and avrillavigne.com.',
             'Led distributed theming teams on the larger builds, and coordinated quality assurance across all client work.',
-            'Built custom themes end to end, from HTML, CSS and JavaScript to PHP templates.',
+            'Built custom themes end to end, from HTML, CSS, and JavaScript to PHP templates.',
             'Helped grow the business: three new clients and two new hires in six months.'
           ],
           tech: [
@@ -217,7 +217,7 @@ export const resume: Resume = {
       org: 'Orchestra',
       title: 'Director of Design and Development',
       period: '2009 to 2010',
-      note: 'Led design, visual identity and code.'
+      note: 'Led design, visual identity, and code.'
     },
     {
       org: 'Art Institute of Portland',
@@ -229,7 +229,7 @@ export const resume: Resume = {
       org: 'Omega Business Solutions',
       title: 'Web App Developer and Designer',
       period: '2007 to 2008',
-      note: 'Extended SAP Business One with C#, .NET and SQL Server.'
+      note: 'Extended SAP Business One with C#, .NET, and SQL Server.'
     }
   ],
   projects: [
@@ -264,7 +264,7 @@ export const resume: Resume = {
   community: [
     {
       label: 'Talks',
-      text: '21 conference and meetup talks, including DrupalCon (2016, 2017, 2021), Decoupled Days (2018, 2019, 2021) and the Seattle Design Systems Meetup (2024). Since 2021 most of my presenting has been to customers and prospects, with more than 400 contact points across dozens of engagements.'
+      text: '21 conference and meetup talks, including DrupalCon (2016, 2017, 2021), Decoupled Days (2018, 2019, 2021), and the Seattle Design Systems Meetup (2024). Since 2021 most of my presenting has been to customers and prospects, with more than 400 contact points across dozens of engagements.'
     },
     {
       label: 'Webinars and podcast',

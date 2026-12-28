@@ -175,7 +175,7 @@ export const disciplines = [
   {
     icon: 'tokens',
     title: 'Design systems engineering',
-    text: "I built most of Knapsack's design token engine. I work on component libraries and multi-brand theming in React, web components, Vue and Angular. The site has its own design system too. You can poke around all of it in Storybook."
+    text: "I built most of Knapsack's design token engine. I work on component libraries and multi-brand theming in React, web components, Vue, and Angular. The site has its own design system too. You can poke around all of it in Storybook."
   },
   {
     icon: 'leadership',
@@ -190,12 +190,12 @@ export const disciplines = [
   {
     icon: 'design-to-code',
     title: 'Design to code, and prototypes',
-    text: 'I use Figma Variables, the plugin API and the REST API to get what designers make straight into code, with nobody retyping anything. At Weight Watchers and Estée Lauder we figured the designs out in prototypes long before they ever touched Drupal.'
+    text: 'I use Figma Variables, the plugin API, and the REST API to get what designers make straight into code, with nobody retyping anything. At Weight Watchers and Estée Lauder we figured the designs out in prototypes long before they ever touched Drupal.'
   },
   {
     icon: 'full-stack',
     title: 'Full-stack TypeScript',
-    text: "I write strict TypeScript on the front end and the back end, usually React with TanStack Start or Next.js as the full-stack framework. On the server it's Effect, Elysia, Bun, Drizzle and PostgreSQL."
+    text: "I write strict TypeScript on the front end and the back end, usually React with TanStack Start or Next.js as the full-stack framework. On the server it's Effect, Elysia, Bun, Drizzle, and PostgreSQL."
   },
   {
     icon: 'architecture',
@@ -205,15 +205,15 @@ export const disciplines = [
 ];
 
 export const about = [
-  "I started building websites in 2007, and I've done both design and engineering ever since. I've been a designer-developer, an engineering director at an agency, a college instructor and a principal engineer.",
+  "I started building websites in 2007, and I've done both design and engineering ever since. I've been a designer-developer, an engineering director at an agency, a college instructor, and a principal engineer.",
   'I love this work and I love teaching it. I taught web development at the Art Institute of Portland and have mentored new developers for more than ten years.',
   "I've got an MBA and a bachelor's in business and economics from Washington State University. I'm also on the council of the Evergreen Mountain Bike Alliance, and I volunteer building trails in southwest Washington.",
-  "I'm always happy to nerd out about TypeScript, design systems and how AI is changing the way we build software."
+  "I'm always happy to nerd out about TypeScript, design systems, and how AI is changing the way we build software."
 ];
 
 export const workPage = {
   title: 'My work',
-  text: 'These are features and projects I led or built. Filter them by subject, place or technology.'
+  text: 'These are features and projects I led or built. Filter them by subject, place, or technology.'
 };
 
 export const badges: ComponentProps<typeof Badge>[] = [

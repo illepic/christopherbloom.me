@@ -4,14 +4,14 @@ talks-short:
   label: Talks
   text: >-
     21 conference and meetup talks, including DrupalCon (2016, 2017, 2021), Decoupled Days (2018,
-    2019, 2021) and the Seattle Design Systems Meetup (2024). Since 2021 most of my presenting has
+    2019, 2021), and the Seattle Design Systems Meetup (2024). Since 2021 most of my presenting has
     been to customers and prospects, with more than 400 contact points across dozens of engagements.
 
 talks-full:
   label: Talks
   text: >-
     21 conference and meetup talks from 2013 to 2024, including DrupalCon (2016, 2017, 2021),
-    Decoupled Days (2018, 2019, 2021) and the Seattle Design Systems Meetup (2024, design tokens).
+    Decoupled Days (2018, 2019, 2021), and the Seattle Design Systems Meetup (2024, design tokens).
     Since 2021 most of my presenting has been to customers and prospects.
 
 webinars-and-podcast:
@@ -32,7 +32,7 @@ webinars:
   text: >-
     “Accessibility in Design Systems” (2023, organizer and panelist), “Systems of Systems and
     Theming in Design Systems with Brad Frost” (2024), “The Intelligent Product Engine: How MCP
-    Powers Contextual AI Workflows” (2025) and “Tokens, Tokens, Tokens” (2026).
+    Powers Contextual AI Workflows” (2025), and “Tokens, Tokens, Tokens” (2026).
 
 writing:
   label: Writing

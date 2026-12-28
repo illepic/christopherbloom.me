@@ -7,4 +7,4 @@ design-systems: { label: Design systems engineering }
 full-stack-typescript: { label: Full-stack TypeScript }
 web-languages: { label: "JavaScript, React, HTML, CSS" }
 sales-engineering: { label: Enterprise sales engineering }
-teaching: { label: "Speaking, teaching and mentoring" }
+teaching: { label: "Speaking, teaching, and mentoring" }
