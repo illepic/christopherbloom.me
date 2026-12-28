@@ -29,7 +29,7 @@ tech:
     items:
       [
         React, TanStack Start, TanStack Query, Tailwind CSS, XState, Next.js, Web components, Vue,
-        Angular, shadcn/ui, Astro, Vite, webpack, React Native, Expo,
+        Angular, shadcn/ui, Astro, Vite, React Native, Expo,
       ]
   - group: Back end
     items: [Effect, Elysia, Bun, Drizzle, PostgreSQL, Node.js, GraphQL, Apollo, Hasura, Zod]
@@ -42,7 +42,7 @@ tech:
   - group: Design systems
     items:
       [
-        Design tokens, Figma Variables, Storybook, Figma Plugin API, Figma REST API, Figma MCP,
+        Design tokens, Figma Variables, Storybook, Figma Plugin and REST APIs, Figma MCP,
         Code Connect, Tokens Studio, Style Dictionary, DTCG token format, Multi-brand theming,
       ]
   - group: Identity
