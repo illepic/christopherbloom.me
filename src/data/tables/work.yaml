@@ -741,7 +741,7 @@ downfall-site:
     It started on Drupal 5, moved to Drupal 6, became a static page with Alpine.js, and is now a
     static Astro site.
   outcome:
-    headline: About 17 years online
+    headline: About 18 years online
     text: The same guild still has its own website, now with almost nothing to maintain.
   link:
     label: downfallguild.org
