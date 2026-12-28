@@ -41,11 +41,7 @@ tech:
 
 disciplines: [design-systems, leadership, agent-first]
 
-cases:
-  [
-    this-site, token-engine, figma-retokenizer, agents, particle, mac-cosmetics, weight-watchers,
-    estee-lauder,
-  ]
+cases: [this-site, token-engine, agents]
 
 projects: [lifebloom, mush, yacolt-burn, wow-addons]
 
