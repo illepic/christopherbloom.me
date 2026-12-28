@@ -30,7 +30,7 @@ const picture = (image: ImageFunction) =>
 /* ---------- The tables ---------- */
 
 /** Where else to find me. */
-const links = defineCollection({ loader: table('links'), schema: link });
+const links = defineCollection({ loader: table('links'), schema: link.extend({ name: z.string() }) });
 
 /** An employer. Its years come from its roles. */
 const jobs = defineCollection({
@@ -309,6 +309,8 @@ const homePage = defineCollection({
     cases: z.array(reference('cases')),
     /** A paragraph each. */
     about: z.array(z.string()),
+    /** Where else to find me: a button each, under the paragraphs. */
+    profiles: z.array(reference('links')),
   }),
 });
 

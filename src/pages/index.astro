@@ -17,18 +17,17 @@ import Prose from '@components/text/Prose.astro';
 import Text from '@components/text/Text.astro';
 import Window from '@components/window/Window.astro';
 import SitePage from '@layouts/SitePage.astro';
-import { publicResume } from '@lib/resume';
 import { caseStudy } from '@lib/work';
 import { toneAt } from '@tokens/types';
 
 const [{ data: home }] = await getCollection('homePage');
 const [{ data: workPage }] = await getCollection('workPage');
 const [{ data: contactPage }] = await getCollection('contactPage');
-const resume = await publicResume();
-const [facts, disciplines, cases] = await Promise.all([
+const [facts, disciplines, cases, profiles] = await Promise.all([
   getEntries(home.facts),
   getEntries(home.disciplines).then((entries) => Promise.all(entries.map(async (entry) => ({ ...entry.data, ...(await render(entry)) })))),
   getEntries(home.cases).then((entries) => Promise.all(entries.map(caseStudy))),
+  getEntries(home.profiles),
 ]);
 
 // A file name from a title: whole words, 28 characters at most.
@@ -39,8 +38,6 @@ const slug = (text: string) =>
     .replace(/[^a-z0-9]+/g, '_')
     .replace(/^_|_$/g, '')
     .replace(/^(.{1,28})(_.*)?$/, '$1');
-
-const profiles = resume.links.filter((link) => !link.href.includes('christopherbloom.me'));
 ---
 
 <SitePage
@@ -93,7 +90,7 @@ const profiles = resume.links.filter((link) => !link.href.includes('christopherb
         <Window title="about_me.html" tone="teal" menu><Prose paragraphs={home.about} lead /></Window>
         <Cluster>
           <Button href="/about/">More about me</Button>
-          {profiles.map((link) => <Button href={link.href} rel="me">{link.label}</Button>)}
+          {profiles.map(({ data }) => <Button href={data.href} rel="me">{data.name}</Button>)}
           <Button href="/resume/" tone="teal">Résumé</Button>
           <Button href="/contact/">{contactPage.cta}</Button>
         </Cluster>

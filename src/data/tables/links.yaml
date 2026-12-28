@@ -1,13 +1,16 @@
-# Where else to find me.
+# Where else to find me. The name is what the place is called, and the label is its address as the résumé prints it.
 
 site:
+  name: Website
   label: christopherbloom.me
   href: https://christopherbloom.me
 
 linkedin:
+  name: LinkedIn
   label: linkedin.com/in/illepic
   href: https://www.linkedin.com/in/illepic
 
 github:
+  name: GitHub
   label: github.com/illepic
   href: https://github.com/illepic
