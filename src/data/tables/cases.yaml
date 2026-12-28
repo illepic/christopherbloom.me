@@ -74,7 +74,7 @@ agents:
     - label: Outcome
       text: >-
         At Knapsack, I took the whole application UI from 2,263 type errors to zero under strict
-        TypeScript, in 18 stacked pull requests. I introduced that workflow to the team. On
+        TypeScript, in 18 stacked pull requests. On
         Lifebloom, a product of my own, more than 200 pull requests merged and 387 test files were
         written in 40 days.
   flow: [spec, plan, parallel agents, agent review, merge]
