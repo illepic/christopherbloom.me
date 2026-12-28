@@ -15,7 +15,6 @@ import IconCard from '@components/patterns/IconCard.astro';
 import IconCards from '@components/patterns/IconCards.astro';
 import TechStack from '@components/patterns/TechStack.astro';
 import TextFile from '@components/patterns/TextFile.astro';
-import Timeline from '@components/patterns/Timeline.astro';
 import Prose from '@components/text/Prose.astro';
 import Text from '@components/text/Text.astro';
 import Window from '@components/window/Window.astro';
@@ -90,10 +89,6 @@ const profiles = resume.links.filter((link) => !link.href.includes('christopherb
             ))
           }
         </Stack>
-      </Section>
-
-      <Section number="05" title="Where I've worked" id="career">
-        <Timeline jobs={resume.experience} earlier={resume.earlier} />
       </Section>
 
       <Section number="06" title="Talks, podcasts and mentoring" id="speaking">
