@@ -1,5 +1,5 @@
 ---
-/** The technologies I work in, as groups of chips. With stars, a key says what they mean. */
+/** The technologies I work in, as groups of chips, with a key for the stars. */
 import Chip from '@components/display/Chip.astro';
 import Chips from '@components/display/Chips.astro';
 import Row from '@components/display/Row.astro';
@@ -11,7 +11,7 @@ import Window from '@components/window/Window.astro';
 interface Props {
   groups: { group: string; items: string[] }[];
   /** The ones I use most. They get a star and come first in their group. */
-  starred?: string[];
+  starred: string[];
   /** The file name in the window's title bar. */
   file: string;
 }
@@ -24,6 +24,6 @@ const { groups, starred, file } = Astro.props;
     <Rows loose>
       {groups.map(({ group, items }) => <Row label={group}><Chips items={items} starred={starred} /></Row>)}
     </Rows>
-    {starred && <Text size="small" tone="muted"><Chip as="span" starred>Starred</Chip> is what I use most.</Text>}
+    <Text size="small" tone="muted"><Chip as="span" starred>Starred</Chip> is what I use most.</Text>
   </Stack>
 </Window>
