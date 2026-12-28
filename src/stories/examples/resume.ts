@@ -30,7 +30,7 @@ export const resume: Resume = {
     { value: '20+', text: 'engineers in the group I led at Phase2' },
     { value: '10', text: 'hires from the internship program I created' },
     { value: '21', text: 'conference and meetup talks' },
-    { value: '400+', text: 'engagements with customers and prospects' },
+    { value: '400+', text: 'contact points across dozens of engagements' },
     { value: '2,263 to 0', text: 'type errors in the Knapsack application' },
     { value: '240 s to 5 s', text: 'build time for a Global 500 customer' }
   ],
@@ -264,7 +264,7 @@ export const resume: Resume = {
   community: [
     {
       label: 'Talks',
-      text: '21 conference and meetup talks, including DrupalCon (2016, 2017, 2021), Decoupled Days (2018, 2019, 2021) and the Seattle Design Systems Meetup (2024). Since 2021 most of my presenting has been to customers and prospects, in more than 400 meetings.'
+      text: '21 conference and meetup talks, including DrupalCon (2016, 2017, 2021), Decoupled Days (2018, 2019, 2021) and the Seattle Design Systems Meetup (2024). Since 2021 most of my presenting has been to customers and prospects, with more than 400 contact points across dozens of engagements.'
     },
     {
       label: 'Webinars and podcast',
