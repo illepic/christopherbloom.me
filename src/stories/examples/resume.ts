@@ -86,7 +86,7 @@ export const resume: Resume = {
         {
           label: 'Agent-first engineering',
           bullets: [
-            'Ships product code agent-first with Claude Code and T3 Code. Moved the whole application UI to strict TypeScript in 18 stacked pull requests, a workflow I introduced to the team.',
+            'Ships product code agent-first with Claude Code and T3 Code. Moved the whole application UI to strict TypeScript in 18 stacked pull requests.',
             "Wrote Knapsack's changelog pipeline on the Anthropic API, with draft, style and review stages and schema-checked output."
           ],
           tech: [
