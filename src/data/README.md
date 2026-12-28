@@ -68,7 +68,7 @@ A version is a file like `resumes/public.yaml`: a headline and tagline, then eve
    - `jobs` shows a job in full. Each section under it has a title, duties, and the technologies to show beside them.
    - `earlier` shows a job on one line.
    - `projects` lists duties about projects of my own. `projects: []` shows none.
-3. Where the version needs something the tables don't say, write it out in place of the id. A duty becomes `- text: …`, a fact `- value: …` with `text: …`, and a project a `name`, `text` and `tech`. Those words stay in that file.
+3. Where the version needs something the tables don't say, write it out in place of the id. A duty becomes `- text: …`, a fact `- value: …` with `text: …`, and a project a `name`, `text` and `tech`. A job takes an `org` beside its id to show the employer under another name. Those words stay in that file.
 4. It can have an `email` and a `phone`. The public résumé has neither.
 5. Run `bun run dev:variants` and open `/resume/<name>/`, or run `bun run pdf`.
 

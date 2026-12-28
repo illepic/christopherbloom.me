@@ -237,6 +237,8 @@ const resume = z.strictObject({
   jobs: z.array(
     z.strictObject({
       job: reference('jobs'),
+      /** The employer's name as this version writes it, where that differs from the table. */
+      org: z.string().optional(),
       sections: z
         .array(
           z.strictObject({

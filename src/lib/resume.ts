@@ -74,10 +74,10 @@ const rows = <Name extends Table, Own extends object>(items: ({ collection: Name
 
 /** Put a version of the résumé together. */
 export async function resumeFrom({ data: version }: Version): Promise<Resume> {
-  const experience = version.jobs.map(async ({ job, sections }): Promise<Job> => {
+  const experience = version.jobs.map(async ({ job, org, sections }): Promise<Job> => {
     const [{ data }, roles] = await Promise.all([getEntry(job), rolesAt(job.id)]);
     return {
-      org: data.org,
+      org: org ?? data.org,
       place: data.place,
       about: data.about,
       period: jobYears(roles),
