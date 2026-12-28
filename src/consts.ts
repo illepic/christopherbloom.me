@@ -5,7 +5,7 @@ export const STORYBOOK_URL = 'https://storybook.christopherbloom.me/';
 
 /** The sections that have a button on the taskbar, and the résumé. /work/ is linked from its section instead. Away from the home page, `home` is the path that leads back to it. */
 export const taskbarLinks = (home = '') => [
-  ...['tech', 'work', 'projects', 'career', 'speaking', 'about'].map((label) => ({ label, href: `${home}#${label}` })),
+  ...['tech', 'work', 'about'].map((label) => ({ label, href: `${home}#${label}` })),
   { label: 'résumé', href: '/resume/' },
 ];
 
