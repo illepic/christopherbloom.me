@@ -38,7 +38,7 @@ tech:
   - group: Testing
     items: [Playwright]
 
-disciplines: [design-systems, leadership, agent-first]
+disciplines: [design-systems, leadership, agent-first, design-to-code, full-stack, architecture]
 
 cases: [this-site, token-engine, agents]
 
