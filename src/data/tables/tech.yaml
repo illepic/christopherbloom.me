@@ -90,6 +90,7 @@ qwen: { name: Qwen }
 react: { name: React }
 react-native: { name: React Native }
 redux: { name: Redux }
+redwoodjs: { name: RedwoodJS }
 render: { name: Render }
 responsive-design: { name: Responsive design }
 rxjs: { name: RxJS }

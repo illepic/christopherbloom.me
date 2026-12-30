@@ -1,4 +1,4 @@
-# Every employer.
+# Every employer, and one row for consulting outside them.
 #
 # about    what the organization is
 # summary  what I did there, in a few words
@@ -24,6 +24,10 @@ art-institute:
 orchestra:
   org: Orchestra
   summary: Led design, visual identity, and code.
+
+consulting:
+  org: Consulting
+  about: Advice to other teams, outside my jobs
 
 omega:
   org: Omega Business Solutions

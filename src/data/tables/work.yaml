@@ -696,6 +696,51 @@ mush-app:
     label: mush.bike
     href: https://mush.bike/
 
+infinity-keys:
+  title: Infinity Keys, puzzle hunts on the web
+  name: Infinity Keys
+  areas: [full-stack, architecture, leadership]
+  tech: [next-js, react, typescript, hasura, graphql, postgresql, xstate, redwoodjs]
+  problem: >-
+    Infinity Keys was a side project I did with a small team: puzzles and scavenger hunts where
+    solving one earned you an NFT key.
+  contribution: >-
+    I was the principal software architect. I built the first version, and after that I mostly
+    led by reviewing the team's code.
+  approach: >-
+    The first version was Next.js with Hasura, XState, and sign-in by crypto wallet. Later we
+    moved it to RedwoodJS. A teammate wrote the smart contracts.
+  outcome:
+    headline: The code is open source
+    text: >-
+      I wrote 372 of its 1,740 commits and reviewed more than 400 of the team's pull requests.
+  link:
+    label: github.com/infinity-keys/ik-landing
+    href: https://github.com/infinity-keys/ik-landing
+
+atom-grants:
+  title: Technical consulting for Atom Grants
+  name: Atom Grants
+  job: consulting
+  areas: [architecture, leadership]
+  problem: >-
+    Atom Grants is a platform universities use to find the grants that fit each of their
+    researchers and get proposals written and sent with far less work. The team wanted an outside
+    engineer to talk technical questions and decisions through with.
+  contribution: >-
+    I was a technical consultant to Atom Grants. The team there built the product.
+  approach: >-
+    We worked through the technology stack, the serverless approach on the backend, and how the
+    product sends email.
+  outcome:
+    headline: 55+ research institutions use it
+    text: >-
+      That's the company's own figure, and the credit belongs to its team. I was a guy in the
+      background helping out on technical questions and decisions.
+  link:
+    label: atomgrants.com
+    href: https://atomgrants.com/
+
 yacolt-burn:
   title: An Astro site for the Yacolt Burn Experience
   name: Yacolt Burn Experience
