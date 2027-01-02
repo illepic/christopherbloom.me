@@ -64,6 +64,7 @@ jev: { name: Jev }
 jquery: { name: jQuery }
 leaflet: { name: Leaflet }
 less: { name: Less }
+lit: { name: Lit }
 lodash: { name: Lodash }
 lua: { name: Lua }
 maplibre: { name: MapLibre }
